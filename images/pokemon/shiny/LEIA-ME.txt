@@ -1,0 +1,3 @@
+Coloque aqui os sprites Shiny numerados: 1.png, 2.png, ... 1025.png.
+Use instalar-shiny.html ou o instalador Windows incluído na raiz do jogo.
+Não substitua os sprites normais da pasta superior.
