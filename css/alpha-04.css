@@ -1,0 +1,24 @@
+/* Alpha 0.4 — readable states, settings and zoom. Loaded last. */
+.app-header .home-logo{background:transparent;color:#f2f6fc;border:1px solid transparent;border-radius:12px;padding:5px 7px;text-align:left;flex-shrink:0;}
+.app-header .home-logo:hover:not(:disabled){background:#243a52;color:#fff;border-color:#88b7da;}
+.app-header .home-logo h1{color:#f2f6fc}.app-header .home-logo small{color:#b9cee1}
+.app-header #settingsBtn{color:#f5f8ff;background:#25435e;border-color:#7899b8;}
+.onboarding .main-nav #settingsBtn{display:block}
+#duelScreen .battle-settings{display:none!important}
+/* Light buttons keep dark text on a light surface, even when hovered. */
+body button.enter-btn:not(:disabled):hover,body button.enter-btn:not(:disabled):focus-visible{background:#ffedaa;color:#422900;border-color:#fff5cf;}
+body button.big-chip:not(:disabled):hover,body button.big-chip:not(:disabled):focus-visible{background:#244fc6;color:#fff;border-color:#b3caff;}
+body button.treasure-button:not(:disabled):hover,body button.treasure-button:not(:disabled):focus-visible{background:#56348a;color:#fff;border-color:#d1b6ff;}
+body button.trainer-card:not(:disabled):hover,body button.trainer-card:not(:disabled):focus-visible{background:#fff1d8;color:#5d203c;border-color:#c78b38;}
+body button.trainer-chip:not(:disabled):hover,body button.trainer-chip:not(:disabled):focus-visible{background:#fff1d0;color:#5d203c;border-color:#c78b38;}
+body button.primary:not(:disabled):hover,body button.primary:not(:disabled):focus-visible{background:#ffe6a0;color:#312009;border-color:#fff2c7;}
+body button.intro-secondary:not(:disabled):hover,body button.intro-secondary:not(:disabled):focus-visible{background:#dcecff;color:#123969;}
+body button.region-hotspot:not(:disabled):hover{background:#fff4b51a;}
+body button:focus-visible,[role=button]:focus-visible{outline:2px solid #ffd572;outline-offset:3px;}
+#settingsDialog,#cardZoomDialog{width:min(490px,94vw);max-height:90vh;background:#142338;color:#f5f8ff;border:1px solid #7193b4;border-radius:16px;padding:20px;}
+#settingsDialog .modal-head h2,#cardZoomDialog .modal-head h2{color:#ffe09b}
+.settings-options{display:grid;gap:10px;}.settings-options label{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px;background:#1c3048;border:1px solid #48637d;border-radius:10px;color:#f8faff;}.settings-options label span{display:grid;gap:4px;}.settings-options small,.settings-options p{color:#c7d8eb;font-size:12px;line-height:1.4;}.settings-options input[type=checkbox]{width:22px;height:22px;accent-color:#e9bd66;flex:none;}.settings-options select{background:#0f2035;border:1px solid #7596b9;color:#fff;padding:8px;border-radius:6px;max-width:45%;}.settings-options #settingMotionNotice{color:#ffe09b;}
+#cardZoomBody{display:grid;justify-items:center;gap:10px}#cardZoomBody .card{width:min(310px,75vw);height:min(410px,60vh);cursor:default;}#cardZoomBody .card .art{min-height:100px;}#cardZoomBody .card .name{font-size:22px;}#cardZoomBody .card .kind{font-size:13px;}#cardZoomBody .card .stat{font-size:15px;}#cardZoomBody .card.support-art .full-card-art{object-fit:contain;}#cardZoomBody p{font-size:14px;text-align:center;color:#d4e3f4;margin:0;}
+#duelScreen #preview .card[role=button]{cursor:zoom-in;}#duelScreen #playStatus{white-space:normal;line-height:1.3;color:#e4f2ff;}
+@media(max-width:700px){.app-header .home-logo{padding:3px;}.app-header .home-logo h1{font-size:20px;}.settings-options label{padding:10px;}}
+body button.back-btn:not(:disabled):hover,body button.back-btn:not(:disabled):focus-visible{background:#244b72;color:#fff;border-color:#adc9e3;}

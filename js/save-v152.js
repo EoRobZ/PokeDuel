@@ -5,7 +5,7 @@
   const keys = {
     profile:'pokemon-duel-player-v5', campaign:'pokemon-duel-campaign', rewards:'pokemon-duel-rewards',
     shop:'pokemon-duel-shop-v14', records:'pokemon-duel-records-v7',
-    sound:'pokemon-duel-sound', animations:'pokemon-duel-animations', assist:'pokemon-duel-assist'
+    sound:'pokemon-duel-sound', animations:'pokemon-duel-animations', assist:'pokemon-duel-assist',music:'pokemon-duel-music'
   };
   const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
   const integer = v => Number.isSafeInteger(v) && v >= 0;
@@ -16,13 +16,13 @@
   function snapshot() {
     return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:new Date().toISOString(),data:clone({
       profile:playerProfile, campaign, rewards:earnedCards, shop:shopState, records:duelRecords,
-      sound:soundEnabled?'on':'off',animations:animationsEnabled?'on':'off',assist:assistMode
+      sound:soundEnabled?'on':'off',animations:animationsEnabled?'on':'off',assist:assistMode,music:musicEnabled?'on':'off'
     })};
   }
   function validate(raw) {
     assert(obj(raw)&&raw.format===FORMAT&&raw.schemaVersion===SCHEMA,'Arquivo incompatível: selecione um backup do Pokémon Duel (formato 1).');
     assert(typeof raw.exportedAt==='string'&&Number.isFinite(Date.parse(raw.exportedAt)),'Data do backup inválida.');
-    const d=raw.data;
+    const d=obj(raw.data)?{music:'off',...raw.data}:raw.data;
     assert(obj(d)&&Object.keys(keys).every(k=>Object.hasOwn(d,k)),'Backup incompleto.');
     const p=d.profile, c=d.campaign, s=d.shop;
     assert(obj(p)&&Object.hasOwn(starterThemes,p.theme)&&cardIds(p.deck)&&p.deck.length===40,'Deck inicial ou deck ativo inválido.');
@@ -35,13 +35,13 @@
     const flags = v => obj(v)&&Object.entries(v).every(([k,b])=>trainers.includes(k)&&typeof b==='boolean');
     assert(flags(c.wins)&&(!Object.hasOwn(c,'introductions')||flags(c.introductions)),'Registro de ginásios inválido.');
     assert(obj(d.records)&&Object.entries(d.records).every(([k,v])=>trainers.includes(k)&&obj(v)&&integer(v.wins)&&integer(v.losses)),'Histórico de duelos inválido.');
-    assert(['on','off'].includes(d.sound)&&['on','off'].includes(d.animations)&&['full','basic','off'].includes(d.assist),'Preferências inválidas.');
+    assert(['on','off'].includes(d.sound)&&['on','off'].includes(d.animations)&&['full','basic','off'].includes(d.assist)&&['on','off'].includes(d.music),'Preferências inválidas.');
     // Rebuild allowed fields only; unknown input never becomes storage keys or executable HTML.
     return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:raw.exportedAt,data:{
       profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7},
       campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{})},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
-      records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist
+      records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music
     }};
   }
   function inDuel(){return $('duelScreen').classList.contains('active')&&!game?.over;}
@@ -58,7 +58,7 @@
     // Read every previous value before writing. On any failure restore the previous keys.
     for(const k of Object.values(keys)) old.set(k,duelStorage.getItem(k));
     try {
-      for(const [field,k] of Object.entries(keys)) duelStorage.setItem(k,['sound','animations','assist'].includes(field)?d[field]:JSON.stringify(d[field]));
+      for(const [field,k] of Object.entries(keys)) duelStorage.setItem(k,['sound','animations','assist','music'].includes(field)?d[field]:JSON.stringify(d[field]));
     } catch(err) {
       let rollback=true;
       for(const [k,v] of old) {try{if(v===null)duelStorage.removeItem(k);else duelStorage.setItem(k,v);}catch{rollback=false;}}
