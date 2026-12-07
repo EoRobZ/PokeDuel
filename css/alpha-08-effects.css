@@ -1,0 +1,6 @@
+/* Viewport-space effects: no transforms or hitboxes on the board itself. */
+.element-fx-layer{position:fixed;inset:0;width:100vw;height:100vh;z-index:1050;pointer-events:none;overflow:hidden;filter:drop-shadow(0 0 5px var(--element-glow,#fff));}
+.element-fx-label{position:fixed;z-index:1060;pointer-events:none;max-width:calc(100vw - 20px);white-space:nowrap;transform:translate(-50%,-50%);padding:5px 10px;border:1px solid #c6e8f1;border-radius:6px;color:#f5fbff;background:#0a2437f5;font:800 clamp(11px,1.1vw,16px)/1.25 system-ui,sans-serif;box-shadow:0 2px 8px #00121dbb;animation:element-fx-rise .85s ease-out both;}
+.element-fx-label.good{color:#b1ffbf;border-color:#83eaa4;}.element-fx-label.bad,.element-fx-label.damage{color:#ffe4e8;border-color:#ff8c9e;}.element-fx-label.damage{font-size:clamp(16px,2vw,26px);background:#451c2cf5;}
+@keyframes element-fx-rise{0%{opacity:0;transform:translate(-50%,0);}15%{opacity:1;}75%{opacity:1;}100%{opacity:0;transform:translate(-50%,-42px);}}
+@media(prefers-reduced-motion:reduce){.element-fx-layer{display:none;}.element-fx-label{animation:none;}}
