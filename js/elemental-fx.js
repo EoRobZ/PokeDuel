@@ -21,8 +21,17 @@ function glyph(g,style){const [c,h,k]=style;const path=(d,fill=c,stroke=h,w=2)=>
 }
 function center(n){const r=n.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};}
 function badge(n,text,kind='info'){if(!n||!document.querySelector('#duelScreen.active'))return;const p=center(n),d=document.createElement('div');d.className='element-fx-label '+kind;d.textContent=text;d.style.left=Math.max(90,Math.min(innerWidth-90,p.x))+'px';d.style.top=Math.max(38,Math.min(innerHeight-30,p.y))+'px';d.setAttribute('aria-hidden','true');document.body.append(d);setTimeout(()=>d.remove(),850);}
-async function cast(source,dest,type,caption,hit){if(!source||!dest||!source.animate)return false;const a=center(source),b=center(dest),dx=b.x-a.x,dy=b.y-a.y,angle=Math.atan2(dy,dx)*180/Math.PI,style=styles[type]||styles.normal;const [c,h]=style;
- const svg=node('svg',{class:'element-fx-layer','aria-hidden':'true',viewBox:`0 0 ${innerWidth} ${innerHeight}`});const aura=shape(svg,'circle',{cx:a.x,cy:a.y,r:28,fill:'none',stroke:c,'stroke-width':4});const trail=shape(svg,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:c,'stroke-width':type==='eletrico'?3:6,'stroke-linecap':'round',opacity:0});const moving=shape(svg,'g',{});const icon=shape(moving,'g',{transform:`rotate(${angle})`});glyph(icon,style);const burst=shape(svg,'g',{transform:`translate(${b.x} ${b.y})`,opacity:0});shape(burst,'circle',{r:16,fill:h,opacity:.8});shape(burst,'circle',{r:36,fill:'none',stroke:c,'stroke-width':4});for(let i=0;i<10;i++){const t=i*Math.PI/5;shape(burst,'line',{x1:Math.cos(t)*17,y1:Math.sin(t)*17,x2:Math.cos(t)*48,y2:Math.sin(t)*48,stroke:i%2?c:h,'stroke-width':3,'stroke-linecap':'round'});}document.body.append(svg);svg.style.setProperty('--element-glow',c);moving.style.transform=`translate(${a.x}px,${a.y}px) scale(.65)`;
- try{await aura.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:120}).finished;await Promise.all([moving.animate([{transform:`translate(${a.x}px,${a.y}px) scale(.65)`},{transform:`translate(${b.x}px,${b.y}px) scale(1)`}],{duration:300,easing:'ease-in',fill:'forwards'}).finished,trail.animate([{opacity:0},{opacity:.55},{opacity:0}],{duration:300}).finished]);moving.style.visibility='hidden';hit?.();badge(dest,caption,caption.includes('−300')?'bad':caption.includes('+300')?'good':'info');dest.animate([{filter:'brightness(1)'},{filter:'brightness(1.65)'},{filter:'brightness(1)'}],{duration:220});await burst.animate([{opacity:1},{opacity:0}],{duration:220}).finished;return true;}finally{svg.remove();}}
+async function cast(source,dest,type,caption,hit){
+ if(!source||!dest||!source.animate)return false;
+ const a=center(source),b=center(dest),dx=b.x-a.x,dy=b.y-a.y,angle=Math.atan2(dy,dx)*180/Math.PI;
+ if(![a.x,a.y,b.x,b.y].every(Number.isFinite))return false;
+ const svg=node('svg',{class:'element-fx-layer','aria-hidden':'true',viewBox:'-50 -30 100 60'});
+ const icon=shape(svg,'g',{transform:`rotate(${angle})`});glyph(icon,styles[type]||styles.normal);
+ svg.style.left=(a.x-28)+'px';svg.style.top=(a.y-28)+'px';document.body.append(svg);
+ let anim,timer;
+ try{anim=svg.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`}],{duration:220,easing:'linear',fill:'forwards'});
+ await Promise.race([anim.finished,new Promise(r=>{timer=setTimeout(r,300)})]);hit?.();badge(dest,caption,caption.includes('−300')?'bad':caption.includes('+300')?'good':'info');return true;
+ }finally{clearTimeout(timer);anim?.cancel();svg.remove();}
+}
 root.ElementalFX={cast,badge,types:Object.keys(styles)};
 })(window);
