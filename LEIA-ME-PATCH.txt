@@ -1,0 +1,4 @@
+ALPHA WEB 0.2 — BOOSTERS
+Base: Alpha Web 0.1 (V19 estática). Não instalar na versão Node/SQLite.
+Extraia na raiz da Alpha Web 0.1, substituindo os arquivos. Preserve images e os saves; exporte backup antes. No GitHub, envie estes mesmos arquivos respeitando as pastas.
+Restaurados os quatro boosters de Kanto; compra individual apenas de magias e armadilhas. Backup preserva compras, estatísticas e pacote em abertura.

@@ -1,0 +1,82 @@
+/* V15 — elemental frames; all game state and stats remain dynamic. */
+
+.card.mon.element-card, #duelScreen .card.mon.element-card {
+ --element:#bcb5a6;--element-dark:#524d49;--element-light:#fff0d5;
+ --rim:#b9c1cc;--rim-light:#f2f6fb;--rim-dark:#66727e;
+ /* defaults are overridden by the type and rank selectors below */
+ background:linear-gradient(155deg,var(--element-light),var(--element-dark) 22%,#101a28 56%,var(--element-dark) 88%,var(--element));
+ border:2px solid var(--rim); border-radius:9px; padding:5px; gap:2px;
+ box-shadow:inset 0 0 0 1px var(--rim-dark),inset 0 0 10px #0007,0 3px 8px #0008;
+ color:#fff7e9; text-align:left; isolation:isolate;
+}
+.card.mon.element-card.rarity-2,#duelScreen .card.mon.element-card.rarity-2 {--rim:#6ebdf9;--rim-light:#d4f5ff;--rim-dark:#286098}
+.card.mon.element-card.rarity-3,#duelScreen .card.mon.element-card.rarity-3 {--rim:#c09bf9;--rim-light:#f7d8ff;--rim-dark:#673caa;box-shadow:inset 0 0 0 1px var(--rim-dark),0 0 9px #b77cff55}
+.card.mon.element-card.rarity-4,#duelScreen .card.mon.element-card.rarity-4 {--rim:#ffd576;--rim-light:#fff0b1;--rim-dark:#a36b23;box-shadow:inset 0 0 0 1px var(--rim-dark),0 0 11px #ffcd6555}
+.card.mon.element-card.shiny-card,#duelScreen .card.mon.element-card.shiny-card {--rim:#ffe896;--rim-light:#fff9dd;--rim-dark:#b68339;box-shadow:inset 0 0 0 1px #ffe3a7,0 0 12px #dfbc6b88}
+.card.mon.element-card .card-heading,#duelScreen .card.mon.element-card .card-heading{background:linear-gradient(180deg,#101722b0,#080e1bea);border:1px solid color-mix(in srgb,var(--element) 65%,#d2c7a9);border-radius:4px;padding:3px 4px;flex-shrink:0;gap:3px;min-height:0}
+.card.mon.element-card .name,#duelScreen .card.mon.element-card .name{color:#fff6e1;text-shadow:0 1px 2px #000;font-weight:850;line-height:1.15}
+.card.mon.element-card .kind,#duelScreen .card.mon.element-card .kind{display:block;color:#f6ead4;font-weight:750;font-size:9px;line-height:1.15;padding:0 3px;text-shadow:0 1px 2px #000;letter-spacing:.2px;flex-shrink:0}
+.card.mon.element-card .art,#duelScreen .card.mon.element-card .art{background:var(--element-dark) var(--element-art,none) center/cover no-repeat;border:1px solid var(--rim-light);border-radius:5px;box-shadow:inset 0 0 0 2px #111a2555;min-height:0;flex:1;isolation:isolate}
+.card.mon.element-card .art img,#duelScreen .card.mon.element-card .art img,#duelScreen .hand .card.mon.element-card .art img,#duelScreen .preview .card.mon.element-card .art img{width:100%;height:100%;top:0;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 2px #07101bb0);z-index:1}
+.card.mon.element-card .art img[hidden]{display:none}
+.card.mon.element-card .art .missing{color:#fff;background:#111b27c9;border-radius:3px;padding:2px;text-align:center;z-index:2}
+.card.mon.element-card .art .symbol{color:var(--element-light);opacity:.75}
+.card.mon.element-card .stat,#duelScreen .card.mon.element-card .stat{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex-shrink:0;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.card.mon.element-card .stat span,#duelScreen .card.mon.element-card .stat span{display:block!important;min-width:0;text-align:center;padding:2px 1px;border:1px solid #a36e58;border-radius:4px;background:linear-gradient(180deg,#522a27,#281a22);color:#ffe4d1;font-weight:850;overflow:hidden;text-overflow:clip}
+.card.mon.element-card .stat span:last-child,#duelScreen .card.mon.element-card .stat span:last-child{background:linear-gradient(180deg,#254d66,#142938);border-color:#608fa3;color:#e1f4ff}
+.card.mon.element-card .type-icon{border:1px solid #f1ddb18c;background:#111d2ce8;color:#fff}
+.card.mon.element-card .position{top:auto;bottom:21px;right:5px;z-index:4}
+.card.mon.element-card.shiny-card .art:after,#duelScreen .card.mon.element-card.shiny-card .art:after{z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 24%,#baf5ff40 40%,#fff6 48%,#f4b5ff40 56%,transparent 70%);background-size:240% 100%;animation:shinySweep 4s linear infinite}
+.card.mon.element-card.selected,#duelScreen .card.mon.element-card.selected{border-color:#fff1a8;box-shadow:0 0 0 2px #e8bc5b,0 0 18px #edc65d99}
+#duelScreen .slot .card.mon.element-card{padding:2px 3px;gap:1px;border-radius:7px}
+#duelScreen .slot .card.mon.element-card .card-heading{padding:1px 2px;border-radius:3px}
+#duelScreen .slot .card.mon.element-card .kind{font-size:8px;padding:0 2px}
+#duelScreen .slot .card.mon.element-card .stat span{padding:0 1px;border-radius:3px}
+#duelScreen .slot .card.mon.element-card .position{bottom:16px;font-size:8px;padding:1px 3px}
+#duelScreen .preview .card.mon.element-card{padding:7px;gap:5px}
+#duelScreen .preview .card.mon.element-card .card-heading{padding:6px}
+#duelScreen .preview .card.mon.element-card .kind{font-size:11px}
+#duelScreen .preview .card.mon.element-card .stat span{padding:5px 2px}
+#duelScreen .preview .card.mon.element-card .art{min-height:60px}
+@media(max-width:700px){#duelScreen .hand .card.mon.element-card{padding:2px;gap:1px}#duelScreen .card.mon.element-card .card-heading{padding:1px 2px}#duelScreen .slot .card.mon.element-card .kind{display:none}#duelScreen .card.mon.element-card .stat{font-size:7px;gap:1px}#duelScreen .card.mon.element-card .type-icons{gap:1px}#duelScreen .card.mon.element-card .type-icon{width:11px;height:11px;font-size:8px}#duelScreen .preview .card.mon.element-card .stat{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.card.mon.element-card.shiny-card .art:after,#duelScreen .card.mon.element-card.shiny-card .art:after{animation:none}}
+
+.card.mon.element-card[data-element="normal"]{--element:#c3b6a3;--element-dark:#625b58;--element-light:#e9dcc7;--element-art:url("../images/cards/elements/normal.svg")}
+#duelScreen .card.mon.element-card[data-element="normal"]{--element:#c3b6a3;--element-dark:#625b58;--element-light:#e9dcc7;--element-art:url("../images/cards/elements/normal.svg")}
+.card.mon.element-card[data-element="fogo"]{--element:#ff8c3d;--element-dark:#7c201a;--element-light:#ffe0a0;--element-art:url("../images/cards/elements/fogo.svg")}
+#duelScreen .card.mon.element-card[data-element="fogo"]{--element:#ff8c3d;--element-dark:#7c201a;--element-light:#ffe0a0;--element-art:url("../images/cards/elements/fogo.svg")}
+.card.mon.element-card[data-element="agua"]{--element:#49c8ff;--element-dark:#12477d;--element-light:#d2f5ff;--element-art:url("../images/cards/elements/agua.svg")}
+#duelScreen .card.mon.element-card[data-element="agua"]{--element:#49c8ff;--element-dark:#12477d;--element-light:#d2f5ff;--element-art:url("../images/cards/elements/agua.svg")}
+.card.mon.element-card[data-element="planta"]{--element:#6fcf78;--element-dark:#235d35;--element-light:#d6ffc0;--element-art:url("../images/cards/elements/planta.svg")}
+#duelScreen .card.mon.element-card[data-element="planta"]{--element:#6fcf78;--element-dark:#235d35;--element-light:#d6ffc0;--element-art:url("../images/cards/elements/planta.svg")}
+.card.mon.element-card[data-element="eletrico"]{--element:#f8d34f;--element-dark:#79500f;--element-light:#fff9bd;--element-art:url("../images/cards/elements/eletrico.svg")}
+#duelScreen .card.mon.element-card[data-element="eletrico"]{--element:#f8d34f;--element-dark:#79500f;--element-light:#fff9bd;--element-art:url("../images/cards/elements/eletrico.svg")}
+.card.mon.element-card[data-element="gelo"]{--element:#8ee5f7;--element-dark:#285b82;--element-light:#e7fdff;--element-art:url("../images/cards/elements/gelo.svg")}
+#duelScreen .card.mon.element-card[data-element="gelo"]{--element:#8ee5f7;--element-dark:#285b82;--element-light:#e7fdff;--element-art:url("../images/cards/elements/gelo.svg")}
+.card.mon.element-card[data-element="lutador"]{--element:#ec9a70;--element-dark:#743a28;--element-light:#ffe2c3;--element-art:url("../images/cards/elements/lutador.svg")}
+#duelScreen .card.mon.element-card[data-element="lutador"]{--element:#ec9a70;--element-dark:#743a28;--element-light:#ffe2c3;--element-art:url("../images/cards/elements/lutador.svg")}
+.card.mon.element-card[data-element="veneno"]{--element:#c38aef;--element-dark:#552774;--element-light:#f4d6ff;--element-art:url("../images/cards/elements/veneno.svg")}
+#duelScreen .card.mon.element-card[data-element="veneno"]{--element:#c38aef;--element-dark:#552774;--element-light:#f4d6ff;--element-art:url("../images/cards/elements/veneno.svg")}
+.card.mon.element-card[data-element="voador"]{--element:#a4b8fa;--element-dark:#44568d;--element-light:#eef3ff;--element-art:url("../images/cards/elements/voador.svg")}
+#duelScreen .card.mon.element-card[data-element="voador"]{--element:#a4b8fa;--element-dark:#44568d;--element-light:#eef3ff;--element-art:url("../images/cards/elements/voador.svg")}
+.card.mon.element-card[data-element="psiquico"]{--element:#fa84c9;--element-dark:#792c68;--element-light:#ffe0f5;--element-art:url("../images/cards/elements/psiquico.svg")}
+#duelScreen .card.mon.element-card[data-element="psiquico"]{--element:#fa84c9;--element-dark:#792c68;--element-light:#ffe0f5;--element-art:url("../images/cards/elements/psiquico.svg")}
+.card.mon.element-card[data-element="inseto"]{--element:#b4d257;--element-dark:#4f6325;--element-light:#f0ffc4;--element-art:url("../images/cards/elements/inseto.svg")}
+#duelScreen .card.mon.element-card[data-element="inseto"]{--element:#b4d257;--element-dark:#4f6325;--element-light:#f0ffc4;--element-art:url("../images/cards/elements/inseto.svg")}
+.card.mon.element-card[data-element="pedra"]{--element:#ccb47b;--element-dark:#60513d;--element-light:#fff1cb;--element-art:url("../images/cards/elements/pedra.svg")}
+#duelScreen .card.mon.element-card[data-element="pedra"]{--element:#ccb47b;--element-dark:#60513d;--element-light:#fff1cb;--element-art:url("../images/cards/elements/pedra.svg")}
+.card.mon.element-card[data-element="fantasma"]{--element:#af99ef;--element-dark:#443065;--element-light:#e9ddff;--element-art:url("../images/cards/elements/fantasma.svg")}
+#duelScreen .card.mon.element-card[data-element="fantasma"]{--element:#af99ef;--element-dark:#443065;--element-light:#e9ddff;--element-art:url("../images/cards/elements/fantasma.svg")}
+.card.mon.element-card[data-element="dragao"]{--element:#a59af9;--element-dark:#433b87;--element-light:#e9e4ff;--element-art:url("../images/cards/elements/dragao.svg")}
+#duelScreen .card.mon.element-card[data-element="dragao"]{--element:#a59af9;--element-dark:#433b87;--element-light:#e9e4ff;--element-art:url("../images/cards/elements/dragao.svg")}
+.card.mon.element-card[data-element="sombrio"]{--element:#a8a6c0;--element-dark:#2e304c;--element-light:#ece8ff;--element-art:url("../images/cards/elements/sombrio.svg")}
+#duelScreen .card.mon.element-card[data-element="sombrio"]{--element:#a8a6c0;--element-dark:#2e304c;--element-light:#ece8ff;--element-art:url("../images/cards/elements/sombrio.svg")}
+.card.mon.element-card[data-element="aco"]{--element:#a8c6d3;--element-dark:#42576a;--element-light:#eefaff;--element-art:url("../images/cards/elements/aco.svg")}
+#duelScreen .card.mon.element-card[data-element="aco"]{--element:#a8c6d3;--element-dark:#42576a;--element-light:#eefaff;--element-art:url("../images/cards/elements/aco.svg")}
+.card.mon.element-card[data-element="fada"]{--element:#f5a7d3;--element-dark:#85456e;--element-light:#fff0fa;--element-art:url("../images/cards/elements/fada.svg")}
+#duelScreen .card.mon.element-card[data-element="fada"]{--element:#f5a7d3;--element-dark:#85456e;--element-light:#fff0fa;--element-art:url("../images/cards/elements/fada.svg")}
+.card.mon.element-card[data-element="terra"]{--element:#d7a263;--element-dark:#705034;--element-light:#ffe5b9;--element-art:url("../images/cards/elements/terra.svg")}
+#duelScreen .card.mon.element-card[data-element="terra"]{--element:#d7a263;--element-dark:#705034;--element-light:#ffe5b9;--element-art:url("../images/cards/elements/terra.svg")}
+.card.mon.element-card .stat .element-stat,#duelScreen .card.mon.element-card .stat .element-stat{display:flex!important;align-items:center;justify-content:center;gap:3px;flex-wrap:nowrap}
+.card.mon.element-card .element-stat small{font-size:.85em;font-weight:750;line-height:1.1;opacity:.85}.card.mon.element-card .element-stat b{font-size:1em;line-height:1.1;font-weight:850}
+@media(max-width:700px){#duelScreen .slot .card.mon.element-card .stat .element-stat,#duelScreen .hand .card.mon.element-card .stat .element-stat{flex-direction:column;gap:0;line-height:1;overflow:visible}#duelScreen .slot .card.mon.element-card .element-stat b,#duelScreen .hand .card.mon.element-card .element-stat b{font-size:clamp(7px,1.75vw,9px)}#duelScreen .slot .card.mon.element-card .position{bottom:20px}#duelScreen .slot .card.mon.element-card .type-icons{display:none}}

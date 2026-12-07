@@ -1,0 +1,15 @@
+/* V15.1: badge art and progress; no duel styles changed. */
+.badge.badge-v151{position:relative;overflow:hidden;min-width:0;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#e9edf2,#9aa8b8);border:1px solid #8695a6;box-shadow:inset 0 1px 6px #fff7;filter:none;opacity:1;padding:8%;}
+.badge.badge-v151 .badge-image{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(.68);opacity:.55;}
+.badge.badge-v151 .badge-fallback{filter:grayscale(1);opacity:.55;}
+.badge.badge-v151.earned{background:radial-gradient(circle at 35% 25%,#fff8df,#d6bb7c);border:2px solid #d0a54e;box-shadow:0 0 10px #e6b94b55,inset 0 0 4px #fff9;}
+.badge.badge-v151.earned .badge-image,.badge.badge-v151.earned .badge-fallback{filter:none;opacity:1;}
+.badge.badge-v151 [hidden]{display:none!important;}
+.badge-case-intro{font-size:13px;color:#b9cadf;line-height:1.55;}
+.badge-case-region{padding:12px;margin:12px 0;border:1px solid #405470;border-radius:12px;background:#101d2e;}
+.badge-case-region h3{margin:0 0 12px;color:#f2d18a;font-size:15px;}
+.badge-case-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;}
+.badge-case-item{display:grid;gap:5px;align-content:start;min-width:0;text-align:center;}
+.badge-case-item small{font-size:10px;color:#c9d6e6;line-height:1.25;overflow-wrap:anywhere;}
+.badge-source{color:#9acbff;font-size:12px;}
+@media(max-width:650px){.badge-case-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}

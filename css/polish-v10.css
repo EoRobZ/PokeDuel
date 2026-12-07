@@ -1,0 +1,37 @@
+/* Arena assets contain no controls; all slots, cards and buttons remain HTML. */
+#duelScreen.active{background:linear-gradient(180deg,#10294030,#10294072 45%,#0a263ee0),var(--arena-art,url('images/arenas/brock.svg')) center/cover no-repeat,#25475a;}
+#duelScreen.active::before{background:linear-gradient(90deg,#0b243c55,transparent 25%,transparent 80%,#0b243c55);}
+#duelScreen .layout{gap:16px;}
+#duelScreen .sidebar{background:linear-gradient(150deg,#104660f2,#09273ff5);border-color:#63d7f3;box-shadow:0 8px 20px #082638a0,inset 0 0 0 2px #1b5270;}
+#duelScreen .arena{border:5px solid #f1c96b;border-radius:26px;background:radial-gradient(ellipse at 50% 35%,#399e8580,transparent 65%),repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 6px),linear-gradient(150deg,#1b7066f5,#104553f5);box-shadow:0 0 0 1px #fff0ab,0 0 0 4px #90602f,0 8px 0 3px #65492d,0 15px 24px #071c2ca0,inset 0 0 0 2px #fff0a877,inset 0 0 35px #062c3888;}
+#duelScreen .slot{background:linear-gradient(165deg,#72e7df24,#07384770);border-color:#8ce6e1;box-shadow:inset 0 1px 3px #caffff40,inset 0 -4px 12px #64f2df20;}
+#duelScreen .slot.target{background:#80774b9c;border-color:#ffe28c;box-shadow:0 0 0 2px #ffdf7644,0 0 14px #ffe18b88;}
+#duelScreen .slot.target::before{content:'ALVO';position:absolute;z-index:3;top:2px;right:3px;font-size:8px;font-weight:900;color:#422800;background:#ffe6a1;border-radius:4px;padding:2px 4px;pointer-events:none;}
+#duelScreen .slot.ready{border-color:#8affbc;box-shadow:0 0 10px #5df89c90;}
+#duelScreen .rowlabel{box-shadow:inset 0 1px 0 #fff3;}
+#duelScreen .card .art{background:radial-gradient(circle,#fff3c9 0 18%,#f6dda3 19% 35%,#fff4cd 36% 38%,#e0b978 39% 70%,#a77b4d);}
+#duelScreen .spell .art{background:radial-gradient(ellipse,#d3ffe8,#4dbe9d 50%,#25746c);}
+#duelScreen .trap .art{background:radial-gradient(ellipse,#ffe0f6,#b477b6 60%,#73527f);}
+#duelScreen .hand .card .art img{width:100%;height:125%;top:-12.5%;}
+#duelScreen .preview .card .art img{width:100%;height:120%;top:-10%;}
+#duelScreen .hand .card:hover{transform:translateY(-4px);filter:brightness(1.12);}
+#duelScreen .card .stat span{padding:2px 3px;border-radius:4px;background:#52292490;}
+#duelScreen .card .stat span:last-child{background:#173b5799;}
+#duelScreen .slot .card .stat span{padding:0 2px;}
+#duelScreen .player{background:linear-gradient(110deg,#1c6395,#143d64 55%,#082f4d);}
+#duelScreen .player.you{background:linear-gradient(110deg,#157f83,#11576a 55%,#0a354c);}
+#duelScreen .arena-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff4cc;font-size:11px;font-weight:800;text-shadow:0 1px 3px #092535;background:#0b324cbd;border:1px solid #89c5d35c;border-radius:9px;padding:5px 10px;}
+#duelScreen #battleSound{font-size:11px;padding:5px 9px;background:#19445f;border-color:#83c7db;}
+#duelScreen .arena-caption .arena-name{letter-spacing:1px;text-transform:uppercase;}
+#duelScreen .arena-caption .arena-name::before{content:'◆ ';color:#ffd66f;}
+#duelScreen .turn-enemy #turnLabel{color:#ffd0d8;border-color:#ff9eac;background:linear-gradient(#6e374b,#382b3a);box-shadow:0 0 10px #ff8eae50;}
+#duelScreen .hand .card[aria-disabled=true]{filter:saturate(.6);cursor:default;}
+#duelScreen .hand .card:focus-visible,#duelScreen button:focus-visible{outline:3px solid #fff0a5;outline-offset:2px;}
+#duelScreen .summon-pop{animation:arenaSummon .36s ease-out;}
+#duelScreen .evolve-pop{animation:arenaEvolve .5s ease-out;}
+@keyframes arenaSummon{0%{opacity:.2;transform:translateY(-9px) scale(.85);filter:brightness(1.8)}100%{opacity:1;transform:none;filter:none}}
+@keyframes arenaEvolve{0%,50%{filter:brightness(1.9);transform:scale(.94)}100%{filter:none;transform:none}}
+.polish-destroy{position:fixed;z-index:1000;pointer-events:none;color:#ffeeb4;font-size:42px;text-shadow:0 0 18px #ffba55;animation:arenaDestroy .48s ease-out forwards;}
+@keyframes arenaDestroy{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@media(max-height:850px) and (min-width:901px){#duelScreen .slot{height:clamp(62px,8.1vh,78px)}#duelScreen .hand .card{height:clamp(108px,14vh,140px)}#duelScreen .arena-caption{padding:3px 8px}#duelScreen .arena{gap:4px}}
+@media(prefers-reduced-motion:reduce){#duelScreen .summon-pop,#duelScreen .evolve-pop,.polish-destroy{animation:none!important;}}
