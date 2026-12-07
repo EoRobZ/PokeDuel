@@ -1,0 +1,88 @@
+/* Alpha 0.5 — approved portrait arena, presentation only. */
+#duelScreen.active{background:#091c28;}
+#duelScreen.active::before{background:linear-gradient(130deg,#19374538,transparent 65%);}
+#duelScreen .layout{max-width:1600px;grid-template-columns:clamp(185px,16.2vw,235px) minmax(0,1fr);gap:17px;padding:12px clamp(12px,1.6vw,24px) 18px;align-items:start;}
+#duelScreen .sidebar{padding:8px;gap:10px;border:1px solid #497986;background:linear-gradient(155deg,#163546,#0c2433);border-radius:14px;box-shadow:0 8px 24px #0003;}
+#duelScreen .panel,#duelScreen .preview,#duelScreen .hint{background:linear-gradient(155deg,#163546,#0c2433);border-color:#497986;}
+#duelScreen .preview{padding:10px;}
+#duelScreen .preview .card{width:min(100%,145px);height:auto;aspect-ratio:3/4;}
+#duelScreen .preview .card .name{font-size:15px;}
+#duelScreen .preview .card .kind{font-size:9px;}
+#duelScreen .preview .card .stat{font-size:11px;}
+#duelScreen .preview .card.support-art{padding:0;}
+#duelScreen .preview .card.support-art .full-card-art{object-fit:contain;}
+#duelScreen .duel{gap:7px;}
+#duelScreen .player{height:54px;min-height:54px;border:1px solid #b89555;border-radius:11px;background:linear-gradient(100deg,#193d52,#102b3c);box-shadow:none;padding:7px 13px;}
+#duelScreen .player.you{border-color:#5bada6;background:linear-gradient(100deg,#195d61,#103743);}
+#duelScreen .avatar{width:36px;height:36px;border-width:1px;box-shadow:none;}
+#duelScreen .identity strong{font-size:18px;}
+#duelScreen .life b{font-size:23px;}
+#duelScreen .meter{height:5px;}
+#duelScreen .arena-stage{position:relative;isolation:isolate;padding:13px 14px 14px;border-radius:17px;border:1px solid #9c8250;overflow:hidden;background:linear-gradient(0deg,#0b2537ba,#0b25373d),var(--arena-art,url('../images/arenas/brock.svg')) center/cover no-repeat,#16343e;box-shadow:0 10px 28px #0005;}
+#duelScreen .arena{--mon-h:clamp(79px,10vh,110px);--support-h:clamp(68px,8.3vh,94px);position:relative;isolation:isolate;max-width:820px;width:100%;margin:0 auto;padding:10px 12px 12px;display:grid;gap:5px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;}
+#duelScreen .arena::before,#duelScreen .arena::after{content:'';position:absolute;inset:0;left:0;top:0;width:auto;aspect-ratio:auto;transform:none;border:0;border-radius:0;pointer-events:none;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);}
+#duelScreen .arena::before{z-index:-2;background:linear-gradient(150deg,#d1ac67,#75582d 32%,#f3d28b 70%,#a47e3e);}
+#duelScreen .arena::after{inset:3px;z-index:-1;background:radial-gradient(ellipse at 50% 55%,#27766f 0,#18534f 55%,#103b40 100%);}
+#duelScreen .rowline{grid-template-columns:64px minmax(0,1fr);gap:6px;margin:0 auto;width:100%;align-items:center;}
+#duelScreen .enemy-support-row{width:80%;}
+#duelScreen .enemy-mon-row{width:86%;}
+#duelScreen .player-mon-row{width:92%;}
+#duelScreen .player-support-row{width:97%;}
+#duelScreen .arena .rowlabel{background:none;border:0;box-shadow:none;color:#d9f0ec;letter-spacing:.6px;font-size:9px;font-weight:800;padding:2px;overflow-wrap:normal;}
+#duelScreen .arena .rowlabel small{color:#b4d4d2;font-size:8px;}
+#duelScreen .arena .slots{gap:6px;}
+#duelScreen .arena .slot{--slot-h:var(--mon-h);height:var(--slot-h);display:grid;place-items:center;padding:0;min-width:0;position:relative;overflow:hidden;border:1px solid #73b4af9c;border-radius:8px;background:linear-gradient(145deg,#173f4166,#123d4488);box-shadow:inset 0 0 14px #75c5aa11;}
+#duelScreen .arena .slot.support{--slot-h:var(--support-h);border-color:#72aaa77a;}
+#duelScreen .arena .slot:empty::after{content:'◇';position:absolute;display:grid;place-items:center;width:54%;height:86%;max-width:75px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed #87bcb36b;border-radius:5px;color:#91c5bc99;font-size:18px;pointer-events:none;}
+#duelScreen .arena .slot.support:empty::after{content:'✧';height:82%;max-width:60px;}
+#duelScreen .arena .slot.target{background:#756a3b70;border-color:#ffe28c;box-shadow:inset 0 0 12px #ffdc7c55;}
+#duelScreen .arena .slot.ready{border-color:#8affbc;box-shadow:inset 0 0 12px #5df89c55;}
+#duelScreen .arena .slot>.card{width:min(72%,calc((var(--slot-h) - 10px)*.75));height:auto;aspect-ratio:3/4;max-width:none;max-height:none;align-self:center;justify-self:center;transform:none;rotate:0deg;transform-origin:center;flex:none;gap:1px;padding:2px;border-radius:5px;border-width:1px;}
+#duelScreen .arena .slot>.card.defense-position{rotate:90deg;}
+#duelScreen .arena .slot>.card.selected{transform:none;box-shadow:0 0 0 2px #e9bd5b,0 0 12px #e9bd5b66;}
+#duelScreen .arena .slot>.card.back,#duelScreen .arena .slot>.card.support-art{padding:0;}
+#duelScreen .arena .slot>.card .position{display:none;}
+#duelScreen .arena .slot-position{position:absolute;bottom:3px;right:3px;z-index:5;background:#0b2731ed;border:1px solid #779b9f;color:#e3f4f0;font-size:8px;line-height:1.15;font-weight:800;padding:2px 3px;border-radius:3px;pointer-events:none;}
+#duelScreen .arena .slot .ready-badge{bottom:3px;left:3px;}
+#duelScreen .arena .slot .assist-tag{top:3px;bottom:auto;right:3px;font-size:9px;}
+#duelScreen .arena .slot>.card.mon.element-card .card-heading{padding:1px 2px;gap:1px;}
+#duelScreen .arena .slot>.card.mon.element-card .name{font-size:9px;}
+#duelScreen .arena .slot>.card.mon.element-card .kind{font-size:7px;}
+#duelScreen .arena .slot>.card.mon.element-card .type-icons{display:none;}
+#duelScreen .arena .slot>.card.mon.element-card .stat{gap:1px;font-size:8px;}
+#duelScreen .arena .slot>.card.mon.element-card .stat .element-stat{flex-direction:column;gap:0;padding:1px;line-height:1;}
+#duelScreen .arena .slot>.card.mon.element-card .stat b{font-size:8px;}
+#duelScreen .arena .slot>.card.mon.element-card .art{min-height:0;}
+#duelScreen .arena .slot>.card.mon.element-card .art img{width:100%;height:100%;top:0;}
+#duelScreen .midline{margin:0 10%;height:23px;padding:0;}
+#duelScreen #turnLabel{font-size:10px;padding:3px 12px;letter-spacing:1px;}
+#duelScreen .hand{display:flex;align-items:flex-start;justify-content:center;gap:14px;min-height:0;padding:4px 0 5px;flex-wrap:nowrap;}
+#duelScreen .hand>.card{width:clamp(70px,10vh,110px);height:auto;aspect-ratio:3/4;flex:0 1 auto;min-width:0;padding:4px;gap:2px;border-radius:6px;}
+#duelScreen .hand>.card.support-art{padding:0;}
+#duelScreen .hand>.card.support-art .full-card-art,#duelScreen .arena .slot>.card.support-art .full-card-art{object-fit:contain;}
+#duelScreen .hand>.card.mon.element-card .name{font-size:11px;}
+#duelScreen .hand>.card.mon.element-card .kind{font-size:8px;}
+#duelScreen .hand>.card.mon.element-card .stat{font-size:9px;gap:2px;}
+#duelScreen .hand>.card.mon.element-card .stat .element-stat{flex-direction:column;gap:0;padding:1px;}
+#duelScreen .hand>.card.mon.element-card .type-icon{width:12px;height:12px;font-size:8px;}
+#duelScreen .hand .empty-hand{width:100%;}
+#duelScreen .fusion-toolbar{margin:0;}
+#duelScreen .actionbar{padding:3px 0;}
+#duelScreen .arena.perspective-off::before,#duelScreen .arena.perspective-off::after{clip-path:none;border-radius:9px;}
+#duelScreen .arena.perspective-off .rowline{width:100%;}
+#duelScreen #arenaPerspective{font-size:10px;padding:4px 8px;border:1px solid #73939f;background:#173d4a;color:#e7f4f5;}
+#duelScreen #arenaPerspective:hover{background:#2c626d;}
+@media(max-width:1050px){#duelScreen .layout{grid-template-columns:180px minmax(0,1fr);gap:10px;padding:8px;}#duelScreen .arena-stage{padding:7px;}#duelScreen .arena{padding:8px;--mon-h:94px;--support-h:78px;}#duelScreen .rowline{grid-template-columns:52px minmax(0,1fr);gap:4px;}#duelScreen .arena .slots{gap:4px;}#duelScreen .arena .rowlabel{font-size:8px;}#duelScreen .hand{gap:8px;}}
+@media(max-width:760px){#duelScreen .layout{display:flex;flex-direction:column;align-items:stretch;}#duelScreen .duel{order:-1;}#duelScreen .sidebar{display:flex;flex-direction:column;}#duelScreen .arena-stage{padding:5px;}#duelScreen .arena{padding:5px;--mon-h:clamp(72px,13vw,94px);--support-h:clamp(61px,11vw,78px);}#duelScreen .arena::before,#duelScreen .arena::after{clip-path:none;border-radius:9px;}#duelScreen .arena .rowline{width:100%;grid-template-columns:48px minmax(0,1fr);gap:3px;}#duelScreen .arena .slots{gap:3px;}#duelScreen .arena .rowlabel{font-size:7px;letter-spacing:0;}#duelScreen .arena .rowlabel small{font-size:6px;}#duelScreen .arena .slot>.card.mon.element-card .name{font-size:7px;}#duelScreen .arena .slot>.card.mon.element-card .kind{font-size:6px;}#duelScreen .arena .slot>.card.mon.element-card .stat b{font-size:7px;}#duelScreen .arena .slot-position{font-size:6px;padding:1px;bottom:1px;right:1px;}#duelScreen .hand{gap:5px;min-height:0;}#duelScreen .hand>.card{width:min(18%,93px);padding:2px;}#duelScreen .hand>.card.mon.element-card .name{font-size:9px;}#duelScreen .hand>.card.mon.element-card .kind{font-size:7px;}#duelScreen .hand>.card.mon.element-card .type-icons{display:none;}#duelScreen .player{padding:5px;gap:5px;}#duelScreen .identity strong{font-size:15px;}#duelScreen .life b{font-size:18px;}#duelScreen .avatar{width:29px;height:29px;}#duelScreen .arena-caption{flex-wrap:wrap;}#duelScreen #arenaPerspective{display:none;}}
+/* Preserve the upright card during the original attack lunge. */
+.combat-fly>.card{width:100%;height:100%;aspect-ratio:3/4;rotate:0deg;}
+.combat-fly>.card.mon.element-card{padding:2px;gap:1px;}
+.combat-fly>.card.mon.element-card .card-heading{padding:1px 2px;}
+.combat-fly>.card.mon.element-card .name{font-size:9px;}
+.combat-fly>.card.mon.element-card .kind{font-size:7px;}
+.combat-fly>.card.mon.element-card .type-icons,.combat-fly>.card .position{display:none;}
+.combat-fly>.card.mon.element-card .stat{font-size:8px;gap:1px;}
+.combat-fly>.card.mon.element-card .stat .element-stat{flex-direction:column;gap:0;padding:1px;}
+
+/* Avoid overlapping the existing target label with the elemental prediction. */
+#duelScreen .arena .slot.assist-good::before,#duelScreen .arena .slot.assist-bad::before,#duelScreen .arena .slot.assist-neutral::before,#duelScreen .arena .slot.assist-unknown::before{content:none;}
