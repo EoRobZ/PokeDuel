@@ -51,9 +51,9 @@ let active=null;
 function show(key,done=()=>{},mode='read'){
  if(!scenes[key]||active)return false;
  const dlg=$('storyDialog'), scene=scenes[key];let i=0;active=key;
- function paint(){const l=scene.lines[i];$('storyTitle').textContent=scene.title;$('storyTag').textContent=scene.tag;$('storyCount').textContent=`${i+1} / ${scene.lines.length}`;$('storySpeaker').textContent=l.speaker;$('storyText').textContent=l.text;$('storyArt').style.backgroundImage=`linear-gradient(180deg,#0b182c15,#091b30c0),url('images/${scene.arena?'arenas/'+scene.arena+'.svg':'ui/'+scene.art+'.webp'}')`;const portrait=$('storyPortrait');portrait.hidden=!l.portrait;portrait.onerror=()=>{portrait.hidden=true};if(l.portrait){const path='images/ui/'+l.portrait+'.webp';if(portrait.getAttribute('src')!==path)portrait.src=path;portrait.alt=l.speaker;}else portrait.removeAttribute('src');$('storyPrevious').disabled=i===0;$('storyNext').textContent=i===scene.lines.length-1?(mode==='duel'?'⚔ Aceitar desafio':'Concluir cena'):'Continuar ›';}
- function finish(){mark(key);active=null;dlg.close();$('storyPortrait').removeAttribute('src');done();}
- function cancel(){active=null;dlg.close();$('storyPortrait').removeAttribute('src');}
+ function paint(){const l=scene.lines[i];$('storyTitle').textContent=scene.title;$('storyTag').textContent=scene.tag;$('storyCount').textContent=`${i+1} / ${scene.lines.length}`;$('storySpeaker').textContent=l.speaker;$('storyText').textContent=l.text;$('storyArt').style.backgroundImage=`linear-gradient(180deg,#0b182c15,#091b30c0),url('images/${scene.arena?'arenas/'+scene.arena+'.svg':'ui/'+scene.art+'.webp'}')`;const portrait=$('storyPortrait');const id=l.portrait||(l.speaker==='Professor Carvalho'?'professor-oak':null);if(id)TrainerArt.set(portrait,id,l.speaker);else TrainerArt.clear(portrait);$('storyPrevious').disabled=i===0;$('storyNext').textContent=i===scene.lines.length-1?(mode==='duel'?'⚔ Aceitar desafio':'Concluir cena'):'Continuar ›';}
+ function finish(){mark(key);active=null;dlg.close();TrainerArt.clear($('storyPortrait'));done();}
+ function cancel(){active=null;dlg.close();TrainerArt.clear($('storyPortrait'));}
  $('storyPrevious').onclick=()=>{if(i>0){i--;paint()}};$('storyNext').onclick=()=>{if(i<scene.lines.length-1){i++;paint()}else finish()};$('storySkip').onclick=finish;$('storyClose').onclick=cancel;dlg.oncancel=e=>{e.preventDefault();cancel()};paint();dlg.showModal();return true;
 }
 function readPending(done){const key=pending()[0];if(key)return show(key,()=>readPending(done));done();return false;}

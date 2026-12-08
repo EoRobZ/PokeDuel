@@ -1,0 +1,8 @@
+/* Static PNG artwork: no extra animation or continuous effects. */
+.trainer-intro-portrait img,.trainer-portrait{object-fit:contain;object-position:center bottom;animation:none!important;transition:none!important}
+.trainer-dialog-art{display:block;float:left;width:auto;max-width:35%;height:clamp(125px,25vh,210px);object-fit:contain;object-position:center bottom;margin:0 14px 8px 0}
+.trainer-result-art{display:block;width:auto;height:clamp(105px,20vh,175px);max-width:65%;object-fit:contain;margin:0 auto 10px}
+.kanto-event:has(.trainer-dialog-art),#modalBody:has(.trainer-dialog-art){display:flow-root}
+#modalBody:has(.trainer-dialog-art) .buttons-row{clear:both}
+#storyPortrait[hidden],.trainer-dialog-art[hidden],.trainer-portrait[hidden]{display:none!important}
+@media(max-width:600px){.trainer-dialog-art{max-width:32%;height:clamp(95px,20vh,155px);margin-right:10px}}
