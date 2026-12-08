@@ -39,7 +39,7 @@
     // Rebuild allowed fields only; unknown input never becomes storage keys or executable HTML.
     return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:raw.exportedAt,data:{
       profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7},
-      campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{})},
+      campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{}),story:Story.clean(c.story)},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
       records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects,journey:Journey.clean(d.journey)
     }};
