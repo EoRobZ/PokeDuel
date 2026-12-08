@@ -1,0 +1,11 @@
+/* Alpha 0.9.5 — static custom achievement art. No polling or persistent animations. */
+.journey-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.journey-trophy,.journey-trophy.unlocked{background:#102736;color:#ecf4f7;border:1px solid #3b5361;border-radius:10px;gap:12px;padding:10px;min-height:110px;align-items:center}
+.journey-trophy:not(.unlocked){background:#1e2d36;color:#ced8df;border-color:#465661}
+.journey-trophy.unlocked{border-color:#bca366;border-left-width:4px}
+.journey-trophy.unlocked.bronze{border-left-color:#bf8b60}.journey-trophy.unlocked.prata{border-left-color:#b9d2df}.journey-trophy.unlocked.ouro{border-left-color:#e8c15d}.journey-trophy.unlocked.platina{border-left-color:#82d7ef}
+.journey-trophy .trophy-art{width:88px;height:88px;flex:0 0 88px;object-fit:contain;border-radius:8px;display:block;background:#061923}
+.journey-trophy:not(.unlocked) .trophy-art{filter:grayscale(1);opacity:.52}
+.journey-trophy strong{font-size:14px;line-height:1.25}.journey-trophy small{color:#bbcbd4}.journey-trophy.unlocked small{color:#d7e2e9}.journey-trophy progress{accent-color:#a4b8c6}.journey-trophy.unlocked progress{accent-color:#d5b35d}
+.journey-toast{display:flex;align-items:center;gap:12px;padding:10px 14px;max-width:min(360px,90vw)}.journey-toast .trophy-art{width:56px;height:56px;flex:none;border-radius:7px}.journey-toast-copy{display:grid;gap:5px}.journey-toast-copy small{font-size:9px;letter-spacing:.07em;color:#e6c878}.journey-toast-copy strong{font-size:14px;color:#fff2c3}
+@media(max-width:600px){.journey-list{grid-template-columns:1fr}.journey-trophy .trophy-art{width:72px;height:72px;flex-basis:72px}.journey-trophy{min-height:92px}}
