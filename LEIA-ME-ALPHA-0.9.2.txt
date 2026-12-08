@@ -1,0 +1,15 @@
+POKÉMON DUEL — ALPHA 0.9.2 | PRIMEIRO BOOSTER
+Base necessária: Alpha 0.9.1 (Kanto: Além dos Ginásios).
+
+1. Exporte um backup JSON antes da instalação.
+2. Extraia este ZIP na raiz do repositório PokeDuel e aceite substituir os arquivos.
+3. No GitHub Desktop, faça Commit to main + Push origin.
+4. Após a publicação, abra a página e pressione Ctrl+F5.
+
+O Professor Carvalho orienta o jogador ao alcançar saldo de 10 PP, fora do duelo.
+Clique em Loja, compre o Pacote Inicial por 10 PP e revele suas cinco cartas.
+A quinta revelação credita 10 PP automaticamente, uma vez, junto ao salvamento.
+O tutorial pode ser retomado ao reabrir o jogo. As cartas ficam na coleção.
+Jogadores que já compraram boosters antes deste patch não recebem o bônus novamente;
+podem consultar o guia em Regras. A estrutura de save anterior é mantida.
+Não há novas imagens, nem alteração das regras de combate.
