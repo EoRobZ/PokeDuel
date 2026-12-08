@@ -3,7 +3,7 @@ window.BoosterTutorial=(()=>{
  'use strict';
  const stage=()=>shopState.boosterTutorial||'new';
  const active=()=>!!playerProfile&&!window.duelSync?.online;
- const safe=()=>active()&&!$('introScreen').classList.contains('active')&&!$('duelScreen').classList.contains('active');
+ const safe=()=>!window.DuelCheckpoint?.hasPending()&&active()&&!$('introScreen').classList.contains('active')&&!$('duelScreen').classList.contains('active');
  const pending=()=>active()&&(['intro','shop','opening','reward'].includes(stage())||(stage()==='new'&&shopState.boosters.opened===0&&shopState.points>=10));
  const update=phase=>{const next={...shopState,boosterTutorial:phase};if(!saveShopState(next))return false;shopState=next;return true;};
  let scheduled=false;

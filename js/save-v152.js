@@ -39,7 +39,7 @@
     // Rebuild allowed fields only; unknown input never becomes storage keys or executable HTML.
     return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:raw.exportedAt,data:{
       profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7},
-      campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{}),story:Story.clean(c.story)},
+      campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{}),story:Story.clean(c.story),expansion:Expansion.clean(c.expansion)},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
       records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects,journey:Journey.clean(d.journey)
     }};
@@ -85,7 +85,7 @@
     const preview=el('div','save-preview'), apply=el('button','save-restore','Restaurar este backup');apply.type='button';apply.disabled=true;
     let pending=null, generation=0;
     input.onchange=async()=>{const gen=++generation;pending=null;apply.disabled=true;preview.replaceChildren();const f=input.files?.[0];if(!f)return;try{assert(f.size<=MAX,'Arquivo grande demais (limite de 8 MB).');const data=validate(JSON.parse(await f.text()));if(gen!==generation||!dialog.open)return;pending=data;preview.append(el('strong','','Backup válido · '+new Date(data.exportedAt).toLocaleString('pt-BR')),stats(data));apply.disabled=false;status.textContent='Confira o resumo antes de restaurar.';}catch(e){if(gen===generation)status.textContent='Não foi possível ler o backup: '+e.message;}};
-    apply.onclick=async()=>{if(!pending||inDuel())return;if(!confirm('Restaurar este backup? O progresso atual será substituído.'))return;try{restore(pending);apply.disabled=true;await window.duelSync.flush();status.textContent='Backup restaurado. Reabrindo o jogo…';location.reload();}catch(e){status.textContent=e.message;}};
+    apply.onclick=async()=>{if(!pending||inDuel())return;if(!confirm('Restaurar este backup? O progresso atual será substituído.'))return;try{restore(pending);window.DuelCheckpoint?.clear();apply.disabled=true;await window.duelSync.flush();status.textContent='Backup restaurado. Reabrindo o jogo…';location.reload();}catch(e){status.textContent=e.message;}};
     body.append(input,preview,apply,status,el('small','','O backup não inclui um duelo em andamento, imagens, GIFs nem configurações temporárias do modo desenvolvedor.'));
     if(inDuel()) status.textContent='Encerre ou saia do duelo antes de exportar/restaurar.';
     if(!dialog.open)dialog.showModal();
