@@ -1,0 +1,17 @@
+POKEMON DUEL - INSTALADOR DE TREINADORES V1
+
+1. Extraia na raiz do jogo (junto ao index.html).
+2. Execute INSTALAR-TREINADORES.bat no Windows.
+3. Escolha 1 (Kanto, 19) ou 2 (colecao, 110).
+4. Confira relatorio-treinadores.txt.
+
+Destino: images/trainers/<regiao>/<nome>.png.
+PNG com transparencia validada por amostragem, ate 640 px no maior lado, sem ampliar imagens pequenas.
+Arquivos existentes sao preservados. Nenhum arquivo de codigo, save ou retrato atual em images/ui e alterado.
+As artes novas ficam disponiveis para integracao futura; a Alpha 0.9.9 ainda usa os retratos anteriores em images/ui.
+
+Colecao inicial, nao exaustiva, de Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Galar e Paldea.
+Nao inclui todos os treinadores de todas as regioes; Ilhas Laranja e Alola nao estao nesta lista.
+Fontes individuais em treinadores.csv. Artes oficiais Pokemon: direitos de seus respectivos titulares.
+Fonte de catalogo: https://www.pokepedia.fr/ . O uso em projeto de fas nao equivale a uma autorizacao dos titulares.
+O instalador precisa de internet e Windows PowerShell 5.1. Nao testado integralmente no Windows.
