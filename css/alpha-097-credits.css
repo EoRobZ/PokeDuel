@@ -1,0 +1,17 @@
+/* Static credits: no runtime effects, independent of game progress. */
+#creditsDialog{box-sizing:border-box;width:min(740px,94vw);max-height:88vh;padding:0;background:#102839;color:#edf6fa;border:1px solid #c1a66c;border-radius:14px;overflow:auto;box-shadow:0 18px 50px #0008}
+#creditsDialog .modal-head{position:sticky;top:0;z-index:1;background:#132e40;padding:14px 18px;border-bottom:1px solid #567181;margin:0}
+#creditsDialog .modal-head h2{color:#f4dfad;margin:0}
+.credits-content{padding:18px;display:grid;gap:15px}
+.credits-hero{padding:22px 18px;text-align:center;border:1px solid #aa905b;border-radius:12px;background:radial-gradient(ellipse at top,#24566b,#132c40 80%)}
+.credits-kicker{letter-spacing:.14em;font-size:11px;font-weight:700;color:#e2c57e}
+.credits-hero h3{margin:8px 0;font-size:clamp(23px,4vw,32px);color:#ffe3a3;letter-spacing:.02em}
+.credits-hero p,.credits-section p{margin:8px 0 0;line-height:1.6;color:#d8e7ed}
+.credits-section{padding:15px 16px;border:1px solid #395a6c;border-radius:10px;background:#172f40}
+.credits-section h3{color:#f5d58f;font-size:16px;margin:0 0 8px}
+#creditsContributors{padding:0;list-style:none;margin:12px 0 0;display:grid;gap:7px}
+#creditsContributors li{padding:10px 12px;border-radius:6px;background:#102636;border-left:3px solid #bd9b55;display:grid;gap:3px}
+#creditsContributors strong{color:#fff1ce}#creditsContributors span,.credits-empty{font-size:12px;color:#c4d9e3;line-height:1.5}
+#creditsDialog .credits-legal{font-size:12px;color:#bad0da;line-height:1.6}
+body.onboarding .main-nav #creditsBtn{display:inline-flex}
+body:has(#duelScreen.active) #creditsBtn{display:none}

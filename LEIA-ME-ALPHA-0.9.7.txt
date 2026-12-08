@@ -1,0 +1,18 @@
+POKÉMON DUEL — ALPHA 0.9.7
+Mapa vivo e créditos da comunidade
+Base: Alpha 0.9.6 (mapa ilustrado de Kanto).
+
+Instale extraindo na raiz do repositório, substituindo os arquivos existentes.
+Faça backup do progresso e use Commit + Push origin. Atualize com Ctrl+F5.
+
+MAPA: indicadores dinâmicos de progresso, próximo objetivo, rotas e animações curtas.
+Em celulares, deslize o mapa horizontalmente. Movimento reduzido é respeitado.
+
+CRÉDITOS: botão no menu; declaração de projeto de fãs gratuito e sem fins lucrativos.
+Para incluir colaboradores, edite data/credits.js. Cada entrada tem name e contribution.
+Use nomes/apelidos autorizados pelas pessoas. Não inclua dados pessoais sem autorização.
+Exemplo: { name: "Apelido", contribution: "Sugestões e testes" },
+Nenhum nome real foi inventado; a lista começa preparada para preenchimento.
+
+O patch não altera a economia, o motor de combate, as regras de desbloqueio ou o save.
+Testes de interface com estados de campanha simulados; teste a publicação real após instalar.
