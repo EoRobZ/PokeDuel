@@ -1,0 +1,16 @@
+/* Alpha 0.9.9 — editor only: avoid expensive repaint/animation on dozens of cards. */
+#deckDialog::backdrop{backdrop-filter:none;background:#071321e8}
+#deckDialog .card,#deckDialog .card.mon.element-card{box-shadow:none;animation:none;transition:none}
+#deckDialog .card .art,#deckDialog .card .art img{box-shadow:none;filter:none;animation:none;transition:none}
+#deckDialog .card.shiny-card .art::after{animation:none;background-size:100% 100%;opacity:.35}
+#deckDialog .card .name,#deckDialog .card .kind{text-shadow:none}
+#deckDialog .swap-card{transition:none;contain:layout paint style;min-width:0}
+#deckDialog .swap-card.picked{outline:2px solid #ffcf60;outline-offset:-2px;box-shadow:none}
+#deckDialog .deck-editor-grid{overscroll-behavior:contain;scrollbar-gutter:stable}
+#deckDialog .deck-view-tools{display:flex;justify-content:flex-end;margin:0 0 8px}
+#deckDialog .deck-view-mode{font-size:12px;padding:7px 12px}
+#deckDialog .deck-compact .deck-editor-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+#deckDialog .deck-compact-card{width:100%;display:grid;gap:4px;padding:9px;color:#f4f6fa;background:#1d3045;min-height:74px;border-radius:6px;overflow-wrap:anywhere}
+#deckDialog .deck-compact-card strong{font-size:13px;color:#f1d394}
+#deckDialog .deck-compact-card small{font-size:10px;line-height:1.3;color:#d1e3ee}
+@media(max-width:700px){#deckDialog{padding:10px}#deckDialog .deck-editor-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}#deckDialog .deck-compact .deck-editor-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}

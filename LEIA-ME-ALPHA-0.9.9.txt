@@ -1,0 +1,9 @@
+POKEMON DUEL — ALPHA 0.9.9 | Performance & Stability
+Base: 0.9.8.1, incluindo o patch de creditos Rafael/Tomas se aplicado.
+Extraia este ZIP na raiz do repositorio e aceite substituir. Commit + Push origin.
+
+Editor: selecao sem recriar cartas; troca incremental; pagina/filtros preservados; sprites estaticos sob demanda; cache de caminhos; modo compacto opcional sem imagens.
+Magias: primeiro turno permite preparar; uso direto da mao a partir do segundo turno, inclusive CPU; uma acao de suporte por turno. Armadilhas mantem suas condicoes.
+Sem alteracao do formato de save. Faca backup antes de atualizar.
+Teste Chromium: 20 selecoes 147,7 ms antes / 1,2 ms depois, em ambiente simulado, sprites de teste; 70 nos preservados; troca preserva 39 das 40 cartas; modo compacto sem imagens; Doce Raro evolui Geodude no segundo turno e CPU usa Pocao. Nao representa FPS ou tempo em aparelhos reais.
+Insignias: nao incluidas neste patch; arquivos existentes preservados.
