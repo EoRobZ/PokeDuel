@@ -1,8 +1,5 @@
-/* CRÉDITOS DO PROJETO — edite esta lista para acrescentar nomes.
-   Use o nome ou apelido aprovado pelo próprio colaborador.
-   Exemplo de entrada (remova os // para usar e substitua os dados):
-   { name: "Nome ou apelido", contribution: "Sugestões e testes de jogabilidade" },
-   Cada pessoa pode ter várias contribuições na mesma descrição. */
+/* CRÉDITOS DO PROJETO — acrescente nomes e contribuições nesta lista. */
 window.POKEDUEL_CREDITS = [
-  // { name: "Nome ou apelido", contribution: "Ideias, dicas e feedback" },
+  { name: "Rafael Pertile", contribution: "Avaliação crítica das mecânicas, análise de desempenho e avaliação geral da experiência de jogo." },
+  { name: "Tomas Lincoln", contribution: "Colaboração no desenvolvimento do projeto e testes da versão Alpha." },
 ];
