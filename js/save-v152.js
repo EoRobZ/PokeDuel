@@ -5,7 +5,7 @@
   const keys = {
     profile:'pokemon-duel-player-v5', campaign:'pokemon-duel-campaign', rewards:'pokemon-duel-rewards',
     shop:'pokemon-duel-shop-v14', records:'pokemon-duel-records-v7',
-    sound:'pokemon-duel-sound', animations:'pokemon-duel-animations', assist:'pokemon-duel-assist',music:'pokemon-duel-music',fieldAnimations:'pokemon-duel-field-animations',elementalEffects:'pokemon-duel-elemental-effects'
+    sound:'pokemon-duel-sound', animations:'pokemon-duel-animations', assist:'pokemon-duel-assist',music:'pokemon-duel-music',fieldAnimations:'pokemon-duel-field-animations',elementalEffects:'pokemon-duel-elemental-effects',journey:'pokemon-duel-journey-082'
   };
   const obj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
   const integer = v => Number.isSafeInteger(v) && v >= 0;
@@ -15,14 +15,14 @@
   const cardIds = (a, monOnly=false) => Array.isArray(a) && a.every(id=>{const c=cardById.get(id);return c && (!monOnly||c.kind==='mon');});
   function snapshot() {
     return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:new Date().toISOString(),data:clone({
-      profile:playerProfile, campaign, rewards:earnedCards, shop:shopState, records:duelRecords,
+      profile:playerProfile, campaign, rewards:earnedCards, shop:shopState, records:duelRecords,journey:Journey.exportState(),
       sound:soundEnabled?'on':'off',animations:animationsEnabled?'on':'off',assist:assistMode,music:musicEnabled?'on':'off',fieldAnimations:fieldAnimationsEnabled?'on':'off',elementalEffects:elementalEffectsEnabled?'on':'off'
     })};
   }
   function validate(raw) {
     assert(obj(raw)&&raw.format===FORMAT&&raw.schemaVersion===SCHEMA,'Arquivo incompatível: selecione um backup do Pokémon Duel (formato 1).');
     assert(typeof raw.exportedAt==='string'&&Number.isFinite(Date.parse(raw.exportedAt)),'Data do backup inválida.');
-    const d=obj(raw.data)?{music:'off',fieldAnimations:'on',elementalEffects:'on',...raw.data}:raw.data;
+    const d=obj(raw.data)?{music:'off',fieldAnimations:'on',elementalEffects:'on',journey:Journey.clean(null),...raw.data}:raw.data;
     assert(obj(d)&&Object.keys(keys).every(k=>Object.hasOwn(d,k)),'Backup incompleto.');
     const p=d.profile, c=d.campaign, s=d.shop;
     assert(obj(p)&&Object.hasOwn(starterThemes,p.theme)&&cardIds(p.deck)&&p.deck.length===40,'Deck inicial ou deck ativo inválido.');
@@ -41,7 +41,7 @@
       profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7},
       campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{})},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
-      records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects
+      records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects,journey:Journey.clean(d.journey)
     }};
   }
   function inDuel(){return $('duelScreen').classList.contains('active')&&!game?.over;}
