@@ -30,7 +30,7 @@ const isNew=c=>c?.id?.startsWith?.('asc-'),skill=c=>skills[c?.baseId||c?.id], ab
 const rand=()=>duelRandom(), pick=a=>a.length?a[Math.floor(rand()*a.length)]:null;
 const heal=(side,n)=>{if(s(side).lp>0)s(side).lp=Math.min(MAXLP,s(side).lp+n)};
 function effective(u){return CombatRules.effective(u,u?.c,game?.ascField&&resolveCard(game.ascField))}
-function addStatus(u,key){if(!u||!statusInfo[key])return;u.status??={};if(u.status[key])return;u.status[key]={left:statusInfo[key][2],penalty:0};note(`${u.faceDown?'Um Pokémon oculto':u.c.name}: ${statusInfo[key][1]}.`)}
+function addStatus(u,key){if(!u||!statusInfo[key])return;u.status??={};if(u.status[key])return;u.status[key]={left:statusInfo[key][2],penalty:0};battleSound('status');note(`${u.faceDown?'Um Pokémon oculto':u.c.name}: ${statusInfo[key][1]}.`)}
 function blocked(u){return CombatRules.blocked(u)}
 function direct(u){return ability(u)==='direct'}
 function original(u){return resolveCard(u.originalId)||u.c}
@@ -38,7 +38,7 @@ function removeEquip(side,u){if(u.equip){const c=resolveCard(u.equip);if(c)s(sid
 function owner(side,u){return u.control?.side||side}
 function send(side,i,toHand=false){const p=s(side),u=p.mon[i];if(!u)return false;const home=s(owner(side,u));if(toHand&&home.hand.length>=N)return false;removeEquip(owner(side,u),u);home[toHand?'hand':'grave'].push(original(u));p.mon[i]=null;return true}
 function enemyVisible(side){return s(other(side)).mon.map((u,i)=>({u,i})).filter(x=>x.u&&!x.u.faceDown)}
-function entry(side,i){const u=s(side).mon[i];if(!u||u.faceDown||u.entryDone)return;u.entryDone=true;const a=ability(u);if(!a)return;const enemies=enemyVisible(side),chosen=pick(enemies)?.u;switch(a){case'sleep':case'confuse':case'powder':if(chosen&&(a!=='powder'||rand()<.5))addStatus(chosen,a==='confuse'?'confuse':'sleep');break;case'frost':if(chosen&&rand()<.25)addStatus(chosen,'freeze');break;case'care':heal(side,500);note('Cuidado Natural: +500 LP.');break;case'copy':if(chosen){u.originalId=u.c.id;u.c=chosen.c;note('Ditto transformou-se em '+u.c.name+'.');}break;case'flip':if(chosen){chosen.pos=chosen.pos==='atk'?'def':'atk';chosen.faceDown=false;note('Manipulação Psíquica alterou a posição.');}break;}}
+function entry(side,i){const u=s(side).mon[i];if(!u||u.faceDown||u.entryDone)return;u.entryDone=true;const a=ability(u);if(!a)return;const enemies=enemyVisible(side),chosen=pick(enemies)?.u;switch(a){case'sleep':case'confuse':case'powder':if(chosen&&(a!=='powder'||rand()<.5))addStatus(chosen,a==='confuse'?'confuse':'sleep');break;case'frost':if(chosen&&rand()<.25)addStatus(chosen,'freeze');break;case'care':heal(side,500);battleSound('heal');note('Cuidado Natural: +500 LP.');break;case'copy':if(chosen){u.originalId=u.c.id;u.c=chosen.c;battleSound('skill');note('Ditto transformou-se em '+u.c.name+'.');}break;case'flip':if(chosen){chosen.pos=chosen.pos==='atk'?'def':'atk';chosen.faceDown=false;note('Manipulação Psíquica alterou a posição.');}break;}}
 function summon(side,i){const u=s(side).mon[i];if(takeTrap(other(side),'asc-mine'))damage(side,500);if(takeTrap(other(side),'asc-ambush'))u.ambush=true;entry(side,i)}
 function revealEntry(u){for(const side of ['player','enemy']){const i=s(side).mon.indexOf(u);if(i>=0){entry(side,i);break;}}}
 function onEvolution(side,u){if(u.equip&&!u.c.types.includes(resolveCard(u.equip)?.equipType))removeEquip(owner(side,u),u);delete u.originalId;u.entryDone=true;}
