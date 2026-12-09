@@ -177,7 +177,7 @@ function renderFieldSlot(row,side,zone,i,p){
  let slot=row.children[i];
  if(!slot||slot._duel!==game||slot._visualKey!==key||slot._value!==val){
   const next=el('button','slot '+zone);next.type='button';next._duel=game;next._visualKey=key;next._value=val;
-  if(val){const fieldCard=card(c,{unit:zone==='mon'?val:null,back:hidden,animate:false});if(zone==='mon')fieldCard.classList.toggle('defense-position',val.pos==='def');next.append(fieldCard);if(project)next.append(createSummonProjection(c,val.pos,next));if(zone==='mon')next.append(el('span','slot-position',val.pos==='def'?'DEF':'ATK'));if(!hidden||side==='player')inspectOnCard(next,c,zone==='mon'?val:null);}
+  if(val){const fieldCard=card(c,{unit:zone==='mon'?val:null,back:hidden,animate:false});if(zone==='mon'){fieldCard.classList.toggle('defense-position',val.pos==='def');if(slot?._duel===game&&slot._value===val&&slot._bsPosition&&slot._bsPosition!==val.pos&&elementalEffectsActive())fieldCard.classList.add(val.pos==='def'?'bs-turn-defense':'bs-turn-attack');next._bsPosition=val.pos;}next.append(fieldCard);if(project)next.append(createSummonProjection(c,val.pos,next));if(zone==='mon')next.append(el('span','slot-position',val.pos==='def'?'DEF':'ATK'));if(!hidden||side==='player')inspectOnCard(next,c,zone==='mon'?val:null);}
   if(slot)slot.replaceWith(next);else row.append(next);slot=next;
  }
  const projection=slot.classList.contains('projection-active');slot.className='slot '+zone+(target(side,zone,i)?' target':'')+(projection?' projection-active':'');

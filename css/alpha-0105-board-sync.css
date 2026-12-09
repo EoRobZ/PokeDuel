@@ -1,0 +1,78 @@
+/* Alpha 0.10.5 — Board Sync. Visual only. Live buttons, card proportions and effects remain unchanged. */
+#duelScreen { --bs-dark:#101923; --bs-base:#354454; --bs-line:#bfccd9; --bs-glow:#7692aa; }
+#duelScreen[data-asc-field="asc-field-earth"]{--bs-dark:#28160d;--bs-base:#785032;--bs-line:#f0bf75;--bs-glow:#b57e48;--bs-floor:url("../images/arenas/surfaces/earth.webp");}
+#duelScreen[data-asc-field="asc-field-water"]{--bs-dark:#081c35;--bs-base:#1a4d7c;--bs-line:#80d8ff;--bs-glow:#418acc;--bs-floor:url("../images/arenas/surfaces/water.webp");}
+#duelScreen[data-asc-field="asc-field-ice"]{--bs-dark:#12263d;--bs-base:#356782;--bs-line:#c2efff;--bs-glow:#76c4ef;--bs-floor:url("../images/arenas/surfaces/ice.webp");}
+#duelScreen[data-asc-field="asc-field-forest"]{--bs-dark:#152714;--bs-base:#3e5c20;--bs-line:#c5ed82;--bs-glow:#90bc4c;--bs-floor:url("../images/arenas/surfaces/forest.webp");}
+#duelScreen[data-asc-field="asc-field-fire"]{--bs-dark:#290f12;--bs-base:#682d22;--bs-line:#ffb36b;--bs-glow:#f06b38;--bs-floor:url("../images/arenas/surfaces/fire.webp");}
+#duelScreen[data-asc-field="asc-field-electric"]{--bs-dark:#171a3b;--bs-base:#45456e;--bs-line:#ffe387;--bs-glow:#e5bd4a;--bs-floor:url("../images/arenas/surfaces/electric.webp");}
+#duelScreen[data-asc-field="asc-field-psychic"]{--bs-dark:#181330;--bs-base:#4a3c7b;--bs-line:#dfc3ff;--bs-glow:#bb9cef;--bs-floor:url("../images/arenas/surfaces/psychic.webp");}
+#duelScreen[data-asc-field="asc-field-ghost"]{--bs-dark:#160e29;--bs-base:#402359;--bs-line:#e0adff;--bs-glow:#a870d7;--bs-floor:url("../images/arenas/surfaces/ghost.webp");}
+#duelScreen[data-asc-field="asc-field-poison"]{--bs-dark:#172213;--bs-base:#3d4e23;--bs-line:#c6ee77;--bs-glow:#94bf47;--bs-floor:url("../images/arenas/surfaces/poison.webp");}
+
+/* Existing arena frame uses ::before and ::after; these were the fixed teal layers. */
+#duelScreen.asc-field .arena {
+  background:transparent!important; border:0!important; box-shadow:none!important;
+}
+#duelScreen .arena::before {
+  background:linear-gradient(145deg,var(--bs-line),var(--bs-dark) 32%,var(--bs-glow) 67%,var(--bs-dark))!important;
+}
+#duelScreen .arena::after {
+  background:radial-gradient(ellipse at 50% 48%,var(--bs-base),var(--bs-dark))!important;
+}
+#duelScreen.asc-field .arena::after {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bs-dark) 49%,transparent),color-mix(in srgb,var(--bs-dark) 32%,transparent) 48%,color-mix(in srgb,var(--bs-dark) 57%,transparent)),var(--bs-floor) center / cover no-repeat,var(--bs-base)!important;
+}
+#duelScreen.asc-field .arena-stage {
+  border-color:color-mix(in srgb,var(--bs-line) 65%,var(--bs-dark));
+  box-shadow:0 10px 26px #0006;
+}
+#duelScreen .arena .rowlabel, #duelScreen .arena .rowlabel small {
+  color:#fff6e8!important; text-shadow:0 1px 3px #000,0 0 8px #000;
+}
+#duelScreen .arena .rowlabel {
+  background:color-mix(in srgb,var(--bs-dark) 70%,transparent)!important;
+  border:0!important; box-shadow:none!important;
+}
+#duelScreen .arena .midline { background:transparent!important; }
+#duelScreen .arena .midline::before,#duelScreen .arena .midline::after {
+  background:linear-gradient(90deg,transparent,var(--bs-line),transparent)!important; opacity:.65;
+}
+#duelScreen .arena #turnLabel { background:var(--bs-dark); border-color:var(--bs-line); color:#fff8e9; box-shadow:0 2px 5px #0006; }
+#duelScreen .turn-enemy .arena #turnLabel { border-color:#ff9eac;color:#ffd0d8; }
+#duelScreen.asc-field #ascFieldLabel { background:var(--bs-dark);border-color:var(--bs-line); }
+/* Empty zones: very light edge and dark wash, no placeholder inside. */
+#duelScreen .arena .slot,
+#duelScreen.asc-field .arena .slot:not(.target):not(.ready) {
+  background:color-mix(in srgb,var(--bs-dark) 13%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--bs-line) 30%,transparent)!important;
+  box-shadow:none!important;
+}
+#duelScreen .arena .slot:empty::after,
+#duelScreen .arena .slot.support:empty::after { content:none!important; display:none!important; border:0!important; }
+/* Occupied zones: leave only the card and its physical shadow. */
+#duelScreen .arena .slot:has(>.card):not(.target),
+#duelScreen.asc-field .arena .slot:has(>.card):not(.target):not(.ready) {
+  background:transparent!important; border-color:transparent!important; box-shadow:none!important;
+}
+#duelScreen .arena .slot>.card {
+  box-shadow:0 4px 6px #0009,0 1px 2px #000c!important;
+}
+#duelScreen .arena .slot>.card.selected { box-shadow:0 0 0 2px #ffe29b,0 0 12px #e9bd5b99,0 5px 7px #0009!important; }
+#duelScreen .arena .slot>.card.shiny-card:not(.selected) { box-shadow:0 4px 6px #0009,0 0 9px #ffe57e88!important; }
+#duelScreen .arena .slot>.card.defense-position { rotate:90deg; }
+#duelScreen .arena .slot>.card.bs-turn-defense { animation:bs-to-defense .22s ease-out; }
+#duelScreen .arena .slot>.card.bs-turn-attack { animation:bs-to-attack .22s ease-out; }
+@keyframes bs-to-defense { from{rotate:0deg} to{rotate:90deg} }
+@keyframes bs-to-attack { from{rotate:90deg} to{rotate:0deg} }
+/* Keep the valid target affordance more visible than the decorative palette. */
+#duelScreen .arena .slot.target {
+  background:color-mix(in srgb,#ffd36d 19%,transparent)!important;
+  border:1px solid #ffe19a!important;
+  box-shadow:inset 0 0 0 1px #ffe19a90,0 0 10px #ffcf6b70!important;
+}
+#duelScreen .arena .slot.target:hover { background:color-mix(in srgb,#ffd36d 34%,transparent)!important; }
+#duelScreen .arena .slot:focus-visible { outline:2px solid #fff1bc!important; outline-offset:2px; }
+#duelScreen .arena .slot.ready:not(.target)>.card:not(.selected) { box-shadow:0 4px 6px #0009,0 0 0 1px #b6f4c5!important; }
+#duelScreen .arena .slot-position { background:color-mix(in srgb,var(--bs-dark) 85%,transparent);border-color:color-mix(in srgb,var(--bs-line) 50%,transparent);color:#fff8e9; }
+@media(prefers-reduced-motion:reduce){#duelScreen .arena .slot>.card.bs-turn-defense,#duelScreen .arena .slot>.card.bs-turn-attack{animation:none!important;}}
