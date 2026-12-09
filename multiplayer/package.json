@@ -1,0 +1,1 @@
+{"name":"pokeduel-pvp-pilot","version":"0.12.0","private":true,"scripts":{"start":"node server.cjs","test":"node test.cjs"},"engines":{"node":">=20"}}
