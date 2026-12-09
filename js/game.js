@@ -326,11 +326,27 @@ function savePlayerProfile(){try{duelStorage.setItem('pokemon-duel-player-v5',JS
 function inventory(){const m=countCards([...(playerProfile?starterDeck(playerProfile.theme):[]),...earnedCards,...shopState.purchased]);const active=countCards(playerProfile?.deck||[]);for(const id of Object.values(Expansion.state().stolen||{})){const n=m.get(id)||0;if(n>Math.max(1,active.get(id)||0))m.set(id,n-1);}return m}
 function updateDeckLabel(){if(!playerProfile)return;const t=starterThemes[playerProfile.theme];$('mapDeckLabel').textContent=`${t.icon} ${t.name} · ${playerProfile.deck.length}/40 cartas`}
 const introLines=Story.intro.map(a=>a[2]);
+const introBackdropPlan=[
+ {src:'images/ui/intro/scene-01-world.webp',tag:'KANTO · PONTO DE PARTIDA',alt:'Paisagem aberta de Kanto com cidade, rio e montanhas ao fundo.'},
+ {src:'images/ui/intro/scene-03-ancient-ruins.webp',tag:'ECOS DO PODER ANCESTRAL',alt:'Ruínas antigas com um cristal roxo brilhando no centro.'},
+ {src:'images/ui/intro/scene-05-tech-lab.webp',tag:'ANÁLISE DA ENERGIA',alt:'Laboratório tecnológico com uma carta energizada em contenção.'},
+ {src:'images/ui/intro/scene-02-card-chamber.webp',tag:'FORJA DAS CARTAS',alt:'Câmara futurista gerando uma carta suspensa no ar.'},
+ {src:'images/ui/intro/scene-04-professor-study.webp',tag:'LABORATÓRIO DO PROFESSOR',alt:'Estúdio de pesquisa iluminado com livros e instrumentos de análise.'},
+ {src:'images/ui/intro/scene-01-world.webp',tag:'JORNADA PELO MUNDO',alt:'Vista panorâmica de uma região pronta para a aventura.'},
+ {src:'images/ui/intro/scene-06-starter-decks.webp',tag:'DECKS INICIAIS',alt:'Quatro caixas de decks fechadas em vermelho, azul, amarelo e verde.'},
+ {src:'images/ui/intro/scene-08-starter-choice.webp',tag:'ESCOLHA O SEU DECK',alt:'Caixas de decks elementais prontas para serem escolhidas.'}
+];
+function applyIntroBackdrop(pageIndex){
+ const plan=introBackdropPlan[Math.min(pageIndex,introBackdropPlan.length-1)]||introBackdropPlan[0];
+ const backdrop=$('introBackdrop'),tag=$('introSceneTag');
+ if(backdrop){if(backdrop.getAttribute('src')!==plan.src)backdrop.setAttribute('src',plan.src);backdrop.alt=plan.alt||'';}
+ if(tag)tag.innerHTML='<span></span> '+plan.tag;
+}
 let introPage=0, chosenTheme=null, swapIndex=null, deckSearch='';
 function renderIntro(){
  const choosing=introPage===introLines.length-1;
  const page=Story.intro[introPage];
- $('introTopic').textContent=page[0];$('introHeading').textContent=page[1];$('introScreen').classList.toggle('choosing',choosing);$('introScreen').classList.toggle('story-narrator',page[3]==='Narrador');$('introSpeaker').textContent=page[3].toUpperCase();$('introSkip').hidden=choosing;
+ $('introTopic').textContent=page[0];$('introHeading').textContent=page[1];$('introScreen').classList.toggle('choosing',choosing);$('introScreen').classList.toggle('story-narrator',page[3]==='Narrador');$('introSpeaker').textContent=page[3].toUpperCase();$('introSkip').hidden=choosing;applyIntroBackdrop(introPage);
  if($('introDots').children.length!==introLines.length)$('introDots').replaceChildren(...introLines.map(()=>el('i')));
  Array.from($('introDots').children).forEach((dot,i)=>dot.classList.toggle('filled',i<=introPage));
  $('introStep').textContent=`${introPage+1} / ${introLines.length}`;$('introText').textContent=introLines[introPage];$('introBack').disabled=introPage===0;$('introNext').hidden=choosing;$('starterArea').hidden=!choosing;
