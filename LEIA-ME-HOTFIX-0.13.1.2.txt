@@ -1,0 +1,19 @@
+POKÉMON DUEL — ALPHA 0.13.1.2 — NETWORK COMPATIBILITY
+Base: 0.13.1.1 (também inclui as correções de conexão desse hotfix).
+Extraia sobre a pasta do jogo. Commit e Push origin. Aguarde as duas publicações.
+Verifique https://pokeduel-j740.onrender.com/api/statusserver
+Esperado: {"ok":true,"version":"0.13.1","hotfix":"0.13.1.2"}
+No jogo, Ctrl+F5. O protocolo de combate permanece 0.13.1.
+Rotas principais: /api/statusserver, /api/cards, /api/rooms/create,
+/api/rooms/join, /api/duel/state, /api/duel/action.
+Mantidas as rotas /pokeduel-api/* e as originais como alternativas de compatibilidade.
+A negociação usa apenas GET; ações POST não são repetidas automaticamente.
+Resultado de conexão reaproveitado por 15 segundos para o mesmo servidor.
+O botão de nova tentativa força uma consulta nova. Falhas mostram diagnóstico.
+Testes: node multiplayer/test-network.cjs (servidor local, Node 20+),
+node multiplayer/test-unity.cjs. Bloqueio de /health simulado; CORS, criação,
+entrada, turno, rotas antigas e fallback passaram. Não testado com a extensão
+AdBlock real nem no Render publicado. A mudança não garante compatibilidade
+com todos os filtros: se persistir, conferir URL e regra bloqueada na aba Rede.
+Não altera cartas, regras de combate, coleção, campanha ou progresso.
+O deploy reinicia o servidor e apaga salas temporárias; encerre partidas antes.
