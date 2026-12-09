@@ -1,0 +1,8 @@
+POKÉMON DUEL — ALPHA 0.10.6 | DESAFIO RÁPIDO
+Instalação: faça backup e extraia sobre a pasta da versão 0.10.5, substituindo arquivos. Patch cumulativo com 0.10.5; não é o jogo completo.
+- Clique no retrato do líder no mapa mundial, na lista de treinadores ou no marcador do ginásio em Kanto: inicia o fluxo de duelo diretamente, sem tela intermediária.
+- Primeiro encontro: preserva diálogos narrativos originais; revanche: começa diretamente, exceto tutoriais/eventos pendentes.
+- Botão Desafiar nas recompensas também abre o duelo diretamente. Recompensas permanecem consultáveis.
+- Ginásios bloqueados mantêm requisitos; eventos especiais mantêm seus fluxos. Checkpoint pendente é oferecido antes de novo desafio.
+- Sem alterações nas regras de batalha, campos, decks, recompensas ou dados salvos.
+Validação: node --check nos dois scripts e testes isolados com mocks para seleção, rotas, bloqueios, tutorial, checkpoint e marcador. Campanha completa no navegador não verificada.
