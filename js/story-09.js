@@ -11,6 +11,18 @@ const intro=[
  ['SEU PRIMEIRO DECK','Prepare-se para duelar','Para começar, vou lhe oferecer um deck com 40 cartas: 34 Pokémon e 6 magias e armadilhas. Escolha entre Fogo, Água, Elétrico ou Planta. A cada vitória, você poderá conquistar novas cartas e aprimorar seu deck.','Professor Carvalho'],
  ['HORA DE ESCOLHER','Sua aventura começa aqui','Escolha cuidadosamente seu primeiro deck. Ele será seu companheiro no início desta aventura. Boa sorte, treinador!','Professor Carvalho']
 ];
+// Um único plano visual para a primeira introdução e para o replay/diário.
+const introBackdrops=Object.freeze([
+ {src:'images/ui/intro/scene-01-world.webp',tag:'UMA NOVA ERA',alt:'Paisagem com cidade, rio e montanhas.'},
+ {src:'images/ui/intro/scene-02-card-chamber.webp',tag:'A ORIGEM DAS CARTAS',alt:'Câmara de pesquisa com uma carta suspensa.'},
+ {src:'images/ui/intro/scene-03-ancient-ruins.webp',tag:'UM PODER ADORMECIDO',alt:'Ruínas ancestrais e cristal misterioso.'},
+ {src:'images/ui/intro/scene-04-professor-study.webp',tag:'LABORATÓRIO DO PROFESSOR',alt:'Estúdio de pesquisa com livros e instrumentos.'},
+ {src:'images/ui/intro/scene-05-tech-lab.webp',tag:'UMA ENERGIA MISTERIOSA',alt:'Laboratório tecnológico com uma carta energizada.'},
+ {src:'images/ui/world-map.webp',tag:'A JORNADA POR KANTO',alt:'Mapa mundial das regiões.'},
+ {src:'images/ui/intro/scene-06-starter-decks.webp',tag:'DECKS INICIAIS',alt:'Quatro caixas fechadas: Fogo, Água, Elétrico e Planta.'},
+ {src:'images/ui/intro/scene-06-starter-decks.webp',tag:'ESCOLHA O SEU DECK',alt:'Os quatro decks elementais à disposição do jogador.'}
+]);
+function introBackdrop(i){return introBackdrops[i]||introBackdrops[0];}
 const chapters=[
  ['brock','A força das pequenas coisas','Brock','Insígnia da Rocha',[
  'Um novo duelista? Muito bem! Muitos chegam aqui acreditando que apenas cartas poderosas são suficientes para vencer.','Quero descobrir se você consegue enxergar o potencial dos seus Pokémon.'
@@ -51,7 +63,7 @@ let active=null;
 function show(key,done=()=>{},mode='read'){
  if(!scenes[key]||active)return false;
  const dlg=$('storyDialog'), scene=scenes[key];let i=0;active=key;
- function paint(){const l=scene.lines[i];$('storyTitle').textContent=scene.title;$('storyTag').textContent=scene.tag;$('storyCount').textContent=`${i+1} / ${scene.lines.length}`;$('storySpeaker').textContent=l.speaker;$('storyText').textContent=l.text;$('storyArt').style.backgroundImage=`linear-gradient(180deg,#0b182c15,#091b30c0),url('images/${scene.arena?'arenas/'+scene.arena+'.svg':'ui/'+scene.art+'.webp'}')`;const portrait=$('storyPortrait');const id=l.portrait||(l.speaker==='Professor Carvalho'?'professor-oak':null);if(id)TrainerArt.set(portrait,id,l.speaker);else TrainerArt.clear(portrait);$('storyPrevious').disabled=i===0;$('storyNext').textContent=i===scene.lines.length-1?(mode==='duel'?'⚔ Aceitar desafio':'Concluir cena'):'Continuar ›';}
+ function paint(){const l=scene.lines[i];$('storyTitle').textContent=scene.title;$('storyTag').textContent=scene.tag;$('storyCount').textContent=`${i+1} / ${scene.lines.length}`;$('storySpeaker').textContent=l.speaker;$('storyText').textContent=l.text;const art=$('storyArt'),backdrop=key==='intro'?introBackdrop(i):null;art.classList.toggle('prologue-art',!!backdrop);art.classList.toggle('prologue-decks',!!backdrop&&i>=6);art.dataset.prologueFrame=backdrop?String(i+1):'';art.style.backgroundImage=backdrop?`linear-gradient(180deg,#0b182c08,#091b3040),url('${backdrop.src}')`:`linear-gradient(180deg,#0b182c15,#091b30c0),url('images/${scene.arena?'arenas/'+scene.arena+'.svg':'ui/'+scene.art+'.webp'}')`;if(backdrop)art.setAttribute('aria-label',backdrop.alt);else art.removeAttribute('aria-label');const portrait=$('storyPortrait');const id=l.portrait||(l.speaker==='Professor Carvalho'?'professor-oak':null);if(id)TrainerArt.set(portrait,id,l.speaker);else TrainerArt.clear(portrait);$('storyPrevious').disabled=i===0;$('storyNext').textContent=i===scene.lines.length-1?(mode==='duel'?'⚔ Aceitar desafio':'Concluir cena'):'Continuar ›';}
  function finish(){mark(key);active=null;dlg.close();TrainerArt.clear($('storyPortrait'));done();}
  function cancel(){active=null;dlg.close();TrainerArt.clear($('storyPortrait'));}
  $('storyPrevious').onclick=()=>{if(i>0){i--;paint()}};$('storyNext').onclick=()=>{if(i<scene.lines.length-1){i++;paint()}else finish()};$('storySkip').onclick=finish;$('storyClose').onclick=cancel;dlg.oncancel=e=>{e.preventDefault();cancel()};paint();dlg.showModal();return true;
@@ -61,5 +73,5 @@ function visitRegion(){if(!playerProfile||state().seen.kanto||active)return;show
 function beforeDuel(trainer,go){if(active)return;readPending(()=>{const pre=()=>{if(!state().seen[trainer.id+'-pre']&&!campaign.wins[trainer.id])show(trainer.id+'-pre',go,'duel');else go()};if(!state().seen.kanto)show('kanto',pre);else pre()});}
 function afterResult(done){if(active)return;readPending(done);}
 function showDiary(){if(!playerProfile||$('duelScreen').classList.contains('active'))return;openModal('Diário da jornada');const b=$('modalBody');b.append(el('p','story-diary-intro','Ecos do Poder Ancestral • Temporada 01 — Os segredos de Kanto'),el('p','','Releia os capítulos desbloqueados. As cenas futuras ficam ocultas até você avançar na campanha.'));const order=['intro','kanto',...chapters.flatMap(c=>[c[0]+'-pre',c[0]+'-post']),'epilogue'];const list=el('div','story-diary-list');for(const key of order){const available=unlocked(key),sc=scenes[key],btn=el('button','story-diary-item');btn.type='button';btn.disabled=!available;btn.append(el('strong','',available?sc.title:'🔒 Capítulo bloqueado'),el('small','',available?sc.tag:'Avance na jornada para desbloquear.'));if(available){btn.append(el('span','story-read',state().seen[key]?'Reler ›':'Ler ›'));btn.onclick=()=>show(key,showDiary);}list.append(btn);}b.append(list);}
-return {intro,clean,state,mark,pending,queueVictory,visitRegion,beforeDuel,afterResult,showDiary,show,unlocked};
+return {intro,introBackdrop,clean,state,mark,pending,queueVictory,visitRegion,beforeDuel,afterResult,showDiary,show,unlocked};
 })();

@@ -120,3 +120,11 @@
   #introScreen .professor-portrait{width:min(52%, 185px);} 
   #introScreen .professor-label{left:12px;bottom:12px;max-width:64%;padding:10px 12px;font-size:.96rem;}
 }
+
+/* Hotfix: prólogo em janela, inclusive pelo Diário e pelo botão Introdução. */
+#storyDialog #storyArt.prologue-art{background-position:center,center;background-size:cover,cover;background-repeat:no-repeat;}
+#storyDialog #storyArt.prologue-decks{background-color:#102436;background-size:cover,contain;}
+#introScreen .intro-scene.prologue-decks .intro-backdrop{object-fit:contain;transform:none;}
+#introScreen .intro-scene.prologue-decks .intro-backdrop-shade{background:linear-gradient(180deg,#091b3000,#091b3030);}
+#introScreen .intro-scene.prologue-decks .professor-portrait{width:min(29%,190px);}
+#storyDialog #storyArt.prologue-decks #storyPortrait{max-width:24%;object-fit:contain;}
