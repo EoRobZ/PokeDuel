@@ -1,0 +1,7 @@
+/* 0.14.0: strategic preferences; the existing legal-action engine remains authoritative. */
+(function(root){'use strict';
+const profiles={brock:{name:'Muralha de pedra',def:1.24,atk:.96,trap:1.10,heal:1.05},misty:{name:'Fluxo e recuperação',def:1.05,atk:1.03,heal:1.28,field:1.16},ltsurge:{name:'Ofensiva elétrica',atk:1.23,def:.86,equip:1.18},erika:{name:'Resistência natural',atk:.98,def:1.13,heal:1.25,field:1.18},koga:{name:'Armadilhas e desgaste',trap:1.35,status:1.3,def:1.09},sabrina:{name:'Controle mental',control:1.35,trap:1.13,status:1.15},blaine:{name:'Pressão flamejante',atk:1.22,status:1.18,blast:1.23,def:.9},giovanni:{name:'Domínio ofensivo',atk:1.25,equip:1.2,blast:1.15}};
+function profile(id){return profiles[id]||{name:'Estratégia adaptativa'}}
+function placement(id,atk,def){const p=profile(id);const a=atk>0?atk*(p.atk||1):atk,d=def>0?def*(p.def||1):def;return a>=d?{pos:'atk',score:a}:{pos:'def',score:d}}
+function support(id,c,score){const p=profile(id),key=c?.key||'';const k=c?.kind==='trap'?'trap':c?.equipType?'equip':c?.field?'field':/heal|potion|revive/.test(key)?'heal':/control|swap|invert|vortex|dispel|reveal/.test(key)?'control':/blast|damage/.test(key)?'blast':/burn|sleep|prison|confuse|poison|barrier/.test(key)?'status':'';return score>0?score*(p[k]||1):score}
+const api={profiles,profile,placement,support};if(typeof module==='object'&&module.exports)module.exports=api;else root.DuelStrategy=api;})(globalThis);

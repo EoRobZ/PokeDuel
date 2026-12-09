@@ -1,0 +1,25 @@
+/* Visual Unity — no new textures, no perpetual animations. */
+#modal[data-ceremony]:not([data-ceremony='']),#choice[data-ceremony],#pvpEndDialog{--unity-accent:#d9b875;border:1px solid var(--unity-accent);border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#203d60,#0d1d31 52%,#091525);box-shadow:inset 0 0 0 4px #0b1928,inset 0 0 0 5px #96784988,0 12px 32px #0008;color:#edf4ff;padding:18px;max-height:calc(100dvh - 20px);overscroll-behavior:contain;overflow:auto}
+#modal[data-ceremony='fusion'],#choice[data-ceremony='fusion'],#choice[data-ceremony='spell']{--unity-accent:#c6a2fa}
+#modal[data-ceremony]:not([data-ceremony='']) .modal-head,#choice[data-ceremony] .modal-head{border-bottom:1px solid #c8ab7166;padding-bottom:10px;margin-bottom:12px;color:#ffe3a9}
+#modal[data-ceremony]:not([data-ceremony='']) .primary,#pvpEndDialog .primary{background:linear-gradient(#ffe5a6,#d3a44d);color:#261c0b;border-color:#ffe4a2;min-height:44px;font-weight:800}
+#modal[data-ceremony='result'][data-outcome='loss'],#pvpEndDialog[data-outcome='loss']{--unity-accent:#d78b9f;background:radial-gradient(ellipse at 50% 0%,#492b40,#101b2d 58%,#091525)}
+#modal[data-ceremony='result'] .end-result,#pvpEndTitle{color:#ffdb88;text-align:center;letter-spacing:.035em;font-size:clamp(22px,5vw,36px);font-weight:900}
+#modal[data-ceremony='result'][data-outcome='loss'] .end-result,#pvpEndDialog[data-outcome='loss'] #pvpEndTitle{color:#ffc0cb}
+#modal[data-ceremony='result'] .pp-result,.pvp-end-score{border:1px solid #d9b87566;background:#10283c;border-radius:8px;padding:10px}
+#modal[data-ceremony='fusion'] .fusion-preview{display:grid;justify-items:center;gap:9px;padding:12px;background:radial-gradient(ellipse,#614a972a,transparent 75%);border:1px solid #a28ad455;border-radius:12px}
+.unity-materials,.unity-pvp-fusion{display:flex;justify-content:center;gap:7px;flex-wrap:nowrap;width:100%;min-width:0}
+.unity-materials>.card,.unity-pvp-fusion>.card{width:clamp(62px,23%,105px)!important;height:clamp(90px,23vw,138px)!important;min-width:0!important;min-height:0!important;margin:0!important;flex:0 1 105px}
+.unity-transform{color:#e7ccff;font-size:25px;font-weight:900;line-height:1.1}
+#modal[data-ceremony='fusion'] .fusion-preview>.card{width:clamp(115px,36vw,150px);height:clamp(155px,44vw,200px);min-height:0}
+#choice .unity-spell-card{display:grid;place-items:center;padding:8px;background:radial-gradient(ellipse,#258fba25,transparent 75%)}
+#choice .unity-spell-card>.card{width:125px;height:172px;min-height:0}
+#modal[data-ceremony='booster'] .booster-stage{background:radial-gradient(ellipse at 50% 45%,#294d6d55,transparent 75%);border:1px solid #d2ad7055;border-radius:12px;padding:12px}
+.booster-slide[data-reveal-rarity]{--reveal-color:#c9d1d9}.booster-slide[data-reveal-rarity='3']{--reveal-color:#68e494}.booster-slide[data-reveal-rarity='4']{--reveal-color:#64baff}.booster-slide[data-reveal-rarity='5']{--reveal-color:#ffe481}.booster-slide[data-reveal-rarity='6']{--reveal-color:#c8ecff}.booster-slide[data-reveal-rarity='7']{--reveal-color:#ffab65}.booster-slide[data-shiny='true']{--reveal-color:#ffe4a2}
+.booster-slide[data-reveal-rarity] .booster-reveal-label{color:var(--reveal-color);text-align:center}.booster-slide:is([data-reveal-rarity='3'],[data-reveal-rarity='4'],[data-reveal-rarity='5'],[data-reveal-rarity='6'],[data-reveal-rarity='7'],[data-shiny='true'])>.card{outline:1px solid var(--reveal-color);box-shadow:0 0 15px color-mix(in srgb,var(--reveal-color) 43%,transparent)}
+@media(prefers-reduced-motion:no-preference) and (min-width:701px){.booster-slide.unity-reveal-last>.card{animation:unity-reveal .32s ease-out both}@keyframes unity-reveal{from{opacity:.6;transform:translateY(5px) scale(.97)}to{opacity:1;transform:none}}}
+#supportReveal:not([hidden]),#pvpEffect:not([hidden]){--unity-accent:#83e4bc;border:1px solid var(--unity-accent);background:linear-gradient(125deg,#11283b,#142d3a);border-radius:10px;box-shadow:inset 0 0 0 2px #101c2b,0 4px 12px #0006}
+#supportReveal[data-kind='trap'],#pvpEffect[data-kind='trap']{--unity-accent:#d2a2f9;background:linear-gradient(125deg,#21172e,#322544)}#supportReveal[data-kind='equip'],#pvpEffect[data-kind='equip']{--unity-accent:#f6cf7b;background:linear-gradient(125deg,#392b20,#252130)}#supportReveal[data-kind='field'],#pvpEffect[data-kind='field']{--unity-accent:#83d9ff;background:linear-gradient(125deg,#17344b,#142435)}
+#supportReveal>strong,#pvpEffectTitle{color:var(--unity-accent,#f4d18b);font-weight:800}
+.unity-synergy-guide{border:1px solid #a8c6d650;padding:9px;border-radius:8px}.unity-synergy-guide p{font-size:12px;line-height:1.45}
+@media(max-width:600px){#modal[data-ceremony]:not([data-ceremony='']),#choice[data-ceremony],#pvpEndDialog{width:calc(100vw - 14px);max-width:none;padding:12px;max-height:calc(100dvh - 14px)}#modal[data-ceremony='fusion'] .fusion-preview{padding:6px;gap:4px}#choicebody button{min-height:40px;white-space:normal}.unity-materials>.card,.unity-pvp-fusion>.card{height:100px!important}.unity-materials .card .art,.unity-pvp-fusion .card .art{min-height:0}}
