@@ -1,0 +1,20 @@
+POKÉMON DUEL — ALPHA 0.10.1 — ARTES E ARMADILHAS
+Requer Alpha 0.10.0 Elemental Ascension já instalado.
+
+INSTALAÇÃO
+1. Exporte Backup no jogo, encerre o duelo e faça uma cópia do repositório.
+2. Extraia o ZIP na raiz que contém index.html, aceitando substituir arquivos.
+3. Não apague arquivos ou pastas existentes. Commit e Push no GitHub Desktop.
+4. Recarregue o site com Ctrl+F5. Visite PokéLoja > Magias e armadilhas.
+
+CARTAS
+- Reviver: nova arte corrigida; mantém ID asc-revive e regra anterior (invoca em defesa, sem habilidade de entrada).
+- Poção Suprema: novo nome e arte de Super Cura (asc-heal), 1.500 LP até 8.000, 45 PP.
+- Rajada Direta: novo nome e arte de Explosão de Energia (asc-blast), 800 LP de dano, 25 PP.
+- Queimadura: armadilha nova, 22 PP; ao atacar, o inimigo ganha queimadura de 3 turnos próprios, -100 ATK/DEF por turno, com recuperação conforme regra existente.
+- Armadilha de Sono: armadilha nova, 22 PP; cancela o ataque que a ativa e aplica sono de um turno (não consome outra armadilha de sono em alvo já adormecido).
+As artes resumem os efeitos; os detalhes e valores exatos constam na ficha ampliada e na loja. Cemitério na arte Reviver corresponde ao PokéBanco no jogo.
+As duas novas cartas entram no catálogo/loja; não são entregues automaticamente ao jogador nem incluídas em boosters ou decks de CPU. Total de suportes: 65. IDs, códigos e preços anteriores preservados. Não há HP individual.
+
+VALIDAÇÃO
+Sintaxe JS e testes isolados dos efeitos/catálogo. Não foi possível executar a campanha completa no navegador porque o patch base não inclui todos os arquivos do jogo. Faça teste no seu repositório antes de publicar.
