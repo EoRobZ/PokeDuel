@@ -4,3 +4,11 @@
 #duelScreen.asc-field.active{background:linear-gradient(180deg,color-mix(in srgb,var(--asc-color) 65%,#091b2b),#091b2bd9),var(--arena-art) center/cover no-repeat}#duelScreen.asc-field .arena-stage{background:linear-gradient(0deg,color-mix(in srgb,var(--asc-color) 74%,transparent),color-mix(in srgb,var(--asc-color) 45%,transparent)),var(--arena-art) center/cover no-repeat,var(--asc-color)}#duelScreen.asc-field .arena{border-color:var(--asc-color)}
 @media(max-width:600px){.slot .asc-status{font-size:8px;padding:1px 2px}.card .asc-skill{font-size:7px;padding:1px 2px}}
 #duelScreen #directBtn:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;color:#ffe5a2;border-color:#cba75e}
+
+/* Alpha 0.10.2: field art stays behind the live HTML game slots. */
+#duelScreen.asc-field.active{background:linear-gradient(180deg,#07152544,#081a2bba),var(--asc-arena-art,var(--arena-art)) center/cover no-repeat,#102334!important;}
+#duelScreen.asc-field .arena-stage{background:linear-gradient(180deg,#07152526,#07152568),var(--asc-arena-art,var(--arena-art)) center/cover no-repeat!important;}
+#duelScreen.asc-field .arena{background:linear-gradient(180deg,#07152545,#07152570),var(--asc-arena-art,var(--arena-art)) center/cover no-repeat!important;border-color:color-mix(in srgb,var(--asc-color) 65%,#f8e8b5)!important;box-shadow:0 0 0 2px var(--asc-color),0 4px 14px #071525aa!important;}
+#duelScreen.asc-field .slot:not(.target):not(.ready){background:linear-gradient(145deg,color-mix(in srgb,var(--asc-color) 32%,#101d2b99),#0815238c)!important;border-color:color-mix(in srgb,var(--asc-color) 65%,#e6f6ff)!important;}
+#duelScreen.asc-field .rowlabel,#duelScreen.asc-field .midline{color:#fff7e5;text-shadow:0 1px 4px #000;background-color:#0715258c;}
+#duelScreen.asc-field #ascFieldLabel{border-color:color-mix(in srgb,var(--asc-color) 65%,#fff);background:#102334;color:#fff7df;}
