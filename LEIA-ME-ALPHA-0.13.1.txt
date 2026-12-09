@@ -1,0 +1,23 @@
+POKÉMON DUEL — Alpha 0.13.1 — Mobile Duel Refinement
+Base necessária: Alpha 0.13.0 completo. Patch incremental, não é o jogo completo.
+1. Encerre os duelos em andamento; faça backup da pasta e da jornada.
+2. Extraia este ZIP na raiz do jogo, mantendo os caminhos; substitua os arquivos.
+3. Commit + Push origin no GitHub Desktop. Aguarde GitHub Pages e auto-deploy do Render.
+4. https://pokeduel-j740.onrender.com/health deve indicar 0.13.1. Atualize o jogo (Ctrl+F5).
+
+MOBILE / DESKTOP
+- Cabeçalho compacto durante duelos, adversário acima das informações da arena no retrato, cinco colunas sem scroll horizontal, botão Encerrar turno ampliado.
+- Segure a carta para consultar detalhes. Menus permanecem acessíveis.
+
+CROBAT
+- A tabela anterior dava Golbat 1700/1650 e Crobat 1600/1500. O campo já calculava +300 para ambos; não foi reproduzida a perda de bônus descrita pelo jogador. Novo Crobat 1850/1750 (2150/2050 no Pântano Tóxico); variante Shiny mantém seu bônus. Indicador de campo explícito em ambos os modos. O duelo usa o melhor tipo do atacante; Voador contra Venenoso/Voador é neutro, por isso não há penalidade.
+- Valores são uma decisão inicial de balanceamento específica deste jogo, não os atributos oficiais de Pokémon.
+
+FUSÃO
+- Selecione 2 ou 3 Pokémon em ordem: mão, campo próprio, ou combinação. Cópias idênticas evoluem conforme as regras existentes; combinações inválidas, após confirmação, descartam os materiais anteriores e invocam/mantêm o último. Consome a invocação do turno. Se não houver vaga e nenhum material estiver em campo, não é permitido. Não altera a coleção. Não restaura ataques usados nem remove condições negativas; equipamentos dos materiais consumidos vão ao banco. Pokémon controlados temporariamente ou Ditto transformado não podem ser materiais em campo.
+- Campanha local e PvP Render recebem a mecânica. O protocolo antigo de campanha oficial (duelSync online, não treino) continua com fusões anteriores para evitar incompatibilidade com o backend antigo, que não está neste patch. A IA não recebeu novas estratégias de fusão.
+
+TESTES
+- npm test dentro de multiplayer: 324 relações elementais, 1000 pares de decks, testes de efeitos/HTTP/revanche, Crobat e fusões ordenadas. Node --check nos JS modificados.
+- Chromium: layout isolado com markup real e CSS histórico disponível, cartas de exemplo, em 320x640, 360x800, 390x844, 844x390, 1366x768. Cinco cartas sem rolagem horizontal. Não foi testada uma campanha completa, aparelho físico ou deploy no Render. Alguns estilos antigos e sprites da instalação não estavam disponíveis no ambiente de teste.
+- Os arquivos do servidor foram modificados; não é necessário criar outro serviço.
