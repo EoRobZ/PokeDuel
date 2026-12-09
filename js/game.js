@@ -172,8 +172,8 @@ function ownHiddenText(u){return `${u.c.name} · ${u.c.types.map(t=>typeNames[t]
 function showOwnHidden(u){const b=$('ownHiddenInfo');b.hidden=!u;if(u){const text='Sua carta oculta: '+ownHiddenText(u);if(b.textContent!==text)b.textContent=text;}}
 function refreshOwnHidden(){const u=selected?.zone==='mon'&&game?.p.mon[selected.i];showOwnHidden(u?.faceDown?u:null);}
 function renderFieldSlot(row,side,zone,i,p){
- const val=p[zone][i],hidden=hiddenCard(side,zone,val),c=val&&(val.c||val),project=zone==='mon'&&!!val&&!hidden&&fieldAnimationsEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- const key=JSON.stringify([c?.id,hidden,zone==='mon'?val?.pos:null,project]);
+ const val=p[zone][i],hidden=hiddenCard(side,zone,val),c=val&&(val.c||val),project=zone==='mon'&&!!val&&!hidden;
+ const key=JSON.stringify([c?.id,hidden,zone==='mon'?val?.pos:null,project,project&&fieldAnimationsEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches]);
  let slot=row.children[i];
  if(!slot||slot._duel!==game||slot._visualKey!==key||slot._value!==val){
   const next=el('button','slot '+zone);next.type='button';next._duel=game;next._visualKey=key;next._value=val;
@@ -186,7 +186,7 @@ function renderFieldSlot(row,side,zone,i,p){
  slot.setAttribute('aria-label',`${side} ${zone} ${i+1}${val?(hidden?' carta virada para baixo':' '+c.name):''}`);
  if(side==='player'&&zone==='mon'&&hidden){slot.title=ownHiddenText(val);slot.setAttribute('aria-label',slot.title+' · Seu Pokémon em defesa');}
  if(val){const fc=slot.firstElementChild;fc.classList.toggle('selected',side==='player'&&selected?.zone===zone&&selected.i===i);fc.classList.toggle('used',zone==='mon'&&!!val.used);
- if(zone==='mon'&&!hidden){const eff=Ascension.effective(val),a=Math.max(0,eff.atk+(val.battleBonus||0));const stats=fc.querySelectorAll('.stat b');if(stats[0]&&stats[0].textContent!==String(a))stats[0].textContent=a;if(stats[1]&&stats[1].textContent!==String(eff.def))stats[1].textContent=eff.def;fc.setAttribute('aria-label',`${c.name} · ATK ${a} · DEF ${eff.def}`);const label=Ascension.labels(val);if(label){const badge=el('span','asc-status',label);badge.title=Ascension.describe(val);badge.setAttribute('aria-label',badge.title);slot.title=badge.title;slot.append(badge);}}}
+ if(zone==='mon'&&!hidden){const eff=Ascension.effective(val),a=Math.max(0,eff.atk+(val.battleBonus||0));const stats=fc.querySelectorAll('.stat b');if(stats[0]&&stats[0].textContent!==String(a))stats[0].textContent=a;if(stats[1]&&stats[1].textContent!==String(eff.def))stats[1].textContent=eff.def;fc.setAttribute('aria-label',`${c.name} · ATK ${a} · DEF ${eff.def}`);let readout=slot.querySelector('.ib-stats');if(!readout){readout=el('span','ib-stats');readout.setAttribute('aria-hidden','true');readout.append(el('span','ib-atk'),el('span','ib-def'));slot.append(readout)}readout.children[0].textContent='⚔ '+a;readout.children[1].textContent='◇ '+eff.def;const label=Ascension.labels(val);if(label){const badge=el('span','asc-status',label);badge.title=Ascension.describe(val);badge.setAttribute('aria-label',badge.title);slot.title=badge.title;slot.append(badge);}}}
  if(side==='player'&&zone==='mon'&&val&&val.pos==='atk'&&!val.used&&!Ascension.blocked(val)&&!game.p.noAttack&&playable()&&!openingAttackLocked('player')){slot.classList.add('ready');slot.append(el('span','ready-badge','⚔'));slot.title=(slot.title?slot.title+' · ':'')+'Pronto para atacar'}
  if(side==='enemy'&&zone==='mon'&&!val&&target(side,zone,i)&&(!game.e.mon.some(Boolean)||Ascension.direct(unitSelected()))){slot.classList.add('direct-target');slot.setAttribute('aria-label','Atacar diretamente os LP do oponente');slot.append(el('span','direct-label','⚔ LP'))}
  slot.onclick=()=>clickSlot(side,zone,i);if(side==='enemy'&&zone==='mon')paintAssist(slot,i);
@@ -457,5 +457,4 @@ $('expansionBtn').onclick=()=>Expansion.show();$('leagueChallengeBtn').onclick=(
 
 $('badgeCaseBtn').onclick=showBadgeCase;
 
-// Alpha 0.5: optional flat view, as in the approved prototype.
-$('arenaPerspective').onclick=()=>{const a=$('duelScreen').querySelector('.arena');const flat=a.classList.toggle('perspective-off');$('arenaPerspective').setAttribute('aria-pressed',String(!flat));$('arenaPerspective').textContent=flat?'Perspectiva: desligada':'Perspectiva: ligada';};
+// Alpha 0.10.7: fixed immersive arena; no perspective toggle.
