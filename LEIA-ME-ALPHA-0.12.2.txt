@@ -1,0 +1,24 @@
+POKÉMON DUEL — Alpha 0.12.2 — Duelo Equilibrado
+Base necessária: 0.12.1.1 Conexão Automática.
+
+INSTALAÇÃO
+1. Encerre partidas em andamento. O Render reinicia o servidor e pode apagar salas temporárias.
+2. Extraia este ZIP na pasta raiz do jogo, preservando as pastas e aceitando substituir arquivos.
+3. Commit e Push no GitHub Desktop. Inclua multiplayer/server.cjs no commit.
+4. Confira a publicação do GitHub Pages E o deploy do Render (mesmo serviço, sem nova configuração).
+5. Abra https://pokeduel-j740.onrender.com/health : deve retornar ok:true, version:0.12.2.
+6. Ambos os jogadores devem atualizar a página (Ctrl+F5 no PC) e entrar no Duelo Online.
+
+NOVO MODO ALEATÓRIO EQUILIBRADO (PADRÃO)
+O criador escolhe o modo. Ambos recebem decks do servidor, sem dependência do progresso na campanha.
+40 cartas: 30 Pokémon (12 de média ATK/DEF <1250, 12 de 1250 a <1750, 6 de 1750 a 2300), 4 magias incluindo possíveis campos, 4 armadilhas e 2 equipamentos. Cada par tem espécies diferentes, mas exatamente a mesma distribuição de ATK, DEF e tipos. ATK ou DEF individual limitado a 2300. Suportes iguais nos dois decks; ordem de compra aleatória e independente. A seleção usa espécies do catálogo existente que têm pares compatíveis, não inclui todos os Pokémon possíveis, nem variantes Shiny. Decks escolhidos continuam disponíveis, sem garantia de equilíbrio.
+
+AVISOS VISUAIS
+Magia, armadilha, equipamento e campo confirmado pelo servidor geram evento público numerado. A interface dos dois jogadores exibe arte e descrição. Preparar suporte oculto não divulga identidade. Não implementa efeitos de cartas incompatíveis com o servidor atual. Sem alteração na campanha.
+
+RESULTADO
+Vitória, derrota ou empate; placar LP, motivo, jogar novamente (ambos devem aceitar), sair. A revanche reinicia LP, campo, mão e banco e sorteia novos decks no modo aleatório. Desistência marca saída. Sem recompensas, chat ou emojis.
+
+TESTES
+1000 pares de decks (2000 decks): atributos, tipos, tamanho, espécies diferentes, 10 suportes. Teste de lógica: cura, armadilha oculta, ativação/cancelamento de ataque, vitória por LP, revanche e saída. Teste HTTP anterior de sala, turnos e privacidade. Dois navegadores Chromium 1366x768 e 390x844 com servidor Node local via ponte HTTP: criação/entrada, aviso de carta, resultado por esgotamento de deck, revanche. Sprites substitutos no ambiente de teste. Não houve teste no Render público nem em aparelho físico.
+Teste adicional opcional: dentro de multiplayer, executar node test-balanced.cjs (usa catalog.json e server.cjs da instalação).
