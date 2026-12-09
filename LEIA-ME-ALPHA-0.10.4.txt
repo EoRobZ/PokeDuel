@@ -1,0 +1,34 @@
+POKÉMON DUEL — ALPHA 0.10.4 — GINÁSIOS ELEMENTAIS
+Patch cumulativo da 0.10.3. Extraia na raiz do jogo, sobre a versão anterior. Faça backup e encerre duelos antes de instalar.
+
+NOVO
+- Os oito líderes de Kanto começam com o campo ativo desde o turno 1: Brock/Giovanni Terra/Pedra, Misty Água, Surge Elétrico, Erika Planta/Inseto, Koga Veneno, Sabrina Psíquico, Blaine Fogo.
+- +300 ATK e DEF para os tipos correspondentes dos dois lados. Sem gasto de carta, sem ocupar quadrante e sem criar carta fictícia no PokéBanco ao substituir o campo.
+- Pântano Tóxico (30 PP) é uma nova carta de campo para o tipo Veneno. Arte adaptada do cenário florestal anterior. IDs e códigos de resgate das cartas antigas preservados.
+- Campos temáticos também em desafios especiais compatíveis: Lorelei/Articuno gelo, Agatha/Mestre das Sombras fantasma, Zapdos elétrico, Moltres fogo, Mewtwo psíquico, Guardião da Mina terra, Jessie e James veneno, Rafael/Copa e andares 2–5 da Torre. Rivais e desafios mistos permanecem sem campo inicial; Bruno e Lance sem campo exclusivo nesta versão.
+- Ao ativar outra carta de campo, substitui o campo inicial normalmente. Duelo novo define seu próprio campo; checkpoints guardam as propriedades do campo como parte do estado. Duelo salvo anteriormente não é alterado retroativamente.
+- Perfil local e treino: campo inicial ativo. Partidas oficiais com servidor SQLite/duelSync mantêm a regra anterior para evitar divergências na validação do servidor, que não integra este patch.
+
+VALIDAÇÃO 0.10.4
+Sintaxe JS e teste isolado Node: oito líderes, bônus e tipos neutros, arte e indicador de campo, substituição sem gerar carta no PokéBanco, substituição de carta real, desafios especiais, modo servidor/treino e preservação dos códigos antigos. Não foi possível testar a campanha completa sem todos os arquivos da instalação anterior. Teste recomendado: iniciar um duelo com Brock e Koga e ativar outro campo.
+
+HISTÓRICO 0.10.3
+POKÉMON DUEL — ALPHA 0.10.3 — COMBAT EVOLUTION
+Patch cumulativo para Alpha 0.10.0, 0.10.1 ou 0.10.2 já instaladas. Não é o jogo completo.
+
+INSTALAÇÃO
+1. Encerre o duelo, exporte o Backup do jogo e faça uma cópia da pasta/repositório.
+2. Extraia este ZIP na raiz do projeto (onde está index.html), aceitando substituir arquivos. Não apague os arquivos existentes.
+3. Commit e Push pelo GitHub Desktop. Recarregue o site com Ctrl+F5.
+
+NOVIDADES
+- Ataques físicos com deslocamento visual do sprite até o alvo, impacto e retorno ao quadrante. A carta e a posição lógica nunca mudam.
+- Socos, chutes, cortes, mordidas, investidas, esmagamentos, mergulhos e ataques espectrais; vinhas se estendem até o alvo.
+- Espécie determina o estilo visual, inclusive Shiny e relíquias (baseName). Tipo é fallback para espécies não catalogadas. Pokémon à distância usam os efeitos elementais anteriores, com elemento visual da espécie.
+- Impactos, tremor breve no alvo, escudo nos golpes físicos contra defesa, identificação de bloqueio e sons sintetizados por categoria.
+- Jogador e CPU, ataque direto ao LP e redirecionamento por confusão usam a mesma rotina.
+- Animações de combate podem ser desligadas em Configurações; preferências de movimento reduzido continuam respeitadas.
+- Preserva as cartas, imagens e regras dos Campos Elementais e das armadilhas 0.10.1. Nenhuma mudança em cálculos de ATK/DEF, LP, sorteios ou recompensas.
+
+VALIDAÇÃO
+Sintaxe JS conferida. Teste isolado em Chromium: classificação de 13 espécies, Shiny, fallback por tipo, deslocamento e retorno, limpeza visual, defesa/bloqueio, CPU, ataque direto, confusão, elemento visual do projétil e configuração desligada. Estado simulado preservado. O módulo de projéteis anterior foi simulado no teste isolado. O jogo completo (arquivos de versões anteriores) não estava disponível para testar campanha real; confira em um duelo de treino após instalar. Os movimentos reaproveitam imagens existentes, não são sprites novos quadro a quadro.
