@@ -1,0 +1,40 @@
+/* Alpha 0.13.4 — ceremonial summon modal; shared by campaign and PvP. */
+#summonDialog {
+  --summon-gold:#e8c583; --summon-ice:#a4eaff;
+  box-sizing:border-box; position:fixed; width:min(630px,calc(100vw - 20px)); max-width:none;
+  max-height:calc(100vh - 20px); max-height:calc(100dvh - 20px); overflow:auto; overscroll-behavior:contain;
+  padding:22px 20px 16px; margin:auto; color:#f3f5fa; border:1px solid #e2bd79; border-radius:14px;
+  background:radial-gradient(ellipse at 50% 30%,#163b61 0%,#0b1b32 47%,#071322 85%);
+  box-shadow:inset 0 0 0 4px #071522,inset 0 0 0 5px #8d744d,0 0 24px #0b254f99,0 18px 55px #000b;
+  text-align:center;
+}
+#summonDialog::backdrop{background:#030916c4;}
+#summonDialog .summon-crown{position:absolute;top:5px;left:50%;transform:translateX(-50%) rotate(45deg);width:14px;height:14px;border:1px solid #efcf91;background:#123450;box-shadow:0 0 10px #67bbff80;pointer-events:none;}
+#summonDialog .summon-crown::after{content:'';position:absolute;inset:3px;border:1px solid #ffe0a2;}
+#summonDialog .modal-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin:4px 0 10px;padding:0 0 10px;border-bottom:1px solid #92794b80;}
+#summonDialog .modal-head h2{margin:0;font-size:clamp(17px,3.8vw,24px);font-weight:800;line-height:1.25;text-align:center;color:#fff3d6;overflow-wrap:anywhere;}
+#summonDialog #summonCancel{width:36px;height:36px;min-width:36px;padding:0;font-size:18px;border:1px solid #a58a5e;border-radius:7px;background:linear-gradient(#213953,#0d1b30);color:#f4e3c1;}
+#summonDialog .summon-stage{position:relative;isolation:isolate;display:grid;place-items:center;padding:5px 0 9px;}
+#summonDialog .summon-stage::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:min(85%,350px);aspect-ratio:1;max-height:100%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse, #318cff20 0 35%,transparent 36% 48%,#459ef83d 49% 50%,transparent 51% 58%,#459ef826 59% 60%,transparent 61%);pointer-events:none;}
+#summonDialog .summon-stage::after{content:'';position:absolute;z-index:-1;inset:10% 4%;background:linear-gradient(90deg,transparent,#4aa8f51a 50%,transparent) center/100% 1px no-repeat;pointer-events:none;}
+#summonDialog #summonCard{width:min(100%,220px);margin:0 auto;display:grid;justify-items:center;gap:6px;}
+#summonDialog #summonCard>.card,.pvp-page #summonDialog #summonCard>.card{width:clamp(128px,35vw,154px);height:clamp(170px,42vw,202px);max-height:none;min-height:0;aspect-ratio:auto;margin:0;cursor:default;}
+#summonDialog #summonCard .art{min-height:0;}
+#summonDialog #pvpFusionQuick{font-size:12px;padding:7px 10px;min-height:32px;background:#1b2b4b;border:1px solid #8f78c6;color:#efe2ff;}
+#summonDialog .summon-question{margin:4px 0 12px;font-size:13px;line-height:1.35;color:#c5d3e6;}
+#summonDialog .summon-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+#summonDialog .summon-options button{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:145px;padding:13px 8px 12px;border-radius:10px;border:1px solid var(--accent);box-shadow:inset 0 0 0 3px #111b2a77,inset 0 0 0 4px var(--line),0 3px 8px #0005;white-space:normal;line-height:1.2;text-shadow:0 2px 3px #0009;}
+#summonDialog .summon-options button::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 15%,var(--glow),transparent 68%),repeating-linear-gradient(130deg,transparent 0 34px,#ffffff07 35px 36px,transparent 37px 62px);pointer-events:none;}
+#summonDialog .summon-options button::after{content:'';position:absolute;z-index:-1;left:50%;top:12%;width:112px;height:112px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--line);box-shadow:inset 0 0 0 10px #ffffff03;pointer-events:none;}
+#summonDialog .summon-atk{--accent:#ffc57a;--line:#b57b4777;--glow:#ff9a4f60;background:linear-gradient(155deg,#68331d,#321e20 60%,#63321d);color:#ffebc8;}
+#summonDialog .summon-def{--accent:#78dfff;--line:#579dc177;--glow:#2dc8ff55;background:linear-gradient(155deg,#164965,#11263e 60%,#164a66);color:#c9f5ff;}
+#summonDialog .summon-icon{display:grid;place-items:center;width:40px;height:40px;margin:0;color:var(--accent);}
+#summonDialog .summon-icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px var(--glow));}
+#summonDialog .summon-options button strong{font-size:clamp(16px,4.3vw,23px);letter-spacing:.055em;line-height:1.1;}
+#summonDialog .summon-options button small{display:block;max-width:100%;font-size:clamp(10px,2.9vw,12px);font-weight:700;color:inherit;border-top:1px solid var(--line);padding-top:5px;line-height:1.3;}
+#summonDialog .summon-options button span:last-child:not(.summon-icon){font-size:11px;color:inherit;opacity:.9;line-height:1.2;}
+#summonDialog #summonBack{display:block;width:min(175px,100%);min-height:38px;margin:12px auto 0;padding:7px 12px;background:linear-gradient(#253c59,#102037);border:1px solid #ae9464;border-radius:8px;color:#fff1d5;}
+#summonDialog button:focus-visible{outline:2px solid #fff0a8;outline-offset:2px;}
+@media(hover:hover){#summonDialog .summon-options button:hover{box-shadow:inset 0 0 0 3px #111b2a77,inset 0 0 0 4px var(--line),0 0 12px var(--glow);filter:brightness(1.12);}}
+@media(max-width:600px){#summonDialog{padding:18px 12px 12px;}#summonDialog .modal-head{gap:6px;margin-bottom:5px;padding-bottom:7px;}#summonDialog .summon-options{gap:8px;}#summonDialog .summon-options button{min-height:118px;padding:10px 4px;gap:4px;}#summonDialog .summon-icon{width:31px;height:31px;}#summonDialog #summonCard>.card,.pvp-page #summonDialog #summonCard>.card{width:126px;height:168px;max-height:none;}#summonDialog .summon-question{margin-bottom:8px;}#summonDialog #summonBack{margin-top:9px;}}
+@media(max-height:520px) and (orientation:landscape){#summonDialog{width:min(660px,calc(100vw - 16px));padding:13px 14px 10px;}#summonDialog[open]{display:grid;grid-template-columns: minmax(130px, .7fr) minmax(0,1.6fr);gap:5px 12px;align-items:center;}#summonDialog .modal-head{grid-column:1/-1;margin:0;padding-bottom:5px;}#summonDialog .summon-stage{grid-row:2/5;grid-column:1;padding:0;}#summonDialog .summon-question{grid-column:2;margin:0;}#summonDialog .summon-options{grid-column:2;gap:7px;}#summonDialog .summon-options button{min-height:94px;padding:6px 3px;gap:3px;}#summonDialog .summon-icon{width:27px;height:27px;}#summonDialog .summon-options button strong{font-size:17px;}#summonDialog .summon-options button small{font-size:10px;padding-top:3px;}#summonDialog .summon-options button span:last-child:not(.summon-icon){font-size:10px;}#summonDialog #summonBack{grid-column:2;margin:0 auto;min-height:32px;padding:4px 8px;}#summonDialog #summonCard>.card,.pvp-page #summonDialog #summonCard>.card{width:118px;height:154px;max-height:none;} }
