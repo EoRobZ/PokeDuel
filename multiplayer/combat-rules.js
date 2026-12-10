@@ -33,5 +33,16 @@ function fusionPlan(ids,evolve,lookup){
  used.sort((a,b)=>a-b);
  return {options,failed:false,last,used,unused:all.filter(i=>!used.includes(i)),shinyDiscard:false};
 }
+// Browser safety: never offer a destructive fallback for an expected Shiny evolution.
+function checkedFusionPlan(ids,evolve,lookup){
+ const plan=fusionPlan(ids,evolve,lookup),cs=ids.map(lookup);
+ const blocked=()=>({...plan,options:[],failed:false,used:[],unused:[],shinyDiscard:false,blocked:true});
+ if(ids.length<2||ids.length>3||cs.some(c=>!c||c.kind!=='mon'))return plan;
+ const shiny=cs.find(c=>c.shiny),base=fusionSpecies(cs[0]);
+ if(!shiny||cs.some(c=>fusionSpecies(c)!==base))return plan;
+ const normalNext=evolve(base).filter(id=>lookup(id)?.kind==='mon');
+ if(normalNext.length&&(!plan.options.length||plan.options.some(id=>!lookup(id)?.shiny)))return blocked();
+ return plan;
+}
 function mergeStatus(units){const out={};for(const u of units)for(const [k,v] of Object.entries(u.status||{})){const old=out[k]||{};out[k]={...v,left:Math.max(old.left||0,v.left||0),penalty:Math.max(old.penalty||0,v.penalty||0)};}return out;}
-const api={synergyPairs,synergy,fieldBonus,fusionSpecies,fusionPlan,mergeStatus,statusInfo,multiplier,match,effective,outcome,blocked,fusionOptions};if(typeof module==='object'&&module.exports)module.exports=api;else root.CombatRules=api;})(globalThis);
+const api={fusionRevision:"01711",checkedFusionPlan,synergyPairs,synergy,fieldBonus,fusionSpecies,fusionPlan,mergeStatus,statusInfo,multiplier,match,effective,outcome,blocked,fusionOptions};if(typeof module==='object'&&module.exports)module.exports=api;else root.CombatRules=api;})(globalThis);
