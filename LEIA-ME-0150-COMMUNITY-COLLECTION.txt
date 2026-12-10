@@ -1,0 +1,12 @@
+POKÉMON DUEL - ALPHA 0.15.0 COMMUNITY & COLLECTION
+Base obrigatória: 0.14.0 (incluindo patches anteriores).
+1. Faça backup do jogo e do progresso antes de atualizar.
+2. Extraia este ZIP na raiz da instalação, preservando pastas e substituindo arquivos.
+3. Commit e Push pelo GitHub Desktop. Aguarde GitHub Pages e Render concluírem o deploy.
+4. Verifique https://pokeduel-j740.onrender.com/api/statusserver (version 0.15.0) e atualize com Ctrl+F5.
+Não é preciso recriar o Render. Partidas em andamento são apagadas quando o servidor reinicia.
+
+NOVO: salas públicas opcionais (somente decks aleatórios), listagem manual, chat temporário da sala, oito reações, opção de ocultar mensagens do adversário, placar acumulado de revanche, histórico pessoal das últimas 100 partidas salvo localmente. Não há conta nem ranking global confiável. Salas e mensagens são temporárias; não compartilhe dados pessoais. O chat limita mensagens a 140 caracteres, 1 a cada 1,8 segundo por jogador e 40 mensagens por sala. O apelido e código de salas públicas ficam visíveis na lista. Salas privadas permanecem fora da lista.
+Coleção & missões: progresso por faixa de Pokédex regional, R1–R7, galeria Shiny/lendárias/míticas/ultra raras/relíquias, 8 objetivos com títulos cosméticos calculados a partir do progresso. As conquistas antigas são preservadas. Sem alteração da economia, dos drops ou dos saves de cartas. Os títulos não concedem PP ou cartas, e não são exibidos no PvP. Histórico local não é sincronizado nem incluído no backup existente.
+
+VALIDAÇÃO: npm test (6 scripts) passou, incluindo 324 combinações elementais, 1000 pares de decks, sinergias, rotas CORS, sala/revanche/chat autenticado, proteção de salas privadas e ausência de alteração de revisão de combate pelo chat. UI isolada no Chromium em 390x844 e 1366x768 com dados simulados: lista, chat, mute, deduplicação de histórico, galeria e missões. Navegação completa com dois navegadores foi bloqueada pelo ambiente; Render publicado, celulares físicos e campanha completa não validados. Os arquivos históricos de sprites/CSS faltantes no ambiente impedem reprodução visual completa. Não altera regras de combate.

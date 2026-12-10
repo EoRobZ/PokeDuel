@@ -1,10 +1,10 @@
 {
   "name": "pokeduel-pvp-pilot",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "scripts": {
     "start": "node server.cjs",
-    "test": "node test-unity.cjs && node test-balanced.cjs && node test-http.cjs && node test-network.cjs && node test-strategy.cjs"
+    "test": "node test-unity.cjs && node test-balanced.cjs && node test-http.cjs && node test-network.cjs && node test-strategy.cjs && node test-community.cjs"
   },
   "engines": {
     "node": ">=20"
