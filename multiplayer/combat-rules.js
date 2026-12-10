@@ -16,6 +16,22 @@ function outcome(atk,v){const o={defenderDestroyed:false,attackerDestroyed:false
 function blocked(u){return !!(u?.status?.sleep?.left||u?.status?.freeze?.left)}
 function fusionOptions(ids,evolve){if(ids.length<2||ids.length>3||ids.some(id=>id!==ids[0]))return [];let list=[ids[0]];for(let i=1;i<ids.length;i++)list=[...new Set(list.flatMap(evolve))];return list;}
 function fieldBonus(c,field){return field?.field?.some(t=>c?.types?.includes(t))?300:0;}
-function fusionPlan(ids,evolve){const options=fusionOptions(ids,evolve);return {options,failed:!options.length,last:ids.at(-1)};}
+function fusionSpecies(c){return c?.relic?c.id:c?.baseId??c?.id;}
+function fusionPlan(ids,evolve,lookup){
+ const all=ids.map((_,i)=>i),last=ids.at(-1),failed={options:[],failed:true,last,used:all,unused:[],shinyDiscard:false};
+ if(!lookup){const options=fusionOptions(ids,evolve);return {...failed,options,failed:!options.length};}
+ const cs=ids.map(lookup);failed.shinyDiscard=cs.slice(0,-1).some(c=>c?.shiny);
+ if(ids.length<2||ids.length>3||cs.some(c=>!c||c.kind!=='mon'||fusionSpecies(c)!==fusionSpecies(cs[0])))return failed;
+ const shiny=cs.findIndex(c=>c.shiny),seed=shiny>=0?ids[shiny]:ids[0];
+ let options=[seed],count=1;
+ for(let n=2;n<=ids.length;n++){
+  const next=[...new Set(options.flatMap(evolve))].filter(id=>lookup(id)?.kind==='mon'&&(shiny<0||lookup(id).shiny));
+  if(!next.length)break;options=next;count=n;
+ }
+ if(count===1)return failed;
+ const used=all.slice(0,count);if(shiny>=0&&!used.includes(shiny))used[count-1]=shiny;
+ used.sort((a,b)=>a-b);
+ return {options,failed:false,last,used,unused:all.filter(i=>!used.includes(i)),shinyDiscard:false};
+}
 function mergeStatus(units){const out={};for(const u of units)for(const [k,v] of Object.entries(u.status||{})){const old=out[k]||{};out[k]={...v,left:Math.max(old.left||0,v.left||0),penalty:Math.max(old.penalty||0,v.penalty||0)};}return out;}
-const api={synergyPairs,synergy,fieldBonus,fusionPlan,mergeStatus,statusInfo,multiplier,match,effective,outcome,blocked,fusionOptions};if(typeof module==='object'&&module.exports)module.exports=api;else root.CombatRules=api;})(globalThis);
+const api={synergyPairs,synergy,fieldBonus,fusionSpecies,fusionPlan,mergeStatus,statusInfo,multiplier,match,effective,outcome,blocked,fusionOptions};if(typeof module==='object'&&module.exports)module.exports=api;else root.CombatRules=api;})(globalThis);
