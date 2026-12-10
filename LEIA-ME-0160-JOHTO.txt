@@ -1,0 +1,17 @@
+POKÉ DUEL — ALPHA 0.16.0 — THE JOHTO JOURNEY
+Base exigida: 0.15.0. Patch incremental. Extraia o ZIP na raiz do jogo, substituindo os arquivos existentes. Faça backup do save JSON e da pasta antes de atualizar. Commit + Push pelo GitHub Desktop; o Render deverá atualizar automaticamente. Verifique /api/statusserver (version 0.16.0). Depois recarregue o jogo.
+
+CONTEÚDO
+- Johto disponível após as oito insígnias de Kanto e cinco etapas da Liga Índigo. Ilhas Laranja e outras regiões continuam indisponíveis.
+- Oito líderes, Silver opcional e Elite de Johto (Will, Koga, Bruno, Karen e Lance); 14 decks com 34 Pokémon + 6 suportes, no máximo 3 cópias por Pokémon. Progressão independente e revanches.
+- Mapa esquemático original em SVG, 14 fundos de arena vetoriais, retratos e insígnias reutilizados da instalação. Se faltarem, aparecem os símbolos/nomes de fallback. Diálogos inéditos de introdução e desfecho após Lance.
+- 5 campos (+300 ATK/DEF simétricos): Santuário dos Ventos, Planície Serena, Círculo Marcial, Cidadela de Aço e Vale dos Dragões. Equipamento Revestimento de Olivine (+300 ATK para Aço), Fruta Restauradora (+1500 LP) e Emboscada do Bosque (-300 ATK na próxima invocação adversária durante o turno). Os três suportes usam regras equivalentes às existentes, com novas artes.
+- Drops dos treinadores: tabelas de 100%, carta em destaque 5%, chance Shiny 1% após sorteio. Preços e chances gerais dos boosters não foram alterados. Sem distribuição de lendários exclusivos nos novos drops.
+- Backup JSON passa a preservar expansão Kanto e aceitar IDs/progresso de Johto. As oito insígnias e os cinco duelos da Liga são persistidos no mesmo save local.
+- PvP continua separado da campanha; novas cartas estão no catálogo e no motor validado pelo servidor. Atualização do servidor necessária. Salas temporárias podem ser encerradas no deploy.
+
+TESTES
+- Seis suítes de regressão do servidor passaram (incluindo 324 combinações, 2000 decks, salas, chat e revanche).
+- Testes específicos dos cinco novos campos e três suportes no servidor passaram.
+- Chromium com HTML/JS/CSS disponíveis carregados em linha e armazenamento simulado: 14 decks, desbloqueio e progressão de 8 ginásios + 5 Elite; abertura de duelo Falkner, vitória de teste (LP inimigo zerado por script), recompensa, primeira insígnia e retorno ao mapa; tela 390 px sem overflow horizontal; sem exceções JS nesse fluxo.
+- Limitações: alguns arquivos históricos (retratos, sprites, estilos, módulos opcionais) não estavam disponíveis no ambiente; não fiz partida integral, teste de desempenho em aparelho físico, validação do Render público nem teste completo da importação do backup. As novas artes são vetoriais, não pinturas completas. A história de Johto é introdutória, sem arco completo de Rocket/lendários. O balanceamento dos novos decks é inicial e requer playtest.

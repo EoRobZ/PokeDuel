@@ -11,10 +11,10 @@
   const integer = v => Number.isSafeInteger(v) && v >= 0;
   const assert = (ok,msg) => { if(!ok) throw new Error(msg); };
   const clone = v => JSON.parse(JSON.stringify(v));
-  const trainers = trainerList('kanto').map(t=>t.id);
+  const trainers = [...trainerList('kanto'),...trainerList('johto')].map(t=>t.id);
   const cardIds = (a, monOnly=false) => Array.isArray(a) && a.every(id=>{const c=cardById.get(id);return c && (!monOnly||c.kind==='mon');});
   function snapshot() {
-    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:new Date().toISOString(),data:clone({
+    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.0',exportedAt:new Date().toISOString(),data:clone({
       profile:playerProfile, campaign, rewards:earnedCards, shop:shopState, records:duelRecords,journey:Journey.exportState(),
       sound:soundEnabled?'on':'off',animations:animationsEnabled?'on':'off',assist:assistMode,music:musicEnabled?'on':'off',fieldAnimations:fieldAnimationsEnabled?'on':'off',elementalEffects:elementalEffectsEnabled?'on':'off'
     })};
@@ -37,7 +37,7 @@
     assert(obj(d.records)&&Object.entries(d.records).every(([k,v])=>trainers.includes(k)&&obj(v)&&integer(v.wins)&&integer(v.losses)),'Histórico de duelos inválido.');
     assert(['on','off'].includes(d.sound)&&['on','off'].includes(d.animations)&&['full','basic','off'].includes(d.assist)&&['on','off'].includes(d.music)&&['on','off'].includes(d.fieldAnimations)&&['on','off'].includes(d.elementalEffects),'Preferências inválidas.');
     // Rebuild allowed fields only; unknown input never becomes storage keys or executable HTML.
-    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'15.2',exportedAt:raw.exportedAt,data:{
+    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.0',exportedAt:raw.exportedAt,data:{
       profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7},
       campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{}),story:Story.clean(c.story),expansion:Expansion.clean(c.expansion)},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
@@ -70,7 +70,7 @@
   const body=el('div','save-panel');dialog.append(body);
   function summary(save) {
     const d=save.data, totals=Object.values(d.records).reduce((a,r)=>[a[0]+r.wins,a[1]+r.losses],[0,0]);
-    return [['Deck inicial',starterThemes[d.profile.theme].name],['Insígnias de Kanto',`${d.campaign.progress.kanto||0}/8`],['Cartas conquistadas / compradas',`${d.rewards.length} / ${d.shop.purchased.length}`],['PokéPoints',String(d.shop.points)],['Vitórias / derrotas',totals.join(' / ')]];
+    return [['Deck inicial',starterThemes[d.profile.theme].name],['Insígnias de Kanto',`${d.campaign.progress.kanto||0}/8`],['Insígnias de Johto',`${d.campaign.progress.johto||0}/8`],['Elite de Johto',`${Johto.leagueProgress(d.campaign)}/5`],['Cartas conquistadas / compradas',`${d.rewards.length} / ${d.shop.purchased.length}`],['PokéPoints',String(d.shop.points)],['Vitórias / derrotas',totals.join(' / ')]];
   }
   function stats(save) {const wrap=el('dl','save-stats');for(const [k,v] of summary(save)){wrap.append(el('dt','',k),el('dd','',v));}return wrap;}
   function show(){
@@ -85,7 +85,7 @@
     const preview=el('div','save-preview'), apply=el('button','save-restore','Restaurar este backup');apply.type='button';apply.disabled=true;
     let pending=null, generation=0;
     input.onchange=async()=>{const gen=++generation;pending=null;apply.disabled=true;preview.replaceChildren();const f=input.files?.[0];if(!f)return;try{assert(f.size<=MAX,'Arquivo grande demais (limite de 8 MB).');const data=validate(JSON.parse(await f.text()));if(gen!==generation||!dialog.open)return;pending=data;preview.append(el('strong','','Backup válido · '+new Date(data.exportedAt).toLocaleString('pt-BR')),stats(data));apply.disabled=false;status.textContent='Confira o resumo antes de restaurar.';}catch(e){if(gen===generation)status.textContent='Não foi possível ler o backup: '+e.message;}};
-    apply.onclick=async()=>{if(!pending||inDuel())return;if(!confirm('Restaurar este backup? O progresso atual será substituído.'))return;try{restore(pending);window.DuelCheckpoint?.clear();apply.disabled=true;await window.duelSync.flush();status.textContent='Backup restaurado. Reabrindo o jogo…';location.reload();}catch(e){status.textContent=e.message;}};
+    apply.onclick=async()=>{if(!pending||inDuel())return;if(!confirm('Restaurar este backup? O progresso atual será substituído.'))return;try{restore(pending);apply.disabled=true;await window.duelSync.flush();status.textContent='Backup restaurado. Reabrindo o jogo…';location.reload();}catch(e){status.textContent=e.message;}};
     body.append(input,preview,apply,status,el('small','','O backup não inclui um duelo em andamento, imagens, GIFs nem configurações temporárias do modo desenvolvedor.'));
     if(inDuel()) status.textContent='Encerre ou saia do duelo antes de exportar/restaurar.';
     if(!dialog.open)dialog.showModal();

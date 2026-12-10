@@ -23,7 +23,7 @@ const events=[
  ['tower','O próximo horizonte','Guardião da Torre','Campeão de Kanto, sua jornada não termina aqui. A Torre de Batalha foi aberta no mapa-múndi. Cinco andares testarão sua estratégia.','tower1'],
  ['legend4','O eco de Mewtwo','Professor Carvalho','Os dados da Rocket e suas vitórias revelaram o caminho para a Caverna Cerulean. Mewtwo aguarda o seu desafio.','legend4']
 ];
-function safe(){return !window.DuelCheckpoint?.hasPending()&&!!playerProfile&&!window.duelSync?.online&&($('regionScreen').classList.contains('active')||$('mapScreen').classList.contains('active'))&&!window.BoosterTutorial?.pending()&&!document.querySelector('dialog[open]')}
+function safe(){return previewRegion!=='johto'&&!window.DuelCheckpoint?.hasPending()&&!!playerProfile&&!window.duelSync?.online&&($('regionScreen').classList.contains('active')||$('mapScreen').classList.contains('active'))&&!window.BoosterTutorial?.pending()&&!document.querySelector('dialog[open]')}
 function pending(){if(!playerProfile)return [];const x=Expansion.state();return events.filter(([key,,,,id])=>!x.notices.includes(key)&&!x.records[id]?.wins&&!Expansion.available(Expansion.get(id)))}
 function hasNotice(){return pending().length>0}
 let scheduled=false;
