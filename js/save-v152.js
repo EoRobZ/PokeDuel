@@ -14,7 +14,7 @@
   const trainers = [...trainerList('kanto'),...trainerList('johto')].map(t=>t.id);
   const cardIds = (a, monOnly=false) => Array.isArray(a) && a.every(id=>{const c=cardById.get(id);return c && (!monOnly||c.kind==='mon');});
   function snapshot() {
-    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.0',exportedAt:new Date().toISOString(),data:clone({
+    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.2',exportedAt:new Date().toISOString(),data:clone({
       profile:playerProfile, campaign, rewards:earnedCards, shop:shopState, records:duelRecords,journey:Journey.exportState(),
       sound:soundEnabled?'on':'off',animations:animationsEnabled?'on':'off',assist:assistMode,music:musicEnabled?'on':'off',fieldAnimations:fieldAnimationsEnabled?'on':'off',elementalEffects:elementalEffectsEnabled?'on':'off'
     })};
@@ -37,8 +37,8 @@
     assert(obj(d.records)&&Object.entries(d.records).every(([k,v])=>trainers.includes(k)&&obj(v)&&integer(v.wins)&&integer(v.losses)),'Histórico de duelos inválido.');
     assert(['on','off'].includes(d.sound)&&['on','off'].includes(d.animations)&&['full','basic','off'].includes(d.assist)&&['on','off'].includes(d.music)&&['on','off'].includes(d.fieldAnimations)&&['on','off'].includes(d.elementalEffects),'Preferências inválidas.');
     // Rebuild allowed fields only; unknown input never becomes storage keys or executable HTML.
-    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.0',exportedAt:raw.exportedAt,data:{
-      profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7},
+    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.2',exportedAt:raw.exportedAt,data:{
+      profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7,...(TrainerIdentity.clean(p.identity)?{identity:TrainerIdentity.clean(p.identity),name:TrainerIdentity.clean(p.identity).name}:{})},
       campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{}),story:Story.clean(c.story),expansion:Expansion.clean(c.expansion)},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
       records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects,journey:Journey.clean(d.journey)
