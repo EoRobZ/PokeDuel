@@ -19,7 +19,7 @@ const gymFields=Object.freeze({brock:'earth',misty:'water',ltsurge:'electric',er
 const specialFields=Object.freeze({secret1:'earth',secret2:'ghost',league1:'ice',league3:'ghost',legend1:'ice',legend2:'electric',legend3:'fire',legend4:'psychic',rocket2:'poison',cup2:'forest',tower2:'forest',tower3:'poison',tower4:'psychic',tower5:'earth'});
 function startField(g,{specialId=null,online=false}={}){
   if(!g||g.ascField||online&&!g.practice)return null;
-  const theme=specialId?specialFields[specialId]:gymFields[g.meta?.trainerId]||globalThis.Johto?.lookup(g.meta?.trainerId)?.field;
+  const theme=specialId?specialFields[specialId]:gymFields[g.meta?.trainerId]||globalThis.Johto?.lookup(g.meta?.trainerId)?.field||globalThis.WorldJourney?.lookup(g.meta?.trainerId)?.field;
   const c=theme&&cards.find(x=>x.id==='asc-field-'+theme);
   if(!c)return null;
   g.ascField=c.id;g.ascFieldOwner=null;g.ascFieldInitial=true;return c;

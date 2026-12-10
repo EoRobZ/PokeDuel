@@ -11,10 +11,10 @@
   const integer = v => Number.isSafeInteger(v) && v >= 0;
   const assert = (ok,msg) => { if(!ok) throw new Error(msg); };
   const clone = v => JSON.parse(JSON.stringify(v));
-  const trainers = [...trainerList('kanto'),...trainerList('johto')].map(t=>t.id);
+  const trainers = [...trainerList('kanto'),...trainerList('johto'),...WorldJourney.all].map(t=>t.id);
   const cardIds = (a, monOnly=false) => Array.isArray(a) && a.every(id=>{const c=cardById.get(id);return c && (!monOnly||c.kind==='mon');});
   function snapshot() {
-    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.2',exportedAt:new Date().toISOString(),data:clone({
+    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.17.0',exportedAt:new Date().toISOString(),data:clone({
       profile:playerProfile, campaign, rewards:earnedCards, shop:shopState, records:duelRecords,journey:Journey.exportState(),
       sound:soundEnabled?'on':'off',animations:animationsEnabled?'on':'off',assist:assistMode,music:musicEnabled?'on':'off',fieldAnimations:fieldAnimationsEnabled?'on':'off',elementalEffects:elementalEffectsEnabled?'on':'off'
     })};
@@ -37,11 +37,11 @@
     assert(obj(d.records)&&Object.entries(d.records).every(([k,v])=>trainers.includes(k)&&obj(v)&&integer(v.wins)&&integer(v.losses)),'Histórico de duelos inválido.');
     assert(['on','off'].includes(d.sound)&&['on','off'].includes(d.animations)&&['full','basic','off'].includes(d.assist)&&['on','off'].includes(d.music)&&['on','off'].includes(d.fieldAnimations)&&['on','off'].includes(d.elementalEffects),'Preferências inválidas.');
     // Rebuild allowed fields only; unknown input never becomes storage keys or executable HTML.
-    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.16.2',exportedAt:raw.exportedAt,data:{
+    return {format:FORMAT,schemaVersion:SCHEMA,gameVersion:'0.17.0',exportedAt:raw.exportedAt,data:{
       profile:{theme:p.theme,deck:[...p.deck],balanceVersion:7,...(TrainerIdentity.clean(p.identity)?{identity:TrainerIdentity.clean(p.identity),name:TrainerIdentity.clean(p.identity).name}:{})},
       campaign:{currentRegion:c.currentRegion,selectedTrainer:c.selectedTrainer,progress:{...c.progress},wins:{...c.wins},...(c.introductions?{introductions:{...c.introductions}}:{}),story:Story.clean(c.story),expansion:Expansion.clean(c.expansion)},
       rewards:[...d.rewards],shop:{points:s.points,purchased:[...s.purchased],...cleanBoosterExtras(s)},
-      records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects,journey:Journey.clean(d.journey)
+      records:Object.fromEntries(Object.entries(d.records).map(([k,v])=>[k,{wins:v.wins,losses:v.losses,...(integer(v.samples)&&integer(v.turns)&&integer(v.deckouts)&&v.samples<=v.wins+v.losses&&v.deckouts<=v.samples?{samples:v.samples,turns:v.turns,deckouts:v.deckouts}:{})}])),sound:d.sound,animations:d.animations,assist:d.assist,music:d.music,fieldAnimations:d.fieldAnimations,elementalEffects:d.elementalEffects,journey:Journey.clean(d.journey)
     }};
   }
   function inDuel(){return $('duelScreen').classList.contains('active')&&!game?.over;}
@@ -70,7 +70,7 @@
   const body=el('div','save-panel');dialog.append(body);
   function summary(save) {
     const d=save.data, totals=Object.values(d.records).reduce((a,r)=>[a[0]+r.wins,a[1]+r.losses],[0,0]);
-    return [['Deck inicial',starterThemes[d.profile.theme].name],['Insígnias de Kanto',`${d.campaign.progress.kanto||0}/8`],['Insígnias de Johto',`${d.campaign.progress.johto||0}/8`],['Elite de Johto',`${Johto.leagueProgress(d.campaign)}/5`],['Cartas conquistadas / compradas',`${d.rewards.length} / ${d.shop.purchased.length}`],['PokéPoints',String(d.shop.points)],['Vitórias / derrotas',totals.join(' / ')]];
+    return [['Deck inicial',starterThemes[d.profile.theme].name],['Insígnias de Kanto',`${d.campaign.progress.kanto||0}/8`],['Insígnias de Johto',`${d.campaign.progress.johto||0}/8`],['Elite de Johto',`${Johto.leagueProgress(d.campaign)}/5`],['Regiões concluídas',`${WorldJourney.order.filter(k=>WorldJourney.complete(d.campaign,k)).length}/${WorldJourney.order.length}`],['Cartas conquistadas / compradas',`${d.rewards.length} / ${d.shop.purchased.length}`],['PokéPoints',String(d.shop.points)],['Vitórias / derrotas',totals.join(' / ')]];
   }
   function stats(save) {const wrap=el('dl','save-stats');for(const [k,v] of summary(save)){wrap.append(el('dt','',k),el('dd','',v));}return wrap;}
   function show(){

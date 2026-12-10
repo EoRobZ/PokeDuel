@@ -1,7 +1,0 @@
-POKÉMON DUEL — Alpha 0.13.4 — Summon Ceremony
-Base obrigatória: Alpha 0.13.3 Battle Effects Evolution.
-Extraia sobre a pasta do jogo, mantendo os caminhos, faça commit/push e atualize o navegador com Ctrl+F5.
-Arquivos alterados: index.html, pvp.html, js/pvp-0121.js, css/summon-0134.css.
-Visual da janela de invocação redesenhado: moldura dourada, círculo arcano, ícones vetoriais e opções de ataque/defesa. A carta é renderizada dinamicamente pelo jogo, não é parte de uma imagem estática. A janela PvP agora exibe o nome da carta. O botão de fusão existente foi preservado.
-Sem mudanças nas regras, no armazenamento, nos sons, no módulo Battle FX ou no servidor. Não é necessário alterar configurações no Render; a versão da API permanece a anterior.
-Testes: node --check do JS PvP; modal isolado no Chromium (320x640, 390x844, 844x390 e 1366x768), com estilos históricos disponíveis, carta simulada e cliques simulados em ataque, defesa, cancelar e fechar. Todos passaram, sem rolagem do modal nesses tamanhos. Não foi executada uma partida completa nem verificado o deploy. Seis folhas históricas não estavam disponíveis na cópia de teste; devem ser mantidas na instalação original. Sem imagens externas, animações contínuas ou dependências adicionais.
