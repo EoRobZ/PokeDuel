@@ -1,0 +1,254 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pokémon Duel • Alpha Web 0.17.0</title><link rel="stylesheet" href="css/style.css"><style id="battle-v91">/* V9.1: independent, scoped battle interface. All 20 slots are live controls. */
+#duelScreen.active{display:block;min-height:calc(100vh - 72px);padding:0;isolation:isolate;position:relative;background:linear-gradient(180deg,#143e5960 0%,#102d4488 24%,#0a2438ed 65%,#122d42e0 100%),url('images/ui/kanto.webp') center top/100% auto no-repeat,#25475a;}
+#duelScreen.active::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0b243c99,transparent 28%,transparent 85%,#0b243c66),repeating-linear-gradient(0deg,transparent 0 63px,#89b7ca16 64px 65px),repeating-linear-gradient(90deg,transparent 0 115px,#89b7ca12 116px 118px);}
+#duelScreen .layout{display:grid;max-width:1720px;width:100%;margin:auto;padding:12px clamp(12px,2.1vw,32px) 18px;grid-template-columns:clamp(200px,18vw,290px) minmax(0,1fr);gap:14px;align-items:stretch;}
+#duelScreen .sidebar{display:flex;flex-direction:column;gap:8px;padding:9px;background:linear-gradient(145deg,#124d69ec,#0b263feF);border:2px solid #50c5e6;border-radius:18px;box-shadow:0 7px 18px #001a2bcc,inset 0 0 0 2px #14354c;min-width:0;}
+#duelScreen .panel,#duelScreen .preview,#duelScreen .hint{border:1px solid #3a8ba8;background:linear-gradient(160deg,#153f58f5,#0b293ff5);border-radius:11px;box-shadow:inset 0 1px 0 #a2e5ff25;}
+#duelScreen .eyebrow{font-size:12px;letter-spacing:1px;color:#f0f9ff;padding:10px 11px;}
+#duelScreen .eyebrow span{color:#ffda72;}
+#duelScreen .preview{padding:10px;min-height:0;}
+#duelScreen .preview .card{width:100%;max-width:232px;height:clamp(215px,29vh,315px);margin:auto;}
+#duelScreen .preview .card .art{min-height:60px;}
+#duelScreen .preview .card .name{font-size:18px;}
+#duelScreen .preview .card .kind{font-size:10px;}
+#duelScreen .preview .card .stat{font-size:13px;}
+#duelScreen .preview p{font-size:11px;margin:9px 0 0;color:#e2f4ff;}
+#duelScreen .log-panel{min-height:95px;flex:1;display:flex;flex-direction:column;}
+#duelScreen .log-panel .eyebrow{border-bottom:1px solid #4795ae77;}
+#duelScreen #log{height:clamp(85px,16vh,175px);padding:6px 10px;font-size:12px;line-height:1.4;color:#e3f1fc;}
+#duelScreen #log div:first-child{color:#ffdf8a;}
+#duelScreen .hint{font-size:11px;color:#b9e2f6;padding:8px 10px;}
+#duelScreen #returnRegionBtn{margin-top:auto;border:2px solid #ffdc8e;background:linear-gradient(#ff7990,#e93259);color:white;font-size:12px;padding:10px 6px;box-shadow:0 3px 0 #9d264a;border-radius:999px;}
+#duelScreen .duel{min-width:0;display:flex;flex-direction:column;gap:6px;}
+#duelScreen .player{height:clamp(52px,7.2vh,76px);flex:none;padding:6px 13px;gap:10px;border:2px solid #edc46a;border-radius:17px;background:linear-gradient(110deg,#145991,#12365c 60%,#0a3455);box-shadow:0 4px 0 #082335aa,inset 0 1px 0 #d1f5ff55;}
+#duelScreen .player.you{background:linear-gradient(110deg,#0c777f,#0b4659 60%,#10354f);border-color:#7ceadf;}
+#duelScreen .avatar{width:clamp(37px,5.5vh,58px);height:clamp(37px,5.5vh,58px);flex:none;border:2px solid #ffda81;box-shadow:0 0 10px #c8f3ff40;overflow:hidden;background:#124c75;}
+#duelScreen .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+#duelScreen .you .avatar{border-color:#a0fff2;background:#126b76;}
+#duelScreen .identity small{color:#d1eaff;font-size:10px;letter-spacing:1px;}
+#duelScreen .identity strong{font-size:clamp(16px,1.6vw,23px);line-height:1.1;}
+#duelScreen .life{width:clamp(110px,32%,340px);}
+#duelScreen .life b{font-size:clamp(20px,2.2vw,30px);color:#ff91a7;}
+#duelScreen .you .life b{color:#81ffe1;}
+#duelScreen .life span{color:#d9edff;}
+#duelScreen .meter{height:8px;border:1px solid #ffffff40;background:#071e36;}
+#duelScreen .meter i{background:linear-gradient(90deg,#c93966,#ff9cab);box-shadow:0 0 9px #ff9cac;}
+#duelScreen .you .meter i{background:linear-gradient(90deg,#15b7a7,#83ffda);}
+#duelScreen .deck{border-left:1px solid #6ec8dc66;padding-left:12px;margin-left:5px;color:#e5f7ff;}
+#duelScreen .arena{position:relative;isolation:isolate;margin:4px 0;padding:10px 12px;display:grid;gap:6px;background:radial-gradient(ellipse at 50% 45%,#27877c80,#0d575bee 68%,#103b4df5),linear-gradient(135deg,#14675a,#0d3245);border:4px solid #e8b955;border-radius:24px;box-shadow:0 0 0 2px #805525,0 7px 0 #85612c,0 12px 17px #071f30aa,inset 0 0 0 2px #ffe6a0aa,inset 0 0 32px #001f2e70;overflow:hidden;}
+#duelScreen .arena::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:55%;top:50%;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #c1fbe91f;background:radial-gradient(circle,#98e6dc18 0 12%,#b3fbed24 13% 14%,transparent 15%),linear-gradient(transparent 49%,#adf7e520 49% 51%,transparent 51%);}
+#duelScreen .rowline{display:grid;grid-template-columns:clamp(80px,10vw,144px) minmax(0,1fr);gap:8px;align-items:stretch;}
+#duelScreen .rowlabel{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:900;font-size:clamp(9px,1vw,13px);line-height:1.25;letter-spacing:.3px;border:1px solid #73d8d480;border-radius:11px;color:#e1fff9;background:linear-gradient(135deg,#126c78b0,#0f4358d9);padding:4px;}
+#duelScreen .rowlabel br{display:none;}
+#duelScreen .rowlabel small{font-size:9px;color:#d1f1f4;font-weight:650;margin-top:3px;}
+#duelScreen .enemy-mon-row .rowlabel{background:linear-gradient(135deg,#a2515b,#693c50);border-color:#ed9caa;}
+#duelScreen .player-mon-row .rowlabel{background:linear-gradient(135deg,#218d75,#126052);border-color:#78efbd;}
+#duelScreen .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:none;width:100%;margin:0;}
+#duelScreen .slot{height:clamp(65px,10vh,106px);border:1.5px solid #7de8e7;border-radius:10px;background:linear-gradient(150deg,#135e6a80,#267e7a70);box-shadow:inset 0 0 12px #8affed18,0 1px 4px #001f3338;}
+#duelScreen .slot:empty::after{color:#9be8e5a0;font-size:21px;}
+#duelScreen .slot.target{border:2px solid #ffdd78;background:#7a825d;box-shadow:0 0 12px #ffdc7caa;}
+#duelScreen .slot.ready{border:2px solid #8affbc;box-shadow:0 0 10px #5df89c90;}
+#duelScreen .midline{padding:2px 0;gap:6px;}
+#duelScreen .midline::before,#duelScreen .midline::after{height:2px;background:linear-gradient(90deg,transparent,#ffd36f);}
+#duelScreen .midline span{color:#ffe3a1;}
+#duelScreen #turnLabel{font-size:clamp(10px,1.2vw,14px);color:#ffe083;background:linear-gradient(#5a4a23,#28372e);border:1.5px solid #ffda76;border-radius:999px;box-shadow:0 0 10px #ffcf6580;padding:5px 18px;letter-spacing:1px;white-space:nowrap;}
+#duelScreen .battle-guide{margin:0 3px;color:#d9ffed;font-size:11px;}
+#duelScreen .hand-head{margin:1px 0 0;color:#eff9ff;padding:0 4px;}
+#duelScreen .hand-head b{color:#fff4cc;font-size:13px;}
+#duelScreen .hand-head span{color:#bfe9ff;font-size:10px;}
+#duelScreen #playStatus{font-size:11px;}
+#duelScreen .hand{max-width:none;gap:9px;width:100%;padding:3px 0 0;grid-template-columns:repeat(5,minmax(0,1fr));}
+#duelScreen .card{border-radius:10px;border-width:2px;box-shadow:0 3px 7px #001f30aa,inset 0 0 0 1px #fff4c52a;background:linear-gradient(145deg,#a67943,#4f3b29);}
+#duelScreen .card.spell{background:linear-gradient(145deg,#208c72,#0d4848);border-color:#89eccc;}
+#duelScreen .card.trap{background:linear-gradient(145deg,#a0548f,#4b2a60);border-color:#f3a1df;}
+#duelScreen .card.back{background:repeating-radial-gradient(ellipse at center,#372c2e 0 6px,#9d6946 7px 9px,#463339 10px 16px);border-color:#d8ab6a;}
+#duelScreen .card.mon.rarity-1{border-color:#b8c4cf;} #duelScreen .card.mon.rarity-2{border-color:#67b6ff;} #duelScreen .card.mon.rarity-3{border-color:#be93fa;} #duelScreen .card.mon.rarity-4{border-color:#ffce58;}
+#duelScreen .card.shiny-card{border-color:#ffe57e;background:linear-gradient(135deg,#654d86,#226e80,#805c46);box-shadow:0 0 12px #ffe57e88;}
+#duelScreen .card.selected{border-color:#ffe29b;box-shadow:0 0 0 2px #e9bd5b,0 0 18px #e9bd5b66;}
+#duelScreen .card .art{border-radius:6px;background:radial-gradient(ellipse at center,#ffedac,#c29858);}
+#duelScreen .spell .art{background:radial-gradient(ellipse,#c0ffe0,#389582);}
+#duelScreen .trap .art{background:radial-gradient(ellipse,#f4c8ec,#9862a0);}
+#duelScreen .card .art img{object-fit:contain;image-rendering:pixelated;}
+#duelScreen .card .stat span:first-child{color:#ffe0cf;} #duelScreen .card .stat span:last-child{color:#d6edff;}
+#duelScreen .hand .card{height:clamp(112px,17vh,180px);padding:6px;}
+#duelScreen .hand .card .name{font-size:clamp(11px,1.15vw,15px);}
+#duelScreen .hand .card .stat{font-size:clamp(9px,1vw,12px);}
+#duelScreen .slot .card{border-radius:8px;gap:1px;padding:2px 4px;}
+#duelScreen .slot .card .name{font-size:10px;} #duelScreen .slot .card .kind{font-size:8px;} #duelScreen .slot .card .stat{font-size:9px;}
+#duelScreen .slot .card .art{min-height:18px;}
+#duelScreen .actionbar{margin:2px 0 0;padding:4px 0;gap:8px;}
+#duelScreen .actionbar #instruction{color:#e5f3ff;background:#0b3045bd;border-radius:8px;padding:7px 9px;max-width:none;flex:1;font-size:11px;}
+#duelScreen .buttons{gap:7px;}
+#duelScreen .buttons button{padding:9px 13px;min-height:36px;border-radius:999px;background:linear-gradient(#2f6087,#153c61);border:1px solid #8dbde5;color:#fff;font-weight:800;font-size:12px;}
+#duelScreen .buttons #endBtn{background:linear-gradient(#ffe484,#ffbf32);color:#402800;border:2px solid #fff1af;box-shadow:0 3px 0 #b37521,0 0 12px #ffc54744;}
+#duelScreen .buttons button:disabled{opacity:.38;}
+#duelScreen .buttons button[hidden]{display:none;}
+@media(max-width:900px){#duelScreen .layout{grid-template-columns:170px minmax(0,1fr);gap:8px;padding:10px;}#duelScreen .rowline{grid-template-columns:62px minmax(0,1fr);gap:4px;}#duelScreen .slots{gap:4px;}#duelScreen .arena{padding:7px;border-width:3px;}#duelScreen .hand{gap:4px;}#duelScreen .rowlabel small{font-size:7px;}#duelScreen .buttons button{padding:7px 9px;font-size:10px;}}
+@media(max-width:700px){#duelScreen .layout{display:flex;flex-direction:column;padding:7px;}#duelScreen .duel{order:0;}#duelScreen .sidebar{order:1;display:grid;grid-template-columns:1fr 1fr;}#duelScreen .sidebar>.eyebrow,#duelScreen .sidebar>.hint,#duelScreen #returnRegionBtn{grid-column:1/-1;}#duelScreen .rowline{grid-template-columns:46px minmax(0,1fr);}#duelScreen .rowlabel{font-size:8px;overflow-wrap:anywhere;}#duelScreen .rowlabel small{font-size:6px;}#duelScreen .slot{height:66px;}#duelScreen .hand .card{height:100px;padding:3px;}#duelScreen .hand .card .name{font-size:9px;}#duelScreen .hand .card .kind{font-size:7px;}#duelScreen .hand .card .stat{font-size:8px;}#duelScreen .identity{min-width:0;}#duelScreen .identity small{font-size:8px;}#duelScreen .life{width:100px;}#duelScreen .deck{padding-left:5px;font-size:10px;}#duelScreen .actionbar{flex-direction:column;align-items:stretch;}#duelScreen .buttons{justify-content:flex-end;}#duelScreen .preview .card{height:195px;}#duelScreen .preview .card .name{font-size:14px;}}
+@media(min-width:901px) and (max-height:950px){#duelScreen .layout{padding-top:8px;padding-bottom:10px;}#duelScreen .duel{gap:4px;}#duelScreen .slot{height:clamp(65px,8.8vh,90px);}#duelScreen .player{height:clamp(50px,6.4vh,64px);}#duelScreen .hand .card{height:clamp(110px,15vh,145px);}#duelScreen .arena{padding:8px 10px;gap:5px;}#duelScreen .actionbar{margin:0;padding:2px 0;}}
+</style><style id="polish-v10">/* Arena assets contain no controls; all slots, cards and buttons remain HTML. */
+#duelScreen.active{background:linear-gradient(180deg,#10294030,#10294072 45%,#0a263ee0),var(--arena-art,url('images/arenas/brock.svg')) center/cover no-repeat,#25475a;}
+#duelScreen.active::before{background:linear-gradient(90deg,#0b243c55,transparent 25%,transparent 80%,#0b243c55);}
+#duelScreen .layout{gap:16px;}
+#duelScreen .sidebar{background:linear-gradient(150deg,#104660f2,#09273ff5);border-color:#63d7f3;box-shadow:0 8px 20px #082638a0,inset 0 0 0 2px #1b5270;}
+#duelScreen .arena{border:5px solid #f1c96b;border-radius:26px;background:radial-gradient(ellipse at 50% 35%,#399e8580,transparent 65%),repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 6px),linear-gradient(150deg,#1b7066f5,#104553f5);box-shadow:0 0 0 1px #fff0ab,0 0 0 4px #90602f,0 8px 0 3px #65492d,0 15px 24px #071c2ca0,inset 0 0 0 2px #fff0a877,inset 0 0 35px #062c3888;}
+#duelScreen .slot{background:linear-gradient(165deg,#72e7df24,#07384770);border-color:#8ce6e1;box-shadow:inset 0 1px 3px #caffff40,inset 0 -4px 12px #64f2df20;}
+#duelScreen .slot.target{background:#80774b9c;border-color:#ffe28c;box-shadow:0 0 0 2px #ffdf7644,0 0 14px #ffe18b88;}
+#duelScreen .slot.target::before{content:'ALVO';position:absolute;z-index:3;top:2px;right:3px;font-size:8px;font-weight:900;color:#422800;background:#ffe6a1;border-radius:4px;padding:2px 4px;pointer-events:none;}
+#duelScreen .slot.ready{border-color:#8affbc;box-shadow:0 0 10px #5df89c90;}
+#duelScreen .rowlabel{box-shadow:inset 0 1px 0 #fff3;}
+#duelScreen .card .art{background:radial-gradient(circle,#fff3c9 0 18%,#f6dda3 19% 35%,#fff4cd 36% 38%,#e0b978 39% 70%,#a77b4d);}
+#duelScreen .spell .art{background:radial-gradient(ellipse,#d3ffe8,#4dbe9d 50%,#25746c);}
+#duelScreen .trap .art{background:radial-gradient(ellipse,#ffe0f6,#b477b6 60%,#73527f);}
+#duelScreen .hand .card .art img{width:100%;height:125%;top:-12.5%;}
+#duelScreen .preview .card .art img{width:100%;height:120%;top:-10%;}
+#duelScreen .hand .card:hover{transform:translateY(-4px);filter:brightness(1.12);}
+#duelScreen .card .stat span{padding:2px 3px;border-radius:4px;background:#52292490;}
+#duelScreen .card .stat span:last-child{background:#173b5799;}
+#duelScreen .slot .card .stat span{padding:0 2px;}
+#duelScreen .player{background:linear-gradient(110deg,#1c6395,#143d64 55%,#082f4d);}
+#duelScreen .player.you{background:linear-gradient(110deg,#157f83,#11576a 55%,#0a354c);}
+#duelScreen .arena-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff4cc;font-size:11px;font-weight:800;text-shadow:0 1px 3px #092535;background:#0b324cbd;border:1px solid #89c5d35c;border-radius:9px;padding:5px 10px;}
+#duelScreen #battleSound{font-size:11px;padding:5px 9px;background:#19445f;border-color:#83c7db;}
+#duelScreen .arena-caption .arena-name{letter-spacing:1px;text-transform:uppercase;}
+#duelScreen .arena-caption .arena-name::before{content:'◆ ';color:#ffd66f;}
+#duelScreen .turn-enemy #turnLabel{color:#ffd0d8;border-color:#ff9eac;background:linear-gradient(#6e374b,#382b3a);box-shadow:0 0 10px #ff8eae50;}
+#duelScreen .hand .card[aria-disabled=true]{filter:saturate(.6);cursor:default;}
+#duelScreen .hand .card:focus-visible,#duelScreen button:focus-visible{outline:3px solid #fff0a5;outline-offset:2px;}
+#duelScreen .summon-pop{animation:arenaSummon .36s ease-out;}
+#duelScreen .evolve-pop{animation:arenaEvolve .5s ease-out;}
+@keyframes arenaSummon{0%{opacity:.2;transform:translateY(-9px) scale(.85);filter:brightness(1.8)}100%{opacity:1;transform:none;filter:none}}
+@keyframes arenaEvolve{0%,50%{filter:brightness(1.9);transform:scale(.94)}100%{filter:none;transform:none}}
+.polish-destroy{position:fixed;z-index:1000;pointer-events:none;color:#ffeeb4;font-size:42px;text-shadow:0 0 18px #ffba55;animation:arenaDestroy .48s ease-out forwards;}
+@keyframes arenaDestroy{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+@media(max-height:850px) and (min-width:901px){#duelScreen .slot{height:clamp(62px,8.1vh,78px)}#duelScreen .hand .card{height:clamp(108px,14vh,140px)}#duelScreen .arena-caption{padding:3px 8px}#duelScreen .arena{gap:4px}}
+@media(prefers-reduced-motion:reduce){#duelScreen .summon-pop,#duelScreen .evolve-pop,.polish-destroy{animation:none!important;}}
+</style><style id="card-back-v12">
+/* Verso universal: preserva a proporção vertical em espaços horizontais. */
+.card.back, #duelScreen .card.back {
+  background: #102657 url('images/cards/card-back.webp') center center / contain no-repeat;
+  border-color: #3868b6;
+  box-shadow: inset 0 0 0 1px #79a7ff25, 0 2px 6px #0006;
+}
+.card.back > span:not(.position) { visibility: hidden; }
+.card.back .position { background: #09234be8; color: #fff; border: 1px solid #a0c7ff; z-index: 2; }
+</style>
+<style>/* V13 */ #duelScreen .battle-settings{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end} #duelScreen #battleAnimations{font-size:11px;padding:5px 9px;background:#19445f;border-color:#83c7db} #duelScreen #battleAnimations[aria-pressed="false"]{opacity:.72} .card.mon .art img.animated-pokemon{image-rendering:pixelated;object-fit:contain}</style><style id="dev-v131">#devBtn.dev-active{background:#6e4c1c;border-color:#f7ce74;color:#fff1ba}.dev-panel{display:grid;gap:12px}.dev-panel .dev-warning{margin:0;color:#d0c3a5;font-size:13px;line-height:1.5}.dev-toggle{display:flex;align-items:center;gap:10px;background:#253850;border:1px solid #536880;border-radius:9px;padding:12px}.dev-toggle input{width:19px;height:19px;accent-color:#f0c46b}.dev-panel select{background:#1c2d43;color:#fff;border:1px solid #536880;padding:10px;border-radius:8px}.dev-panel input[type=range]{width:100%;accent-color:#e9bd66}.dev-summary{background:#3e3425;border:1px solid #9c7d46;border-radius:8px;padding:10px;color:#ffdfa0;font-weight:700}.dev-reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:start}.dev-reward-item{min-width:0;text-align:center}.dev-reward-grid .reward-reveal{margin:8px 0!important;padding:5px}.dev-reward-grid .reward-reveal .card{width:min(100%,150px);min-height:175px;height:175px}.dev-reward-item .reward-prob{font-size:11px}.dev-reward-single .dev-reward-item{margin:auto;max-width:450px}</style><link rel="stylesheet" href="css/features-v14.css"><link rel="stylesheet" href="css/smart-battle-v141.css"><link rel="stylesheet" href="css/card-design-v15.css"><link rel="stylesheet" href="css/badges-v151.css"><link rel="stylesheet" href="css/save-v152.css"><style>#practiceBanner{color:#ffe6a0;background:#573e19;border:1px solid #ffd677;padding:5px 9px;border-radius:6px;font-size:10px;font-weight:900}#practiceBanner[hidden]{display:none}.practice-panel{margin-bottom:16px}.practice-panel h3,.practice-panel h4{margin:5px 0}.practice-panel select{padding:8px;color:#fff;background:#20364b;border:1px solid #7890aa;border-radius:6px}.practice-table-wrap{overflow:auto}.practice-table{width:100%;border-collapse:collapse;font-size:12px}.practice-table td,.practice-table th{text-align:left;padding:7px;border-bottom:1px solid #496075}.practice-table th{color:#f4d58a}</style><style>#devBtn,#spriteBtn,#starterSpriteBtn{display:none!important}.alpha-notice{padding:7px 14px;text-align:center;font-size:12px;background:#142236;color:#ebd7a3;border-bottom:1px solid #645b47}</style><link rel="stylesheet" href="css/boosters-v152.css?v=01121"><link rel="stylesheet" href="css/alpha-04.css?v=1"><link rel="stylesheet" href="css/alpha-05-arena.css?v=1"><link rel="stylesheet" href="css/alpha-06-immersive.css?v=1"><link rel="stylesheet" href="css/alpha-07-summon.css?v=071">
+<link rel="stylesheet" href="css/alpha-08-effects.css?v=081">
+<link rel="stylesheet" href="css/alpha-082-journey.css?v=082">
+<link rel="stylesheet" href="css/alpha-09-story.css?v=09">
+<link rel="stylesheet" href="css/alpha-091-expansion.css?v=091">
+<link rel="stylesheet" href="css/alpha-092-tutorial.css?v=092">
+<link rel="stylesheet" href="css/alpha-094-kanto.css?v=0981">
+<link rel="stylesheet" href="css/alpha-097-credits.css?v=097">
+<link rel="stylesheet" href="css/alpha-095-trophies.css?v=095">
+<link rel="stylesheet" href="css/alpha-099-deck.css?v=099">
+<link rel="stylesheet" href="css/alpha-0991-trainers.css?v=0991">
+<link rel="stylesheet" href="css/alpha-010-ascension.css?v=0102">
+<link rel="stylesheet" href="css/alpha-0103-combat.css?v=0103">
+<link rel="stylesheet" href="css/alpha-0105-board-sync.css?v=0105">
+<link rel="stylesheet" href="css/alpha-0107-immersive.css?v=0107">
+<link rel="stylesheet" href="css/alpha-0108-living.css?v=0108">
+<link rel="stylesheet" href="css/alpha-0109-prologue.css?v=01091">
+<link rel="stylesheet" href="css/alpha-0110-mobile.css?v=0110">
+<style>.evolution-choice{display:grid;justify-items:center;gap:6px;min-width:0;padding:8px;text-align:center}.evolution-choice .card{pointer-events:none;max-width:100%}.evolution-choice:focus-visible{outline:2px solid #f1cb75}</style><link rel="stylesheet" href="css/alpha-0131-refinement.css?v=0131"><link rel="stylesheet" href="css/sfx-0132.css?v=0132"><link rel="stylesheet" href="css/battle-fx-0133.css?v=0133"><link rel="stylesheet" href="css/summon-0134.css?v=0134"><link rel="stylesheet" href="css/visual-unity-0140.css?v=0140"><link rel="stylesheet" href="css/community-0150.css?v=0150"><link rel="stylesheet" href="css/johto-0160.css?v=0160"><link rel="stylesheet" href="css/story-0161.css?v=0161"><link rel="stylesheet" href="css/trainer-0162.css?v=0162"><link rel="stylesheet" href="css/fusion-0163.css?v=0163"><link rel="stylesheet" href="css/world-0170.css?v=0170"></head><body><div class="alpha-notice">ALPHA 0.16.3 • Projeto de fãs não oficial • Progresso salvo neste navegador • Use Backup para exportar sua jornada.</div>
+<header class="app-header"><button class="brand home-logo" id="homeLogo" type="button" aria-label="Voltar ao início" title="Voltar ao início"><span class="logo">✦</span><div><small>PROJETO DE FÃS • ALPHA WEB 0.17.0</small><h1>POKÉMON <span>DUEL</span></h1></div></button><button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">☰</button><nav id="mainNav" class="main-nav"><button id="goMapBtn" class="primary-nav">🗺 Mapa</button><button id="goRegionBtn">📍 Região</button><button id="badgeCaseBtn" type="button">🏅 Insígnias</button><button id="goDuelBtn">⚔ Duelo</button><button type="button" id="pvpOnlineBtn" onclick="if(document.getElementById('duelScreen').classList.contains('active')){alert('Encerre o duelo atual antes de entrar no modo online.')}else{location.href='pvp.html?v=0162'}">⚔ Duelo Online</button><button id="trainerProfileBtn" type="button">✦ Meu treinador</button><button id="deckNavBtn">▤ Meu deck</button><button id="shopBtn" type="button">◈ Loja · 0 PP</button><button id="storyDiaryBtn" type="button">📖 Diário</button><button id="expansionBtn" type="button">✦ Desafios</button><button id="ccCollectionBtn" type="button">✦ Coleção &amp; missões</button><button id="achievementsBtn" type="button">🏆 Conquistas</button><button id="catalogBtn">▤ Catálogo <b>2.066</b></button><button id="spriteBtn" hidden style="display:none">▧ Sprites</button><button id="settingsBtn" type="button">⚙ Configurações</button><button id="helpBtn">? Regras</button><button id="creditsBtn" type="button">♥ Créditos</button><button id="saveBackupBtn" type="button">▣ Backup</button><button id="devBtn" type="button" aria-pressed="false" hidden style="display:none">⚙ Desenvolvedor</button><button id="replayIntroBtn">▷ Introdução</button><button id="resetBtn">↻ Novo duelo</button></nav></header>
+
+<section id="introScreen" class="screen"><div id="trainerCreator" hidden></div>
+ <div class="intro-wrap">
+  <div class="intro-banner"><div class="intro-emblem">✦</div><div><div class="intro-kicker">JORNADA MUNDIAL</div><h2>O início da sua jornada</h2></div><div class="intro-chapter">CAPÍTULO 01 <span>KANTO</span></div></div>
+  <div class="intro-stage">
+   <div class="intro-scene"><div class="intro-scenery intro-scenery-dynamic"><img id="introBackdrop" class="intro-backdrop" src="images/ui/intro/scene-01-world.webp" alt="Cena ilustrada do prólogo"><div class="intro-backdrop-shade"></div></div><div class="lab-tag" id="introSceneTag"><span></span> KANTO · PONTO DE PARTIDA</div><div class="professor-portrait"><img src="images/ui/professor-carvalho.webp" alt="Professor Carvalho" style="width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block"></div><div class="professor-label"><small>SEU GUIA NESTA AVENTURA</small>Professor Carvalho</div></div>
+   <div class="intro-dialogue"><div class="dialogue-top"><span class="dialogue-speaker"><i></i><span id="introSpeaker">PROFESSOR CARVALHO</span></span><span id="introStep" class="intro-step"></span></div><div class="dialogue-copy"><div class="dialogue-kicker" id="introTopic">BOAS-VINDAS</div><h2 id="introHeading">Bem-vindo, treinador!</h2><p id="introText" aria-live="polite"></p></div><div class="intro-actions"><button id="introSkip" type="button" class="intro-secondary">Pular história</button><button id="introBack" class="intro-secondary">← Voltar</button><div class="intro-dots" id="introDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button id="introNext" class="enter-btn">Avançar <span>➜</span></button></div></div>
+  </div>
+  <div class="save-intro"><button id="saveIntroBtn" type="button">Já tem uma jornada? Restaurar backup</button></div><div class="intro-journey" aria-label="Etapas da aventura"><div><span>🗺</span><b>Explore regiões</b></div><div><span>🃏</span><b>Conquiste cartas</b></div><div><span>🏅</span><b>Ganhe insígnias</b></div><div><span>🏆</span><b>Torne-se campeão</b></div></div>
+ <div id="starterArea" class="starter-area" hidden><h2>Escolha seu deck inicial</h2><p id="starterHelp">40 cartas em cada deck: 34 Pokémon e 6 magias/armadilhas. Todos têm uma variedade de tipos.</p><div id="starterGrid" class="starter-grid"></div><div id="starterSpriteNotice" class="starter-sprite-notice" hidden><span id="starterSpriteMessage">Não encontrei os sprites locais. Selecione a pasta com as imagens dos Pokémon.</span><button type="button" id="starterSpriteBtn" hidden style="display:none">Selecionar pasta de sprites</button></div><div class="starter-confirm"><span id="starterSelection" aria-live="polite">Selecione um deck para começar.</span><button id="starterConfirm" class="enter-btn" disabled>Receber deck e iniciar jornada ➜</button></div></div></div>
+</section>
+<section id="mapScreen" class="screen active">
+  <div class="campaign-shell">
+    <aside class="campaign-left card-panel">
+      <div class="trainer-map-profile"><div id="trainerMapAvatar" class="trainer-map-avatar">T</div><div class="trainer-map-copy"><small>MEU TREINADOR</small><strong id="trainerMapName">Treinador</strong></div><button id="trainerMapEdit" type="button">Editar</button></div><div class="mini-view"><img id="regionArtwork" src="images/ui/kanto.webp" alt="Paisagem de Kanto"></div>
+      <div class="region-big" id="mapRegionName">Kanto</div>
+      <div class="progress-box"><span>Insígnias</span><b id="mapBadgeCount">0/8</b></div>
+      <p id="mapRegionText">Derrote os líderes de ginásio para liberar a Liga Índigo.</p>
+      <div class="badge-grid" id="mapBadgeGrid"></div>
+    </aside>
+
+    <div class="campaign-center">
+      <div class="screen-title"><h2>Jornada Mundial</h2><small>Mapa de aventura</small></div>
+      <div class="world-map-frame">
+        <img src="images/ui/world-map.webp" alt="Mapa ilustrado das regiões Pokémon" class="world-map-concept">
+<button class="region-hotspot" data-region="kanto" aria-label="Kanto" title="Kanto" style="left:10.9%;top:31.5%;width:21%;height:30%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="orange" aria-label="Ilhas Laranja" title="Ilhas Laranja" style="left:20%;top:54%;width:20%;height:22%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="johto" aria-label="Johto" title="Johto" style="left:28.5%;top:14.5%;width:28%;height:27%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="sinnoh" aria-label="Sinnoh" title="Sinnoh" style="left:55%;top:14%;width:22%;height:27%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="unova" aria-label="Unova" title="Unova" style="left:80%;top:19%;width:23%;height:30%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="hoenn" aria-label="Hoenn" title="Hoenn" style="left:40.5%;top:37%;width:26%;height:30%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="kalos" aria-label="Kalos" title="Kalos" style="left:65%;top:38.5%;width:24%;height:30%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="galar" aria-label="Galar" title="Galar" style="left:89%;top:48%;width:21%;height:28%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="alola" aria-label="Alola" title="Alola" style="left:36%;top:73%;width:28%;height:25%"><span class="region-state" aria-hidden="true"></span></button>
+<button class="region-hotspot" data-region="world" aria-label="Campeonato Mundial" title="Campeonato Mundial" style="left:74%;top:76%;width:31%;height:31%"><span class="region-state" aria-hidden="true"></span></button>
+      </div><div id="worldRoute017" class="world-route" aria-label="Rota mundial"></div><button id="worldReport017" class="big-chip" type="button">📊 Diagnóstico da jornada</button><div class="map-caption"><span id="mapSelectionStatus" aria-live="polite">Kanto · disponível</span><span>Selecione uma região no mapa</span></div>
+    </div>
+
+    <aside class="campaign-right card-panel">
+      <div class="goals-head">Objetivos da Região</div>
+      <ul class="goal-list" id="goalList"></ul>
+      <div class="deck-access"><strong>Meu deck</strong><span id="mapDeckLabel">40 cartas</span><button id="mapDeckBtn" class="enter-btn small">Editar deck ↔</button></div><div class="reward-box">
+        <div class="reward-title">Recompensas da Região</div>
+        <p class="treasure-intro">Cartas cobiçadas · chance por vitória</p><div id="regionTreasures" class="treasure-grid"></div><button id="allDropsBtn" class="treasure-button">Ver todas as recompensas →</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="campaign-bottom">
+    <div class="trainer-strip-head"><strong>Progressão da Região</strong><small id="mapStripCaption">Rota da Liga Índigo</small></div>
+    <div id="mapTrainerStrip" class="trainer-strip"></div>
+    <div class="campaign-bottom-actions"><button id="mapCollectionBtn" class="big-chip">▤ Minha coleção</button><button id="worldTowerBtn" type="button" class="big-chip">♜ Torre de Batalha · bloqueada</button><button id="enterRegionBtn" class="enter-btn">Entrar na região ➜</button></div>
+  </div>
+</section>
+
+<section id="regionScreen" class="screen">
+  <div class="region-shell">
+    <aside class="region-sidebar card-panel">
+      <button id="backToMapBtn" class="back-btn">← Voltar ao mapa</button>
+      <div class="region-kicker">Campanha</div>
+      <h2 id="regionTitle">Região de Kanto</h2>
+      <p id="regionSubtitle">Conquiste insígnias, enfrente a Liga e avance para a próxima região.</p>
+      <div class="progress-box large"><span>Insígnias conquistadas</span><b id="regionBadgeCount">0/8</b></div>
+      <div class="badge-grid" id="regionBadgeGrid"></div>
+      <div class="league-card" id="leagueCard"><strong>Liga da região</strong><span id="leagueStatus">Bloqueada até obter 8 insígnias.</span><button id="leagueChallengeBtn" type="button" class="exp-entry">Ver Liga Índigo</button></div>
+    </aside>
+    <div class="region-main">
+      <section class="kanto-explore"><div class="kanto-map-head"><div><small>JORNADA REGIONAL · TEMPORADA 01</small><h3>Explore Kanto</h3></div><span id="kantoMapProgress"></span></div><div id="kantoGoal" class="kanto-goal" aria-live="polite"></div><div id="kantoItinerary" class="kanto-itinerary" aria-label="Ordem dos ginásios"></div><div class="kanto-scroll"><div class="kanto-map-board"><img src="images/ui/kanto-regional.webp" alt="Mapa ilustrado de Kanto com rotas, cidades, mar, montanhas e pontos especiais" width="1672" height="875"><div id="kantoPins"></div></div></div><div id="kantoSelected" class="kanto-selected" hidden aria-live="polite"></div><div class="kanto-map-legend"><span class="open">● Disponível</span><span class="next">➜ Próximo objetivo</span><span class="done">✓ Concluído</span><span class="locked">🔒 Bloqueado</span></div><p>Selecione um local para conhecer o desafio ou consultar o requisito de desbloqueio. Em telas pequenas, deslize o mapa para os lados.</p><div id="kantoDiscoveries" class="kanto-discoveries" hidden></div></section>
+
+      <section id="johtoExplore" class="johto-explore" hidden><header><div><small>JORNADA REGIONAL · TEMPORADA 02</small><h3>Ecos da Torre Queimada</h3></div><strong id="johtoProgress"></strong></header><p id="johtoGoal"></p><p>Após a Liga Índigo, um novo sinal de energia ancestral emerge em Ecruteak. Siga os líderes de Johto até a Elite e descubra a origem dos ecos.</p><div class="johto-map"><img src="images/ui/johto-regional.svg" alt="Mapa esquemático de Johto" width="1000" height="560"><div id="johtoPins"></div></div><div class="buttons-row"><button id="johtoRival" type="button">⚔ Desafiar Silver</button><button id="johtoLeague" type="button" class="primary">♛ Liga de Johto</button></div></section><section id="worldExplore017" class="world-explore" hidden></section><div class="region-route-head"><div><small>Adversários da rota atual</small><h3 id="routeTitle">Kanto • Ginásios</h3></div><button id="duelSelectedBtn" class="enter-btn small">Enfrentar adversário</button></div>
+      <div id="trainerRoute" class="trainer-route"></div>
+      <div class="selected-opponent card-panel" id="selectedOpponentAnchor">
+        <div class="selected-avatar" id="selectedAvatar">B</div>
+        <div class="selected-info"><small>Adversário selecionado</small><strong id="selectedTrainerName">Brock</strong><span id="selectedTrainerMeta">Pedra • Ginásio de Pewter</span></div>
+        <div class="selected-actions"><button id="trainerDropsBtn" class="treasure-button">Ver recompensas</button><button id="fightTrainerBtn" class="enter-btn small">Iniciar duelo</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duelScreen" class="screen">
+  <main class="layout immersive-layout"><section class="duel"><div class="arena-caption"><button id="returnRegionBtn" type="button">‹ Campanha</button><span class="arena-name" id="arenaName">Arena de Kanto</span><span id="ascFieldLabel" hidden aria-live="polite"></span><span id="practiceBanner" hidden role="status"></span><button id="duelSettingsBtn" type="button">⚙ Configurações</button><div class="battle-settings"><label class="assist-setting">Ajuda <select id="assistSelect" aria-label="Assistência de combate"><option value="full">Completa</option><option value="basic">Elemental</option><option value="off">Desligada</option></select></label><button id="battleSound" type="button" aria-pressed="true">Som: ligado</button><button id="battleAnimations" type="button" aria-pressed="true">GIFs: ligados</button></div></div><div class="player enemy"><div class="avatar" id="enemyAvatar">G</div><div class="identity"><small>OPONENTE • CPU</small><strong id="enemyName">Giovanni</strong></div><div class="life"><span>LP</span><b id="enemyLP">8000</b><div class="meter"><i id="enemyBar"></i></div></div><div class="deck">▤ <b id="enemyDeck">35</b><small> DECK</small></div><button class="bank-button" id="enemyBank" type="button" title="Consultar PokéBanco">▣ Banco · 0</button></div>
+  <div class="arena-stage"><div class="arena"><div class="rowline enemy-support-row"><span class="rowlabel">MAGIA /<br>ARMADILHA<br><small>(OPONENTE)</small></span><div class="slots" id="enemySupport"></div></div><div class="rowline enemy-mon-row"><span class="rowlabel">POKÉMON<br><small>(OPONENTE)</small></span><div class="slots" id="enemyMon"></div></div><div class="midline"><span>◆</span><b id="turnLabel">TURNO 01 • SUA VEZ</b><span>◆</span></div><div class="rowline player-mon-row"><span class="rowlabel">POKÉMON<br><small>(JOGADOR)</small></span><div class="slots" id="playerMon"></div></div><div class="rowline player-support-row"><span class="rowlabel">MAGIA /<br>ARMADILHA<br><small>(JOGADOR)</small></span><div class="slots" id="playerSupport"></div></div></div></div>
+  <div class="player you"><div class="avatar" id="playerAvatar">P</div><div class="identity"><small>JOGADOR</small><strong id="playerName">Treinador</strong></div><div class="life"><span>LP</span><b id="playerLP">8000</b><div class="meter"><i id="playerBar"></i></div></div><div class="deck">▤ <b id="playerDeck">35</b><small> DECK</small></div><button class="bank-button" id="playerBank" type="button" title="Consultar PokéBanco">▣ Banco · 0</button></div>
+  <div id="ownHiddenInfo" class="own-hidden-info" hidden aria-live="polite"></div><div id="assistPanel" class="assist-panel" hidden aria-live="polite"></div><div class="battle-guide"><span><i></i> Pronto para atacar</span><span id="readyCount"></span></div><div class="hand-head"><div><b>SUA MÃO</b> <span id="handCount">5 CARTAS</span></div><div id="playStatus"></div></div><div id="hand" class="hand"></div><div id="mobileDuelHint">Segure uma carta ou Pokémon revelado para consultar.</div><div class="fusion-toolbar"><button id="inspectCardBtn" type="button" title="Ampliar a última carta em foco">⌕ Carta</button><button id="duelLogBtn" type="button">▤ Registro</button><button id="fusionBtn" type="button" aria-pressed="false">✦ Fundir cartas</button><button id="fusionConfirm" type="button" class="primary" hidden>Confirmar fusão</button><span id="fusionInfo" aria-live="polite"></span><button id="discardBtn" type="button" aria-pressed="false">▣ Enviar ao PokéBanco</button><button id="discardAll" type="button" hidden>Selecionar todas</button><button id="discardConfirm" type="button" hidden>Enviar</button></div><div class="actionbar"><div id="instruction" aria-live="polite">Selecione uma carta da mão.</div><div class="buttons"><button id="atkBtn">⚔ Ataque</button><button id="defBtn">◇ Defesa</button><button id="directBtn">Ataque direto</button><button id="endBtn" class="primary">Encerrar turno ›</button></div></div></section></main>
+</section>
+
+<dialog id="storyDialog" aria-labelledby="storyTitle"><div class="story-head"><div><small id="storyTag"></small><h2 id="storyTitle"></h2></div><button id="storyClose" type="button" aria-label="Fechar cena">✕</button></div><div id="storyArt" class="story-art"><img id="storyPortrait" alt="" hidden></div><div class="story-copy"><div class="story-line-head"><strong id="storySpeaker"></strong><span id="storyCount"></span></div><p id="storyText" aria-live="polite"></p><div class="story-controls"><button id="storySkip" type="button">Pular cena</button><button id="storyPrevious" type="button">‹ Voltar</button><button id="storyNext" type="button" class="primary">Continuar ›</button></div></div></dialog><dialog id="duelLogDialog" aria-labelledby="duelLogTitle"><div class="modal-head"><h2 id="duelLogTitle">Registro do duelo</h2><button id="duelLogClose" type="button">Fechar</button></div><div id="log" aria-live="polite"></div></dialog><aside id="supportReveal" hidden role="status" aria-live="polite"></aside><dialog id="summonDialog" aria-labelledby="summonTitle"><span class="summon-crown" aria-hidden="true"></span><div class="modal-head"><h2 id="summonTitle">Como deseja invocar?</h2><button type="button" id="summonCancel" aria-label="Cancelar invocação">✕</button></div><div class="summon-stage"><div id="summonCard"></div></div><p class="summon-question">Escolha a posição do Pokémon no campo.</p><div class="summon-options"><button type="button" id="summonAtk" class="summon-atk"><span class="summon-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 5l14 6 15 18-6 6L11 20 6 5zM42 5l-14 6-15 18 6 6 18-15 5-15z" fill="currentColor" stroke="#fff0ca" stroke-width=".8"/><path d="M24 32l10 10M30 36l8-8M24 32L14 42M18 36l-8-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><strong>ATAQUE</strong><small>Carta virada para cima</small><span>Pronto para atacar</span></button><button type="button" id="summonDef" class="summon-def"><span class="summon-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4L41 10v12c0 10-7 17-17 22C14 39 7 32 7 22V10L24 4z" stroke="currentColor" stroke-width="3.2" fill="#35b9f322"/><path d="M24 12l10 11-10 11-10-11 10-11z" stroke="currentColor" stroke-width="2.5"/></svg></span><strong>DEFESA</strong><small>Carta virada para baixo</small><span>Pokémon oculto</span></button></div><button type="button" id="summonBack" class="summon-back">Cancelar</button></dialog>
+<dialog id="deckDialog" aria-labelledby="deckTitle"><div class="modal-head"><h2 id="deckTitle">Meu deck</h2><button id="deckClose" aria-label="Fechar editor">✕</button></div><div id="deckBody"></div></dialog><dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal">✕</button></div><div id="modalBody"></div></dialog>
+<input id="folderInput" type="file" webkitdirectory multiple hidden>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="modal-head"><h2 id="settingsTitle">Configurações</h2><button id="settingsClose" type="button">Fechar</button></div><div class="settings-options"><label><span><strong>Efeitos sonoros</strong><small>Invocações, ataques e efeitos de cartas.</small></span><input id="settingSound" type="checkbox"></label><div class="duel-sfx-settings"><label for="settingSfxVolume">Volume dos efeitos <output data-duel-sfx-value>72%</output></label><input id="settingSfxVolume" type="range" min="0" max="100" step="1" data-duel-sfx-volume><button id="settingSoundTest" type="button">▶ Testar som</button></div><label><span><strong>Música ambiente</strong><small>Trilha instrumental original em loop.</small></span><input id="settingMusic" type="checkbox"></label><label><span><strong>GIFs nas cartas ampliadas</strong><small>Exibe a animação na ficha da carta.</small></span><input id="settingGif" type="checkbox"></label><label><span><strong>GIFs no campo</strong><small>Anima os sprites e a flutuação no campo. Desligado, mantém os Pokémon estáticos.</small></span><input id="settingFieldGif" type="checkbox"></label><label><span><strong>Animações de combate</strong><small>Golpes físicos, projéteis elementais e números de dano. Desligue para combate instantâneo, sem animação de ataque.</small></span><input id="settingElementalFx" type="checkbox"></label><label class="duel-fx-control">Qualidade dos efeitos <select data-duel-fx-quality><option value="auto">Automático</option><option value="lite">Leve</option><option value="full">Completo</option><option value="off">Desligado</option></select></label><p id="settingMotionNotice" hidden>O sistema está configurado para reduzir movimento; GIFs ficam desativados.</p><label><span><strong>Assistência elemental</strong><small>Indicações de vantagem e previsão de combate.</small></span><select id="settingAssist"><option value="full">Completa</option><option value="basic">Elemental</option><option value="off">Desligada</option></select></label><details class="unity-synergy-guide"><summary>Sinergias Pokémon</summary><p>Parceiros diferentes, revelados no mesmo campo: Plusle + Minun (+200 ATK), Nidoking + Nidoqueen (+200 DEF), Solrock + Lunatone (+150 DEF), Hitmonlee + Hitmonchan (+150 ATK), Espeon + Umbreon (+100 ATK/DEF). Não acumulam e cessam quando um parceiro sai. Ativas na campanha local e no PvP de decks escolhidos.</p></details><p>As preferências são salvas neste navegador.</p></div></dialog><dialog id="cardZoomDialog" aria-labelledby="cardZoomTitle"><div class="modal-head"><h2 id="cardZoomTitle">Carta ampliada</h2><button id="cardZoomClose" type="button">Fechar</button></div><div id="cardZoomBody"></div></dialog><script src="data/pokemon-data.js"></script><script src="data/extra.js"></script><script src="data/rarity.js"></script><script src="data/starters.js"></script><script src="data/trainer-decks.js?v=081"></script><script src="data/drop-tables.js"></script><script src="data/shiny.js"></script><script src="js/badges-v151.js"></script><script src="multiplayer/combat-rules.js?v=0163"></script><script src="js/battle-replay.js?v=0131"></script><script src="js/alpha-web.js"></script><script src="js/boosters-v152.js?v=0170"></script><script src="js/elemental-fx.js?v=081"></script><script src="js/trainer-art-0991.js?v=0991"></script><script src="js/story-09.js?v=01091"></script><script src="js/expansion-091.js?v=0161"></script><script src="js/duel-checkpoint-098.js?v=0170"></script><script src="js/sfx-0132.js?v=0132"></script><script src="js/battle-fx-0133.js?v=0133"></script><script src="js/ascension-010.js?v=0170"></script><script src="js/combat-0103.js?v=0111"></script><script src="js/strategy-0140.js?v=0140"></script><script src="js/johto-0160.js?v=0160"></script><dialog id="trainerProfileDialog" aria-label="Meu treinador"><div class="modal-head"><h2>Meu treinador</h2><button id="trainerProfileClose" type="button">Fechar</button></div><div class="te-dialog-body"></div></dialog><script src="js/trainer-0162.js?v=0162"></script><script src="js/world-0170.js?v=0170"></script><script src="js/game.js?v=0170"></script><script src="js/journey-082.js?v=0150"></script><script src="js/save-v152.js?v=0170"></script>
+<script src="js/tutorial-092.js?v=0991"></script>
+<script src="js/kanto-094.js?v=0170"></script>
+<dialog id="creditsDialog" aria-labelledby="creditsTitle"><div class="modal-head"><h2 id="creditsTitle">Créditos</h2><button type="button" id="creditsClose">Fechar</button></div><div class="credits-content"><section class="credits-hero"><div class="credits-kicker">PROJETO DE FÃS • SEM FINS LUCRATIVOS</div><h3>Pokémon Duel</h3><p>Uma jornada criada por fãs, para fãs. Este projeto é gratuito, não oficial e não possui fins lucrativos. É feito por paixão pelo universo Pokémon e pela vontade de compartilhar uma experiência de duelos com a comunidade.</p></section><section class="credits-section"><h3>Quem faz parte desta jornada</h3><p>Nosso agradecimento a cada pessoa que contribuiu com ideias, sugestões, dicas, testes, relatos de bugs, revisão, artes ou apoio. Cada contribuição ajuda o jogo a evoluir.</p><ul id="creditsContributors"></ul></section><section class="credits-section credits-legal"><h3>Reconhecimento e direitos</h3><p>Pokémon, seus personagens, nomes, marcas e demais elementos pertencem aos respectivos titulares, incluindo Nintendo, Game Freak, Creatures e The Pokémon Company. Este projeto de fãs não é oficial, patrocinado ou afiliado a essas empresas. Os créditos dos recursos de terceiros devem respeitar suas respectivas autorias e licenças.</p><p>Obrigado por jogar, testar e fazer parte desta aventura!</p></section></div></dialog>
+<script src="data/credits.js?v=0100"></script>
+<script src="js/credits-097.js?v=097"></script>
+<script>TrainerArt.set(document.querySelector(".professor-portrait img"),"professor-oak","Professor Carvalho");window.DuelCheckpoint?.offer();</script>
+<script src="js/mobile-0110.js?v=0110"></script>
+<script src="js/collection-0150.js?v=0150"></script></body></html>
