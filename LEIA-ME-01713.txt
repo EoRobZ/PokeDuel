@@ -1,0 +1,49 @@
+POKÉMON DUEL — ALPHA 0.17.1.3 | CENTRAL DE ATUALIZAÇÕES
+
+INSTALAÇÃO
+1. Extraia o ZIP sobre a pasta do jogo na versão 0.17.1.2.
+2. Substitua os arquivos existentes, mantendo as demais pastas e sprites.
+3. GitHub Desktop: commit e push de todos os arquivos deste patch juntos.
+4. Aguarde o deploy do GitHub Pages. Abra o jogo e confira 0.17.1.3.
+5. Não é necessário atualizar o Render: o protocolo PvP permanece 0.16.0.
+
+PRIMEIRO ACESSO DOS JOGADORES
+Quem ainda estiver em versão anterior precisa atualizar uma vez. Envie o link
+normal do jogo com ?v=0.17.1.3 ao final (ou &v=0.17.1.3 se já houver parâmetros;
+substitua um parâmetro v antigo). Não apague dados do site nem cookies. O save
+continua na mesma origem e nas mesmas chaves. Faça backup antes de publicar.
+
+FUNCIONAMENTO
+- Consulta version.json sem cache ao abrir, voltar à aba, recuperar a conexão
+  e a cada 90 segundos enquanto a página estiver visível.
+- Tela com arte existente do laboratório, versões, progresso por etapas e
+  opção Mais tarde. Não aparece durante duelos, salas PvP, prólogo ou modais.
+- Atualizar agora verifica a versão das duas páginas antes de navegar. Em caso
+  de deploy parcial ou erro, permite tentar novamente. A barra representa
+  etapas de verificação, não bytes baixados. Não há download de sprites em massa.
+- Cada CSS e JS referenciado nos HTML recebe a versão da publicação na URL.
+- No PvP, clientes que já têm o atualizador e detectam uma versão mais recente
+  não iniciam uma nova sala até atualizar. Reconexões são preservadas. Se a
+  consulta falhar e não houver atualização conhecida, o jogo não fica bloqueado.
+  O servidor não foi alterado: versões anteriores ao atualizador não podem ser
+  bloqueadas por ele, e a checagem não substitui o controle de protocolo do servidor.
+- Nenhum dado de localStorage ou sessionStorage é apagado pelo atualizador.
+
+PARA AS PRÓXIMAS ATUALIZAÇÕES (IMPORTANTE PARA O DESENVOLVEDOR)
+Em cada novo patch, manter o atualizador, os botões e as duas referências CSS/JS.
+Alterar, em conjunto, version.json, as metas pokeduel-version de index.html e
+pvp.html, os títulos/etiquetas, a versão exportada do backup e o parâmetro v de
+TODOS os scripts/estilos locais e links de navegação entre as duas páginas.
+Use uma versão numericamente crescente (ex.: 0.17.1.4). Publique tudo no mesmo
+commit. Não altere a versão do protocolo PvP apenas por uma mudança visual.
+A atualização é confirmada quando ambas as páginas apresentam a versão anunciada.
+
+VALIDAÇÃO
+Sintaxe JS e referências versionadas verificadas. Interface testada no Chromium
+com viewport móvel de 390 px, usando HTML inline e simulação de rede/navegação
+(devido ao bloqueio de navegação real no ambiente). Foram testados adiamento em
+duelo, botão Mais tarde, verificação manual, publicação parcial, nova tentativa,
+URL de convite, bloqueio local de nova sala, versão atual e falha de rede. O save
+simulado permaneceu intacto. Ainda falta teste no GitHub Pages e em celulares reais.
+Não houve mudança nas regras de combate, decks, recompensas ou progressão.
+O Developer Lab autenticado é uma atualização separada, não incluída neste ZIP.
