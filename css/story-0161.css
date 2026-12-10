@@ -1,0 +1,37 @@
+/* Narrative UI, scoped to expansion components. No animations or external assets. */
+#modalBody .story161-profile{display:grid;grid-template-columns:1fr;gap:6px;padding:12px;background:#142b3e;border:1px solid #355269;border-radius:12px;margin:0 0 12px;color:#d8e6ed}
+.story161-profile progress{width:100%;height:7px;accent-color:#e8bd6b}
+#modalBody:has(.story161-group) .exp-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+#modalBody:has(.story161-group) .exp-tabs button{padding:7px 10px;font-size:12px}
+.story161-group,.story161-route,.story161-epilogue,.story161-destination{border:1px solid #8a754b;border-radius:14px;padding:18px;background:linear-gradient(135deg,#1d3448,#101e32);margin:12px 0;color:#e6edf6;overflow:hidden}
+.story161-group h2,.story161-route h3,.story161-scene h2,.story161-epilogue h2,.story161-destination h2{color:#f3d08c;margin:5px 0 8px;line-height:1.15}
+.story161-group p,.story161-route p,.story161-scene p,.story161-epilogue p,.story161-destination p{margin:6px 0;line-height:1.5;font-size:14px}
+.story161-kicker{display:block;letter-spacing:.09em;color:#e9c581;font-size:10px;font-weight:800;line-height:1.5}
+#modalBody:has(.story161-group) .exp-series{padding:10px 14px;border:1px solid #43566a;border-radius:10px;background:#152638;margin:10px 0}
+#modalBody:has(.story161-group) .exp-series p{margin:5px 0;font-size:12px;color:#b7cbdc}
+.story161-list{display:grid;gap:9px;margin:12px 0}
+.story161-chapter{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;border:1px solid #415367;border-radius:12px;background:linear-gradient(115deg,#21394d,#152336);min-width:0}
+.story161-chapter.is-next{border-color:#dfb96d;background:linear-gradient(115deg,#3c352c,#192c40)}
+.story161-chapter.is-done{border-color:#427e72}.story161-chapter.is-done .story161-kicker{color:#91dcc0}
+.story161-chapter.is-locked{background:#142132;border-color:#314155}.story161-chapter.is-locked .story161-kicker{color:#9baabd}.story161-chapter.is-locked .story161-thumb{filter:saturate(.4);opacity:.7}
+.story161-thumb,.story161-scene{--scene:none;background-image:linear-gradient(100deg,#102034a6,#102034b8),var(--scene);background-position:center;background-size:cover}
+[data-scene="earth"]{--scene:url('../images/arenas/fields/earth.webp')}
+[data-scene="water"]{--scene:url('../images/arenas/fields/water.webp')}
+[data-scene="ice"]{--scene:url('../images/arenas/fields/ice.webp')}
+[data-scene="ghost"]{--scene:url('../images/arenas/fields/ghost.webp')}
+[data-scene="psychic"]{--scene:url('../images/arenas/fields/psychic.webp')}
+[data-scene="forest"]{--scene:url('../images/arenas/fields/forest.webp')}
+[data-scene="fire"]{--scene:url('../images/arenas/fields/fire.webp')}
+[data-scene="electric"]{--scene:url('../images/arenas/fields/electric.webp')}
+[data-scene="dragon"]{--scene:url('../images/arenas/fields/dragon.svg')}
+.story161-thumb{height:100px;border-radius:8px;border:1px solid #a7895266;display:grid;place-items:center;overflow:hidden}
+.story161-thumb img,.story161-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;max-width:100%;max-height:100%;filter:drop-shadow(0 3px 5px #0007)}
+.story161-glyph{font-size:30px;color:#f3d08c;font-weight:900}
+.story161-chapter-copy{min-width:0;overflow-wrap:anywhere}.story161-chapter-copy strong{font-size:13px;color:#c3d4e6}.story161-chapter-copy h3{font-size:17px;margin:3px 0;color:#f0d79f;line-height:1.15}.story161-chapter-copy p{font-size:13px;margin:5px 0;color:#d4e0ed;line-height:1.4}.story161-chapter-copy small:not(.story161-kicker){display:block;font-size:11px;color:#a9c2d3}
+.story161-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}.story161-actions button{font-size:12px;padding:8px 10px;white-space:normal}.story161-lock{font-size:11px;color:#91a1b6;text-align:center;max-width:110px}
+.story161-scene{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border:1px solid #b19a65;border-radius:14px;min-height:140px;margin-bottom:14px;background-color:#15263d}
+.story161-portrait{display:grid;place-items:center;height:145px;min-width:0;overflow:hidden}.story161-scene-copy{min-width:0}.story161-scene-copy h2{font-size:clamp(20px,3.5vw,30px)}
+#modalBody:has(.story161-scene) .exp-dialogue{padding:14px;border-left:3px solid #d4ad65;background:#14293c;border-radius:0 9px 9px 0;line-height:1.65;color:#e8eef6}
+.story161-epilogue{text-align:center;background:radial-gradient(ellipse at center top,#325570,#111d30 75%)}.story161-epilogue .story161-portrait{height:120px}.story161-destination{text-align:center}.story161-destination img{display:block;width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin-bottom:10px}.story161-destination h2{font-size:32px;letter-spacing:.12em}
+@media(max-width:580px){.story161-chapter{grid-template-columns:62px minmax(0,1fr);gap:9px;padding:9px}.story161-thumb{height:86px}.story161-actions{grid-column:2;flex-direction:row;flex-wrap:wrap}.story161-actions button{flex:1;min-height:36px}.story161-lock{max-width:none;text-align:left}.story161-chapter-copy h3{font-size:15px}.story161-chapter-copy p{font-size:12px}.story161-group,.story161-route{padding:12px}.story161-scene{grid-template-columns:74px minmax(0,1fr);gap:10px;padding:11px;min-height:110px}.story161-portrait{height:110px}.story161-scene p{font-size:12px}.story161-scene-copy h2{font-size:20px}.story161-kicker{font-size:9px}.story161-epilogue,.story161-destination{padding:12px}#modalBody:has(.story161-group) .exp-tabs button{font-size:11px;padding:6px 8px}}
+.story161-series-progress{display:block;width:100%;height:8px;accent-color:#e6bf74;margin:9px 0}.story161-series-progress+button{width:100%;margin-top:4px;min-height:36px}
