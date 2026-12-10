@@ -1,0 +1,11 @@
+POKÉDUEL — Alpha 0.17.1.2 | Early Game Balance
+
+BASE: 0.17.1.1 (Shiny Fusion Safety). Extraia este ZIP na raiz do projeto, substitua os arquivos e publique pelo GitHub Desktop. Exporte o backup antes. Não apague os dados do navegador. Após publicação, reabra o jogo com ?v=01712 no endereço e confira o cabeçalho 0.17.1.2. Não é necessário alterar o Render.
+
+Campos automáticos dos ginásios de Kanto (ATK e DEF, ambos os lados, tipos compatíveis):
+Brock 0 (arena visual preservada); Misty +100; Lt. Surge +150; Erika +150; Koga +200; Sabrina +200; Blaine +250; Giovanni +300.
+Campos de outras regiões e desafios especiais permanecem +300 quando presentes. Magias de campo ativadas durante o duelo continuam +300, inclusive quando substituem o campo inicial de mesmo nome com bônus menor. Os textos do campo, das cartas no tabuleiro e do registro de duelo mostram o bônus efetivo. Partidas locais salvas retomam com a regra atual para o campo inicial, sem mudar cartas ou progresso. A campanha SQLite legada não recebe campos automáticos, como antes.
+
+Não alteramos atributos base, decks, boosters, coleção, recompensas, fusões, artes, regiões, regras de PvP nem servidor. A revisão de fusão 01711 permanece válida. A versão do PvP continua a anterior.
+
+TESTES: node tests/test-early-balance-01712.cjs na raiz do projeto (Node 18+). Testa o módulo real de campo com contexto simulado e dados reais de Pokémon/decks: 8 ginásios, ambos os lados, tipos, interface textual, ativação/substituição de campo, outros desafios, checkpoint, legado, equipamento e status. Compara os 4 decks iniciais com Brock (1.156 pares de Pokémon por deck, ataque contra DEF, sem efeitos adicionais); todas as opções melhoraram. Também executado teste anterior de fusões Shiny com sucesso. Não são partidas completas nem taxa de vitória. A cópia reconstruída não possui todos os arquivos antigos de interface, portanto ainda é necessário testar no GitHub Pages e em celulares reais. Se Brock continuar difícil, avaliar imunidades elementais, IA e composição do deck em separado.
