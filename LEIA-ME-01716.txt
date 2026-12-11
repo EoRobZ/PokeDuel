@@ -1,0 +1,19 @@
+POKÉMON DUEL — Alpha 0.17.1.6 | World Map Evolution
+
+INSTALAÇÃO
+1. Extraia os arquivos sobre a raiz da versão 0.17.1.5, substituindo os existentes.
+2. Commit e push pelo GitHub Desktop. Aguarde a publicação do GitHub Pages.
+3. Abra o jogo e confira a versão 0.17.1.6. A central de atualizações detecta o manifesto novo.
+Não é necessário alterar o Render. Não apague dados do navegador.
+
+NOVIDADES
+- Arte inédita das 12 ilhas, sem textos, rotas ou estados fixos. A arte anterior não é excluída, pois pode ser usada no prólogo.
+- Rota numerada: Kanto > Ilhas Laranja > Johto > Hoenn > Sinnoh > Unova > Kalos > Alola > Galar > Paldea > Orre > World Championship.
+- Onze segmentos de rota dinâmicos: dourado para trecho percorrido ou disponível, azul claro para bloqueado. Indicadores e marcador são independentes da arte.
+- Marcador acompanha a região efetivamente acessada. Consultar uma região bloqueada não altera a localização. A região é gravada no campo currentRegion do save existente ao entrar nela.
+- Progresso calculado a partir das regras reais de conclusão; sem alteração de desbloqueios, vitórias, coleção ou recompensas.
+- No celular, mapa desliza horizontalmente e centraliza na localização ao retornar à tela. Atalhos de todas as regiões continuam disponíveis.
+- A versão anterior não registrava toda navegação imediatamente: se o save antigo guardou Kanto, não é possível recuperar automaticamente uma visita anterior que não foi salva. A partir desta versão, novas visitas são persistidas.
+
+TESTES LOCAIS
+Chromium com scripts/estilos disponíveis embutidos, armazenamento simulado e rede bloqueada: 12 regiões, 11 caminhos, início, prévia bloqueada, entrada em Johto, retorno ao mapa, restauração da localização, progresso 2/12 e 12/12, larguras 320/390/768/1440 sem overflow da página. Não houve erro JavaScript no teste. Alguns arquivos antigos de interface e sprites não estavam na cópia reconstruída. Não foi validado em aparelho físico ou na publicação GitHub Pages.
