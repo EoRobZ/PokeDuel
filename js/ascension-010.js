@@ -20,7 +20,13 @@ const gymFields=Object.freeze({brock:'earth',misty:'water',ltsurge:'electric',er
 const initialGymPower=Object.freeze({brock:0,misty:100,ltsurge:150,erika:150,koga:200,sabrina:200,blaine:250,giovanni:300});
 function fieldPower(g=game){
   if(!g?.ascField)return 0;
-  if(g.ascFieldInitial&&!g.specialId&&Object.hasOwn(initialGymPower,g.meta?.trainerId))return initialGymPower[g.meta.trainerId];
+  if(g.ascFieldInitial&&!g.specialId){
+    const id=g.meta?.trainerId;
+    if(Object.hasOwn(initialGymPower,id))return initialGymPower[id];
+    const trainer=globalThis.WorldJourney?.lookup(id)||globalThis.Johto?.lookup(id);
+    const profile=trainer&&globalThis.WorldJourney?.balanceProfile?.(trainer);
+    if(profile)return profile.field;
+  }
   return 300;
 }
 function activeFieldBonus(c,g=game){return g?.ascField&&CombatRules.fieldBonus(c,resolveCard(g.ascField))?fieldPower(g):0;}

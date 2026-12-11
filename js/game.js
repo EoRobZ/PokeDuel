@@ -275,7 +275,7 @@ function beginSide(side){const p=s(side);game.side=side;Ascension.begin(side);ga
 function endTurn(){if(!playable())return;recordMove(['end']);clearFusion();clearDiscard();selected=null;const ref=game;Ascension.end('player');if(checkEnd()){render();return;}beginSide('enemy');render();if(!game.over)setTimeout(()=>{if(game===ref&&!game.over)cpuTurn()},450)}
 // V14.2 — strategic CPU. Only public opposing field information is read.
 function cpuRank(){return trainerBalance[game.meta.trainerId]?.difficulty||1}
-function cpuTierAllowed(c){return trainerEvolutionAllowed(game.meta.trainerId,c,game.turn)}
+function cpuTierAllowed(c){const id=game.meta.trainerId,t=WorldJourney.lookup(id)||Johto.lookup(id);return t&&!game.specialId?WorldJourney.evolutionAllowed(t,c,game.turn):trainerEvolutionAllowed(id,c,game.turn)}
 function cpuAttackValue(u,v){
  const p=game.e,rank=cpuRank(),a=Ascension.effective(u).atk;
  if(!v){const hit=game.p.mon.some(Boolean)&&Ascension.direct(u)?Math.min(a,400):a;return hit>=game.p.lp?10000+hit:700+hit*.65;}
@@ -341,7 +341,7 @@ const introLines=Story.intro.map(a=>a[2]);
 function applyIntroBackdrop(pageIndex){
  const plan=Story.introBackdrop(pageIndex);
  const backdrop=$('introBackdrop'),tag=$('introSceneTag'),stage=document.querySelector('#introScreen .intro-scene');
- if(stage){stage.dataset.prologueFrame=String(pageIndex+1);stage.classList.toggle('prologue-decks',pageIndex>=6);}
+ if(stage){stage.dataset.prologueFrame=String(pageIndex+1);stage.classList.toggle('prologue-decks',pageIndex>=6);stage.classList.toggle('prologue-map',pageIndex===5);}
  if(backdrop){if(backdrop.getAttribute('src')!==plan.src)backdrop.setAttribute('src',plan.src);backdrop.alt=plan.alt;}
  if(tag)tag.innerHTML='<span></span> '+plan.tag;
 }
@@ -352,7 +352,7 @@ function renderIntro(){
  $('introTopic').textContent=page[0];$('introHeading').textContent=page[1];$('introScreen').classList.toggle('choosing',choosing);$('introScreen').classList.toggle('story-narrator',page[3]==='Narrador');$('introSpeaker').textContent=page[3].toUpperCase();$('introSkip').hidden=choosing;applyIntroBackdrop(introPage);
  if($('introDots').children.length!==introLines.length)$('introDots').replaceChildren(...introLines.map(()=>el('i')));
  Array.from($('introDots').children).forEach((dot,i)=>dot.classList.toggle('filled',i<=introPage));
- $('introStep').textContent=`${introPage+1} / ${introLines.length}`;$('introText').textContent=introPage===0&&window.TrainerIdentity?.get()?.name?`Bem-vindo, ${TrainerIdentity.get().name}! ${introLines[introPage]}`:introLines[introPage];$('introBack').disabled=introPage===0;$('introNext').hidden=choosing;$('starterArea').hidden=!choosing;
+ $('introStep').textContent=`${introPage+1} / ${introLines.length}`;$('introText').textContent=page[2];$('introBack').disabled=introPage===0;$('introNext').hidden=choosing;$('starterArea').hidden=!choosing;
  if(!choosing)return;
  $('starterHelp').textContent=playerProfile?'Você pode manter o deck atual ou escolher outro inicial. A troca precisa de confirmação; insígnias e cartas conquistadas serão preservadas.':'40 cartas: 30 Pokémon comuns, 4 incomuns e 6 magias/armadilhas. Nenhum Pokémon raro ou de endgame.';
  const grid=$('starterGrid');grid.replaceChildren();$('starterSpriteNotice').hidden=true;
