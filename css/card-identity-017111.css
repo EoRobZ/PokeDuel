@@ -1,0 +1,35 @@
+/* Card Identity — common 3:4 format, existing art and mechanics preserved. */
+/* The old support-art height:auto override is the source of the mismatched tiles. */
+#deckDialog #deckBody:not(.deck-compact) .deck-editor-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));align-items:start}
+#deckDialog .deck-editor-grid{align-items:start}
+#deckDialog .swap-card{align-self:start;min-width:0;overflow:hidden}
+#deckDialog .reserve-card:disabled{opacity:1;cursor:not-allowed;background:#152337;border-color:#29394e}
+#deckDialog .reserve-card:disabled .reserve-count{color:#b9cce1}
+#modal .catalog-grid,#deckDialog .catalog-grid,#choice .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr))!important;align-items:start}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card{box-sizing:border-box;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:3/4!important;flex:none!important;margin:0!important;overflow:hidden}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card:not(.support-art):not(.back),#cardZoomBody>.card:not(.support-art):not(.back),.booster-slide>.card:not(.support-art):not(.back),.booster-showcase>.card:not(.support-art):not(.back){display:flex;flex-direction:column;gap:3px;padding:5px;min-width:0;container-type:inline-size}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card .art,#cardZoomBody>.card .art,.booster-slide>.card .art,.booster-showcase>.card .art{flex:1 1 0!important;min-height:0!important;overflow:hidden;position:relative}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card .art img,#cardZoomBody>.card .art img,.booster-slide>.card .art img,.booster-showcase>.card .art img{width:100%;height:100%;top:0;left:0;object-fit:contain}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card .card-heading,#cardZoomBody>.card .card-heading,.booster-slide>.card .card-heading,.booster-showcase>.card .card-heading{flex:0 0 auto;min-width:0;gap:3px;align-items:center}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card .name,#cardZoomBody>.card .name,.booster-slide>.card .name,.booster-showcase>.card .name{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;min-width:0;font-size:clamp(11px,8cqw,17px);line-height:1.12}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card .kind,#cardZoomBody>.card .kind,.booster-slide>.card .kind,.booster-showcase>.card .kind{flex:0 0 auto;white-space:normal;overflow-wrap:anywhere;line-height:1.1;font-size:clamp(9px,6cqw,12px)}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card .stat,#cardZoomBody>.card .stat,.booster-slide>.card .stat,.booster-showcase>.card .stat{flex:0 0 auto;min-height:0;display:flex;flex-wrap:nowrap;gap:3px}
+.card .card-mon-detail{display:none;box-sizing:border-box;min-width:0;background:#0b1728;color:#f2f5fb;border:1px solid #536a83;border-radius:4px;padding:3px 4px;text-align:left;line-height:1.14;overflow-wrap:anywhere;flex:0 0 auto;text-shadow:none;font-weight:500}
+.card .card-mon-detail.has-skill{border-color:#b99b62}
+.card .card-skill-name{display:block;color:#ffe3a4;font-size:clamp(9px,6.8cqw,13px);font-weight:800;line-height:1.12}
+.card .card-mon-detail:not(.has-skill) .card-skill-name{color:#cbd7e6;font-weight:500}
+.card .card-skill-text{display:block;font-size:clamp(9px,6.4cqw,12px);margin-top:2px;color:#f2f5fb}
+:is(.swap-card,.catalog-grid,.owned-card,.journey-card,.pp-shop-item,.reward-reveal,.evolution-choice) .card-mon-detail,#cardZoomBody>.card .card-mon-detail,.booster-slide>.card .card-mon-detail,.booster-showcase>.card .card-mon-detail{display:block}
+/* The original support artwork includes its own text: preserve all pixels. */
+.card.support-art{padding:0!important;position:relative;overflow:hidden;box-sizing:border-box}
+.card.support-art .full-card-art{display:block;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center}
+.card .support-art-missing{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;justify-content:center;align-items:center;padding:6px;min-height:0;overflow:hidden;color:#fff;text-align:center}
+.card-support-fallback-effect{font-size:10px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.reward-reveal .card{width:min(190px,100%)!important;margin:0 auto!important}
+#cardZoomBody>.card{width:min(260px,100%)!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:3/4!important;margin:0 auto!important;overflow:hidden}
+.booster-slide>.card,.booster-showcase>.card{height:auto!important;min-height:0!important;aspect-ratio:3/4!important}
+.card-zoom-skill{background:#102337;border:1px solid #b99b62;border-radius:8px;padding:10px;color:#f2f5fb}.card-zoom-skill strong{color:#ffe3a4}.card-zoom-skill p{margin:6px 0 0}
+/* Compact battle hand and field retain their existing footprint and E indicator. */
+#duelScreen .hand>.card .card-mon-detail,#duelScreen .slot .card-mon-detail,.fusion-material0163 .card-mon-detail,.unity-materials .card-mon-detail,.unity-pvp-fusion .card-mon-detail{display:none}
+@media(min-width:761px) and (min-height:650px){#duelScreen .hand>.card.mon .card-mon-detail.has-skill{display:block;padding:2px 3px}#duelScreen .hand>.card .card-skill-name{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#duelScreen .hand>.card .card-skill-text{display:none}}
+@media(max-width:700px){#deckDialog #deckBody:not(.deck-compact) .deck-editor-grid,#modal .catalog-grid,#deckDialog .catalog-grid,#choice .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))!important;gap:6px!important}#deckDialog .deck-compact .deck-editor-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr))!important}}
