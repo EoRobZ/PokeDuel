@@ -1,4 +1,0 @@
-PokéDuel Alpha 0.17.1.12 — Mobile Shop Access
-Extraia sobre 0.17.1.11 e publique pelo GitHub Desktop. Não é necessário atualizar o Render.
-Atalho PokéLoja no cabeçalho mobile, com saldo sincronizado; menu com texto e Loja destacada. O atalho usa a mesma ação da loja existente, apenas no mapa e nas regiões. Não altera compras, save, cartas, combate ou PvP.
-Se o celular estiver em uma versão antiga, use a central de atualização ou abra index.html?v=0.17.1.12. Não limpe dados do site.

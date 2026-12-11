@@ -1,4 +1,0 @@
-POKÉMON DUEL — Alpha 0.17.1.11 — Card Identity
-Instale sobre 0.17.1.10, extraindo na raiz e substituindo os arquivos. Publique pelo GitHub Desktop. Não requer atualização do Render.
-Cartas em coleção, editor, loja, recompensas e ampliação: proporção 3:4, arte de suporte preservada sem corte. Pokémon com habilidades mostram a descrição real; os demais indicam ausência de habilidade especial. Mão e campo mantêm dimensões atuais, com detalhes completos na ampliação. Reserva não fica escurecida, mas continua bloqueada até selecionar carta para troca.
-Nenhum atributo, habilidade, recompensa, regra, save ou carta foi alterado. Não inclui Reward Evolution.

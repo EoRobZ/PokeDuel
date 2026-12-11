@@ -1,0 +1,9 @@
+POKÉDUEL — ALPHA 0.18.0 | VISUAL ASCENSION 01
+
+Instalação: extraia na raiz da versão 0.17.1.13, sobrescreva os arquivos, commit e push pelo GitHub Desktop. Não apague o armazenamento. Não requer alteração do Render.
+
+Escopo: PokéLoja e abertura de boosters, tokens de identidade reutilizáveis. A vitrine apresenta 4 produtos no desktop (>=1000px) e carrossel com atalhos nomeados no celular. O tutorial mantém o carrossel e as restrições originais. Artes Inicial e Avançado preservadas; etiqueta do Avançado corrigida na interface para 5 cartas. Novas artes Intermediário e Especial em WebP. As cores das embalagens não representam restrição de tipos.
+
+Sem alterações nos preços, chances, geração, compra, recompensas, armazenamento ou regras de combate. Não substitui a revisão visual das demais telas.
+
+Validação: ver relatório de testes entregue junto com o patch. Cópia local reconstruída a partir dos patches; não inclui todos os assets históricos. Validar no site publicado antes de ampliar o escopo.
