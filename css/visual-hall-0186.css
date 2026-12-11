@@ -1,0 +1,54 @@
+/* Visual Ascension 07 · Hall of Achievements. No changes to campaign or battle surfaces. */
+#modal:is([data-pd-view="hall-badges"],[data-pd-view="hall-trophies"]){width:min(1040px,calc(100vw - 24px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 20px);padding:18px;box-sizing:border-box;--pd-dialog-icon:var(--pd-icon-window);}
+#modal:is([data-pd-view="hall-badges"],[data-pd-view="hall-trophies"]) #modalBody{display:grid;gap:13px;min-width:0;color:#f0ebdf;}
+#modal:is([data-pd-view="hall-badges"],[data-pd-view="hall-trophies"])>.modal-head{position:sticky;top:0;z-index:5;background:#142b45;padding:8px 0 12px;box-shadow:0 7px 12px #0b172980;}
+#modalBody :is(.ha-nav,.ha-hero,.ha-ranks,.ha-badge-filter,.ha-region-head,.ha-metric,.ha-filter-label){box-sizing:border-box;min-width:0;}
+#modalBody .ha-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid #466079;background:#0b1b2e;border-radius:10px;padding:5px;}
+#modalBody .ha-nav .ha-tab{min-height:44px;border:1px solid transparent;border-radius:7px;background:transparent;color:#cadbeb;font-weight:800;}
+#modalBody .ha-nav .ha-active{background:linear-gradient(145deg,#e9cb85,#b58a42);color:#281c0b;border-color:#ffe0a4;}
+#modalBody .ha-hero{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;border:1px solid #b7975d;border-radius:14px;padding:19px;background:radial-gradient(ellipse at 0 0,#31516c,#172e46 43%,#0d1c2d 85%);box-shadow:inset 0 0 0 3px #101f32;}
+#modalBody .ha-crest{width:100%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #b7975d80;border-radius:50%;color:#f3d18a;background:radial-gradient(circle,#344960,#15283b 63%,#0c1c2e 65%);box-shadow:inset 0 0 0 6px #152b40,0 3px 8px #08142088;}
+#modalBody .ha-crest svg{width:61%;height:61%;filter:drop-shadow(0 2px 2px #071425);}
+#modalBody .ha-hero-copy{display:grid;gap:8px;min-width:0;}
+#modalBody .ha-kicker{font-size:10px;letter-spacing:.09em;font-weight:850;color:#e9c780;line-height:1.4;}
+#modalBody .ha-hero h3{font-size:clamp(24px,3vw,36px);line-height:1.08;margin:0;color:#fff0cf;}
+#modalBody .ha-hero p{font-size:13px;line-height:1.45;margin:0;color:#c4d3e2;}
+#modalBody .ha-progress,#modalBody .journey-trophy progress{display:block;width:100%;height:8px;border:0;border-radius:8px;background:#091525;appearance:none;overflow:hidden;accent-color:#e1bc69;}
+#modalBody :is(.ha-progress,.journey-trophy progress)::-webkit-progress-bar{background:#091525;border-radius:8px;}#modalBody :is(.ha-progress,.journey-trophy progress)::-webkit-progress-value{background:linear-gradient(90deg,#b18743,#f3d58e);border-radius:8px;}#modalBody :is(.ha-progress,.journey-trophy progress)::-moz-progress-bar{background:#e1bc69;border-radius:8px;}
+#modalBody .ha-metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+#modalBody .ha-metric{display:grid;gap:5px;background:#0b1b2e;border:1px solid #405c75;border-radius:9px;padding:10px 12px;}
+#modalBody .ha-metric strong{font-size:clamp(20px,3vw,28px);color:#f3d18a;font-variant-numeric:tabular-nums;line-height:1;}
+#modalBody .ha-metric small{color:#c7d6e5;font-size:11px;line-height:1.25;overflow-wrap:anywhere;}
+#modalBody .ha-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;}
+#modalBody .ha-rank{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #49617a;border-radius:9px;background:#102337;padding:10px;color:#c58f64;}
+#modalBody .ha-rank[data-rank="prata"]{color:#c6d7e3;}#modalBody .ha-rank[data-rank="ouro"]{color:#f3d18a;}#modalBody .ha-rank[data-rank="platina"]{color:#9cddeb;}
+#modalBody .ha-rank svg{width:24px;height:24px;flex:none;}#modalBody .ha-rank strong{font-size:19px;font-variant-numeric:tabular-nums;}#modalBody .ha-rank small{font-size:11px;color:#d1dfec;}
+#modal[data-pd-view="hall-trophies"] .journey-filters,#modalBody .ha-badge-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:end;margin:0;}
+#modalBody .ha-badge-filter{grid-template-columns:auto minmax(0,1fr);align-items:center;}#modalBody .ha-filter-label{display:grid;gap:5px;}
+#modalBody :is(.ha-filter-label,.ha-badge-filter)>label,#modalBody .ha-filter-label,#modalBody .ha-badge-filter>label{font-size:12px;font-weight:700;color:#c7d6e5;}
+#modalBody :is(.ha-filter-label,.ha-badge-filter) select{min-width:0;width:100%;min-height:42px;background:#13283f;color:#edf2f7;border:1px solid #58738a;border-radius:8px;padding:8px;color-scheme:dark;font:inherit;}
+#modalBody .ha-filter-count{margin:0;color:#b5c9da;font-size:12px;}
+#modal[data-pd-view="hall-trophies"] .journey-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;min-height:118px;min-width:0;padding:12px;border:1px solid #40566c;border-radius:11px;background:#142638;box-shadow:none;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy.unlocked{background:linear-gradient(145deg,#233e50,#13283c 70%);border-color:#c49f62;border-left:3px solid #c49f62;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy.unlocked.prata{border-left-color:#c6d7e3;}#modal[data-pd-view="hall-trophies"] .journey-trophy.unlocked.ouro{border-left-color:#f3d18a;}#modal[data-pd-view="hall-trophies"] .journey-trophy.unlocked.platina{border-left-color:#9cddeb;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy>.trophy-art,#modal[data-pd-view="hall-trophies"] .journey-trophy>.trophy-icon{display:grid;place-items:center;width:88px;height:88px;object-fit:contain;border:1px solid #62758a;border-radius:9px;background:radial-gradient(ellipse,#2a455d,#0d1f31);font-size:36px;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy:not(.unlocked)>.trophy-icon{filter:grayscale(1);opacity:.55;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy>div{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere;}
+#modal[data-pd-view="hall-trophies"] .journey-trophy strong{font-size:15px;color:#f1eadc;line-height:1.2;}#modal[data-pd-view="hall-trophies"] .journey-trophy small{font-size:11px;line-height:1.35;color:#becddd;}
+#modalBody .ha-trophy-state{font-size:10px;font-weight:800;color:#adbecd;}#modalBody .unlocked .ha-trophy-state{color:#a3ddbb;}
+#modal[data-pd-view="hall-badges"] .badge-case-region{display:grid;gap:11px;margin:0;padding:15px;border:1px solid #486078;border-radius:12px;background:linear-gradient(145deg,#1a354c,#102337);}
+#modal[data-pd-view="hall-badges"] .badge-case-region[data-ha-status="complete"]{border-color:#b7975d;}#modal[data-pd-view="hall-badges"] .badge-case-region[hidden],#modalBody .ha-empty[hidden],#modalBody .journey-summary[hidden]{display:none!important;}
+#modalBody .ha-region-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}#modalBody .ha-region-title{display:grid;gap:4px;}#modalBody .ha-region-title h3{margin:0;color:#f3d18a;font-size:17px;}#modalBody .ha-region-title small{color:#bacbdb;font-size:11px;}
+#modalBody .ha-region-state{font-size:11px;font-weight:800;color:#bfd0e0;}#modalBody [data-ha-status="complete"] .ha-region-state{color:#a5dfbf;}#modalBody [data-ha-status="progress"] .ha-region-state{color:#f3d18a;}
+#modal[data-pd-view="hall-badges"] .badge-case-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;}
+#modal[data-pd-view="hall-badges"] .badge-case-item{display:grid;align-content:start;gap:5px;text-align:center;min-width:0;}
+#modal[data-pd-view="hall-badges"] .badge.badge-v151{width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;display:grid;place-items:center;padding:13%;border:1px solid #4d6277;border-radius:11px;background:radial-gradient(circle at 50% 35%,#304354,#111e2f 80%);box-shadow:inset 0 0 0 3px #0c1826;}
+#modal[data-pd-view="hall-badges"] .badge.badge-v151.earned{border:1px solid #d2ad69;background:radial-gradient(circle at 50% 35%,#eee0b4,#ab8749 68%,#674e32);box-shadow:inset 0 0 0 3px #d2ad6955;}
+#modal[data-pd-view="hall-badges"] .badge-image{max-width:100%;max-height:100%;object-fit:contain;}
+#modal[data-pd-view="hall-badges"] .badge-case-item small{font-size:11px;color:#d6e1eb;overflow-wrap:anywhere;}
+#modalBody .ha-badge-state{font-size:10px;color:#a5b7c8;line-height:1.25;}#modalBody .badge.earned~.ha-badge-state{color:#a5dfbf;font-weight:800;}
+#modal[data-pd-view="hall-badges"] .badge-case-intro{margin:0;font-size:12px;color:#b5c9da;}
+#modalBody .ha-empty{padding:12px;margin:0;color:#c3d3e0;}
+@media(max-width:650px){#modal:is([data-pd-view="hall-badges"],[data-pd-view="hall-trophies"]){width:calc(100vw - 12px);max-width:calc(100vw - 12px);padding:10px;}#modalBody .ha-hero{grid-template-columns:70px minmax(0,1fr);padding:12px;gap:10px;}#modalBody .ha-kicker{font-size:9px;}#modalBody .ha-hero h3{font-size:24px;}#modalBody .ha-metric{padding:9px 7px;}#modalBody .ha-metric small{font-size:10px;}#modal[data-pd-view="hall-trophies"] .journey-list{grid-template-columns:1fr;}#modal[data-pd-view="hall-badges"] .badge-case-grid{grid-template-columns:repeat(4,minmax(0,1fr));}#modal[data-pd-view="hall-badges"] .badge-case-region{padding:10px;}#modalBody .ha-ranks{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:360px){#modalBody .ha-hero{grid-template-columns:48px minmax(0,1fr);gap:8px;}#modalBody .ha-hero h3{font-size:21px;}#modalBody .ha-metric strong{font-size:19px;}#modal[data-pd-view="hall-trophies"] .journey-trophy{grid-template-columns:70px minmax(0,1fr);padding:9px;gap:9px;}#modal[data-pd-view="hall-trophies"] .journey-trophy>.trophy-art,#modal[data-pd-view="hall-trophies"] .journey-trophy>.trophy-icon{width:70px;height:70px;}}
