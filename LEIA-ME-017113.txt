@@ -1,0 +1,11 @@
+POKÉDUEL — ALPHA 0.17.1.13 | TRAINER MENU
+
+Instalação: extraia este ZIP na raiz do jogo sobre a versão 0.17.1.12, substituindo os arquivos solicitados. Publique no GitHub Pages pelo GitHub Desktop. Não é necessário atualizar o servidor Render.
+
+Menu expansível no computador e no celular. Quatro categorias: Jornada, Treinador, Cartas e coleção, Sistema. Ícones vetoriais próprios em azul-marinho e dourado. O menu desce abaixo do cabeçalho e fecha ao escolher uma opção, clicar fora ou pressionar Escape. Em telas menores, role dentro do menu para ver todas as opções.
+
+PokéLoja e saldo permanecem visíveis na campanha, inclusive no computador. O botão original da loja é preservado como ação interna. Novo duelo aparece apenas durante duelos, pois fora do duelo duplicava a ação Duelo. Os controles de desenvolvedor e sprites continuam ocultos. A introdução e o PvP mantêm suas restrições e interface anteriores.
+
+Não altera saves, regras de combate, preços, recompensas ou cartas. A versão do backup foi atualizada, sem mudança de schema. index.html e pvp.html têm a mesma versão para a central de atualização.
+
+Validação local: Chromium, cinco larguras (320, 390, 768, 1024, 1440 px), com HTML/CSS disponíveis e ações simuladas. Verificados abertura/fechamento, ícones, saldo dinâmico, encaminhamento de cliques, restrições da introdução e do duelo, ausência de overflow no cabeçalho. Não foram executadas partidas reais nem testado o site publicado. Alguns arquivos legados não estavam disponíveis na cópia reconstruída; não são substituídos por este patch.
