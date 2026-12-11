@@ -1,0 +1,13 @@
+POKÉMON DUEL — Alpha 0.17.1.7 | Starter Deck Identity
+
+INSTALAÇÃO
+Extraia sobre a raiz da versão 0.17.1.6, substitua os arquivos existentes, faça commit/push pelo GitHub Desktop e aguarde a publicação. Não é necessário atualizar o Render. Não apague os dados do navegador.
+
+ALTERAÇÕES
+- Prólogo e escolha do deck em azul-marinho e dourado, alinhados à identidade das cartas e do mapa.
+- Quatro caixas de deck recortadas das ilustrações originais do próprio prólogo, em WebP transparente. Os sprites existentes continuam sendo carregados pelo código original.
+- Destaque elemental, seleção dourada, fontes claras, rótulo do professor reposicionado e layout responsivo em duas colunas no celular.
+- Estilos isolados em #introScreen. Sem alteração de regras, decks, progresso, cartas, mapa, duelos ou servidor. O único ajuste no JS de backup é a etiqueta de versão exportada.
+
+VALIDAÇÃO
+Chromium: teste isolado com o HTML real do prólogo, estilos disponíveis e funções originais renderIntro/paintStarterSelection, dados de deck e carregamento de sprites simulados. Quatro seleções, confirmação habilitada/desabilitada, ocultação da escolha nas páginas anteriores e ausência de rolagem horizontal nas larguras 320, 390, 768, 1024 e 1440. Os arquivos de estilo base, dados e sprites definitivos não estão na cópia reconstruída. As prévias usam recortes da captura do usuário somente para ilustrar o professor e sprites; estes recortes não integram o ZIP. Não foi testada uma partida completa ou a versão publicada.
