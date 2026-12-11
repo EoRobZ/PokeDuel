@@ -1,0 +1,5 @@
+POKÉMON DUEL — ALPHA 0.17.1.4 | GYM IDENTITY
+Instale sobre 0.17.1.3: extraia o ZIP na pasta do jogo, substitua os arquivos existentes e publique todos juntos pelo GitHub Desktop. Não precisa atualizar o Render.
+O version.json e as duas páginas foram atualizados para o Update Center detectar esta versão. Não apague cookies nem dados do site. Faça backup antes de publicar.
+Mudanças visuais: fundos temáticos com miniaturas otimizadas das arenas existentes; contraste dos textos; retratos contidos sem distorção, com ícone de status dentro do quadro; painel do adversário e faixa do mapa temáticos. As regiões seguintes usam o tema do tipo do treinador. Giovanni tem tratamento escuro próprio. As artes de retrato já instaladas são mantidas, inclusive fallback quando ausentes.
+Não altera atributos, campos de batalha, IA, decks, recompensas, regras de desbloqueio, dados salvos ou protocolo multiplayer. Não inclui o Developer Lab.

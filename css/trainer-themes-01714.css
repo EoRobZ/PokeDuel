@@ -1,0 +1,147 @@
+/* Gym Identity 0.17.1.4 — visual only; existing field art, no animations. */
+:is(#trainerRoute .trainer-card,#mapTrainerStrip .trainer-chip,#selectedOpponentAnchor){
+ --gym-accent:#b5c7d9;--gym-dark:#172638;--gym-art:url('../images/ui/trainer-themes/plain.webp');
+ box-sizing:border-box;min-width:0;isolation:isolate;position:relative;
+ color:#f6f8fc;background-color:var(--gym-dark);
+ background-image:linear-gradient(90deg,#101b2bf7 0%,#101b2bf0 44%,#101b2b9e 100%),var(--gym-art);
+ background-position:center,right center;background-size:cover,cover;background-repeat:no-repeat;
+ border:1px solid var(--gym-accent);box-shadow:inset 0 0 0 2px #0b152766,0 3px 8px #14233922;
+ text-shadow:0 1px 2px #08111f;
+}
+#trainerRoute .trainer-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding:12px;text-align:left;border-radius:15px;min-height:152px;overflow:hidden;}
+#trainerRoute .trainer-card .trainer-head{display:flex;flex-direction:row;align-items:center;gap:10px;min-width:0;}
+#trainerRoute .trainer-head>div:last-child{min-width:0;flex:1;}
+#trainerRoute .trainer-card .trainer-name,#trainerRoute .trainer-card>strong{color:#fff;font-size:clamp(15px,1.5vw,20px);font-weight:900;line-height:1.18;overflow-wrap:anywhere;}
+#trainerRoute .trainer-card .trainer-meta,#trainerRoute .trainer-card>small{color:#e1e9f4;font-size:12px;line-height:1.35;overflow-wrap:anywhere;}
+#trainerRoute .trainer-card .trainer-desc{color:#edf2f8;font-size:12px;line-height:1.45;margin:0;overflow-wrap:anywhere;}
+#trainerRoute .trainer-card .trainer-state{color:#ffdf9c;font-size:11px;line-height:1.35;margin:auto 0 0;font-weight:800;overflow-wrap:anywhere;}
+#trainerRoute .trainer-card.done .trainer-state{color:#a6f1c6;}
+#trainerRoute .trainer-card.locked .trainer-state{color:#d7dfeb;}
+:is(#trainerRoute .trainer-card,#mapTrainerStrip .trainer-chip):disabled{opacity:1;filter:none;cursor:not-allowed;}
+:is(#trainerRoute .trainer-card,#mapTrainerStrip .trainer-chip).locked{background-image:linear-gradient(90deg,#172131fa,#172131e8),var(--gym-art);border-color:#8593a7;}
+#trainerRoute .trainer-card.selected,#mapTrainerStrip .trainer-chip.current{border-color:#ffe09a;outline:2px solid #f9c653;outline-offset:1px;box-shadow:0 0 0 3px #8d641d55;transform:none;}
+#mapTrainerStrip .trainer-chip.done:not(.current){outline:1px solid #8adbb1;outline-offset:1px;}
+:is(#trainerRoute .trainer-card,#mapTrainerStrip .trainer-chip):hover:not(:disabled){border-color:#ffe09a;box-shadow:0 3px 10px #0c182e55;}
+:is(#trainerRoute .trainer-card,#mapTrainerStrip .trainer-chip):focus-visible{outline:3px solid #ffe09a;outline-offset:2px;}
+/* Fixed portrait boxes; absolute positioning avoids intrinsic image sizing in CSS grid. */
+:is(#trainerRoute .trainer-face,#mapTrainerStrip .avatar,#selectedAvatar,.johto-league-row .trainer-face){
+ position:relative;display:grid;place-items:center;box-sizing:border-box;overflow:hidden;min-width:0;min-height:0;flex:none;
+ border:1px solid var(--gym-accent,#d6bd80);border-radius:10px;
+ background:radial-gradient(ellipse at 50% 30%,var(--gym-accent,#c5b47c),var(--gym-dark,#15263c) 90%);color:#fff;
+ box-shadow:inset 0 0 0 2px #ffffff22;
+}
+#trainerRoute .trainer-face{width:72px;height:72px;}
+#selectedAvatar{width:90px;height:90px;}
+#mapTrainerStrip .avatar{width:100%;max-width:102px;height:auto;aspect-ratio:1.35;margin:0 auto 6px;}
+:is(#trainerRoute .trainer-face,#mapTrainerStrip .avatar,#selectedAvatar,.johto-league-row .trainer-face)>.trainer-portrait{
+ position:absolute;inset:3px;display:block;width:calc(100% - 6px);height:calc(100% - 6px);max-width:calc(100% - 6px);max-height:calc(100% - 6px);object-fit:contain;object-position:center bottom;border-radius:0;
+}
+:is(#trainerRoute .trainer-face,#mapTrainerStrip .avatar,#selectedAvatar)>.portrait-status{position:absolute;z-index:2;right:2px;bottom:2px;transform:none;width:20px;height:20px;border:1px solid #fff;font-size:11px;box-shadow:0 1px 4px #0009;}
+#trainerRoute .trainer-card.done .portrait-status{background:#207c51;}
+#trainerRoute .trainer-card.locked .portrait-status{background:#4b576a;}
+#mapTrainerStrip .trainer-chip{border-radius:12px;padding:7px 5px;}
+#mapTrainerStrip .trainer-chip .name,#mapTrainerStrip .trainer-chip strong{color:#fff;font-size:clamp(11px,1.12vw,15px);white-space:normal;overflow-wrap:anywhere;}
+#mapTrainerStrip .trainer-chip small{color:#e1e9f4;overflow-wrap:anywhere;}
+#selectedOpponentAnchor{border-radius:15px;padding:14px;gap:14px;}
+#selectedOpponentAnchor .selected-info{min-width:0;color:#f4f7fb;}
+#selectedOpponentAnchor .selected-info small{color:#ffdf9c;font-size:11px;}
+#selectedOpponentAnchor .selected-info strong{color:#fff;font-size:clamp(22px,2.2vw,30px);overflow-wrap:anywhere;}
+#selectedOpponentAnchor .selected-info span{color:#e1e9f4;overflow-wrap:anywhere;}
+#selectedOpponentAnchor .selected-actions{min-width:0;flex-wrap:wrap;}
+/* Johto / later regions have a different DOM structure; keep their labels and actions. */
+#trainerRoute .trainer-card:not(:has(.trainer-head)){display:grid;grid-template-columns:72px minmax(0,1fr);align-content:center;align-items:center;gap:5px 10px;min-height:118px;}
+#trainerRoute .trainer-card:not(:has(.trainer-head))>.trainer-face{grid-row:1/span 3;}
+#trainerRoute .trainer-card:not(:has(.trainer-head))>:is(strong,small){grid-column:2;}
+@media(max-width:760px){
+ #trainerRoute{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #trainerRoute .trainer-card{padding:9px;min-height:0;gap:8px;}
+ #trainerRoute .trainer-card .trainer-head{flex-direction:column;align-items:center;text-align:center;gap:7px;}
+ #trainerRoute .trainer-card .trainer-head>div:last-child{width:100%;}
+ #trainerRoute .trainer-card .trainer-desc,#trainerRoute .trainer-card .trainer-state{text-align:center;}
+ #trainerRoute .trainer-card .trainer-name,#trainerRoute .trainer-card>strong{font-size:16px;}
+ #trainerRoute .trainer-card:not(:has(.trainer-head)){display:flex;flex-direction:column;align-items:center;text-align:center;}
+ #selectedOpponentAnchor{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;}
+ #selectedAvatar{width:72px;height:72px;}
+ #selectedOpponentAnchor .selected-actions{grid-column:1/-1;display:flex;width:100%;gap:8px;}
+ #selectedOpponentAnchor .selected-actions button{flex:1 1 120px;min-height:44px;white-space:normal;}
+}
+@media(max-width:340px){#trainerRoute .trainer-card .trainer-meta,#trainerRoute .trainer-card>small,#trainerRoute .trainer-card .trainer-desc{font-size:11px;}#trainerRoute .trainer-card{padding:7px;}}
+
+:is([data-trainer-theme="pedra"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="pedra"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="pedra"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="pedra"])){--gym-accent:#d8bd9d;--gym-dark:#433a32;--gym-art:url('../images/ui/trainer-themes/earth.webp');}
+
+:is([data-trainer-theme="agua"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="agua"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="agua"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="agua"])){--gym-accent:#7dcfff;--gym-dark:#173c63;--gym-art:url('../images/ui/trainer-themes/water.webp');}
+
+:is([data-trainer-theme="eletrico"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="eletrico"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="eletrico"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="eletrico"])){--gym-accent:#ffe078;--gym-dark:#45402a;--gym-art:url('../images/ui/trainer-themes/electric.webp');}
+
+:is([data-trainer-theme="planta"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="planta"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="planta"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="planta"])){--gym-accent:#a5df91;--gym-dark:#244c35;--gym-art:url('../images/ui/trainer-themes/forest.webp');}
+
+:is([data-trainer-theme="veneno"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="veneno"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="veneno"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="veneno"])){--gym-accent:#d4a0ef;--gym-dark:#493051;--gym-art:url('../images/ui/trainer-themes/poison.webp');}
+
+:is([data-trainer-theme="psiquico"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="psiquico"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="psiquico"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="psiquico"])){--gym-accent:#e5a6ff;--gym-dark:#3d2c64;--gym-art:url('../images/ui/trainer-themes/psychic.webp');}
+
+:is([data-trainer-theme="fogo"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="fogo"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="fogo"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="fogo"])){--gym-accent:#ffad75;--gym-dark:#57291f;--gym-art:url('../images/ui/trainer-themes/fire.webp');}
+
+:is([data-trainer-theme="terra"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="terra"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="terra"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="terra"])){--gym-accent:#e0b47e;--gym-dark:#523b28;--gym-art:url('../images/ui/trainer-themes/earth.webp');}
+
+:is([data-trainer-theme="rocket"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="rocket"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="rocket"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="rocket"])){--gym-accent:#c9b9a4;--gym-dark:#292b33;--gym-art:url('../images/ui/trainer-themes/earth.webp');}
+
+:is([data-trainer-theme="gelo"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="gelo"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="gelo"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="gelo"])){--gym-accent:#a8e7ff;--gym-dark:#24475c;--gym-art:url('../images/ui/trainer-themes/ice.webp');}
+
+:is([data-trainer-theme="fantasma"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="fantasma"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="fantasma"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="fantasma"])){--gym-accent:#c3a5ff;--gym-dark:#34265b;--gym-art:url('../images/ui/trainer-themes/ghost.webp');}
+
+:is([data-trainer-theme="aco"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="aco"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="aco"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="aco"])){--gym-accent:#c2d4e0;--gym-dark:#3c4d5c;--gym-art:url('../images/ui/trainer-themes/steel.webp');}
+
+:is([data-trainer-theme="lutador"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="lutador"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="lutador"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="lutador"])){--gym-accent:#ffb28e;--gym-dark:#583a30;--gym-art:url('../images/ui/trainer-themes/dojo.webp');}
+
+:is([data-trainer-theme="voador"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="voador"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="voador"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="voador"])){--gym-accent:#a8d8f8;--gym-dark:#2e4d66;--gym-art:url('../images/ui/trainer-themes/sky.webp');}
+
+:is([data-trainer-theme="dragao"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="dragao"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="dragao"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="dragao"])){--gym-accent:#e4c1ff;--gym-dark:#473365;--gym-art:url('../images/ui/trainer-themes/dragon.webp');}
+
+:is([data-trainer-theme="normal"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="normal"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="normal"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="normal"])){--gym-accent:#e6c9b1;--gym-dark:#4a4144;--gym-art:url('../images/ui/trainer-themes/plain.webp');}
+
+:is([data-trainer-theme="inseto"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="inseto"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="inseto"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="inseto"])){--gym-accent:#d0e88a;--gym-dark:#374a2d;--gym-art:url('../images/ui/trainer-themes/forest.webp');}
+
+:is([data-trainer-theme="sombrio"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="sombrio"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="sombrio"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="sombrio"])){--gym-accent:#c2a4cb;--gym-dark:#2c2639;--gym-art:url('../images/ui/trainer-themes/ghost.webp');}
+
+:is([data-trainer-theme="fada"],#trainerRoute .trainer-card:has(.trainer-face[data-trainer-theme="fada"]),#mapTrainerStrip .trainer-chip:has(.avatar[data-trainer-theme="fada"]),#selectedOpponentAnchor:has(#selectedAvatar[data-trainer-theme="fada"])){--gym-accent:#ffc5e9;--gym-dark:#57384e;--gym-art:url('../images/ui/trainer-themes/plain.webp');}
+
+:is(#trainerRoute .trainer-card,#mapTrainerStrip .trainer-chip,#selectedOpponentAnchor):not(.locked){background-image:linear-gradient(90deg,#101b2bf7 0%,#101b2be8 42%,#101b2b99 100%),linear-gradient(110deg,transparent 35%,var(--gym-tint,#1c34444d) 100%),var(--gym-art);background-position:center,center,right center;background-size:cover,cover,cover;}
+#trainerRoute .trainer-card:has([data-trainer-theme="rocket"]),#selectedOpponentAnchor:has([data-trainer-theme="rocket"]){background-image:linear-gradient(90deg,#111622fa,#191d29e8 48%,#181923b3),linear-gradient(120deg,#272b3c55,#6e182fba),var(--gym-art);background-position:center,center,right bottom;background-size:cover,cover,155% auto;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="pedra"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="pedra"]),#selectedOpponentAnchor:has([data-trainer-theme="pedra"])){--gym-tint:#684e3270;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="agua"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="agua"]),#selectedOpponentAnchor:has([data-trainer-theme="agua"])){--gym-tint:#126e9a80;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="eletrico"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="eletrico"]),#selectedOpponentAnchor:has([data-trainer-theme="eletrico"])){--gym-tint:#8d6a2075;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="planta"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="planta"]),#selectedOpponentAnchor:has([data-trainer-theme="planta"])){--gym-tint:#206b3475;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="veneno"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="veneno"]),#selectedOpponentAnchor:has([data-trainer-theme="veneno"])){--gym-tint:#682c8c99;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="psiquico"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="psiquico"]),#selectedOpponentAnchor:has([data-trainer-theme="psiquico"])){--gym-tint:#7b3d9a85;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="fogo"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="fogo"]),#selectedOpponentAnchor:has([data-trainer-theme="fogo"])){--gym-tint:#a83d2370;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="terra"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="terra"]),#selectedOpponentAnchor:has([data-trainer-theme="terra"])){--gym-tint:#75523470;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="gelo"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="gelo"]),#selectedOpponentAnchor:has([data-trainer-theme="gelo"])){--gym-tint:#31799a75;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="fantasma"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="fantasma"]),#selectedOpponentAnchor:has([data-trainer-theme="fantasma"])){--gym-tint:#573b9475;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="aco"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="aco"]),#selectedOpponentAnchor:has([data-trainer-theme="aco"])){--gym-tint:#465e7875;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="lutador"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="lutador"]),#selectedOpponentAnchor:has([data-trainer-theme="lutador"])){--gym-tint:#8a473875;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="voador"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="voador"]),#selectedOpponentAnchor:has([data-trainer-theme="voador"])){--gym-tint:#36799b75;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="dragao"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="dragao"]),#selectedOpponentAnchor:has([data-trainer-theme="dragao"])){--gym-tint:#623d9675;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="normal"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="normal"]),#selectedOpponentAnchor:has([data-trainer-theme="normal"])){--gym-tint:#74685c75;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="inseto"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="inseto"]),#selectedOpponentAnchor:has([data-trainer-theme="inseto"])){--gym-tint:#637d2775;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="sombrio"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="sombrio"]),#selectedOpponentAnchor:has([data-trainer-theme="sombrio"])){--gym-tint:#34264c99;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="fada"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="fada"]),#selectedOpponentAnchor:has([data-trainer-theme="fada"])){--gym-tint:#984f8975;}
+
+:is(#trainerRoute .trainer-card:has([data-trainer-theme="rocket"]),#mapTrainerStrip .trainer-chip:has([data-trainer-theme="rocket"]),#selectedOpponentAnchor:has([data-trainer-theme="rocket"])){--gym-tint:#6e182fba;}
