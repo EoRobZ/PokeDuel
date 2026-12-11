@@ -1,9 +1,0 @@
-POKÉDUEL · ALPHA 0.18.1 — VISUAL ASCENSION 02 / JORNADA MUNDIAL
-Instale sobre 0.18.0: extraia na raiz do projeto, substitua os arquivos e publique no GitHub Pages. Não altere o servidor Render. Faça um backup pelo jogo antes de atualizar.
-
-- Arte original do mapa e coordenadas preservadas.
-- Quatro ícones SVG reutilizáveis: localização, concluída, disponível, bloqueada.
-- Painéis, legenda, atalhos, objetivos e botões em azul-marinho/dourado.
-- Localização só muda ao entrar numa região liberada, não ao consultar uma região no mapa.
-- Nenhuma alteração em regras de desbloqueio, recompensas, cartas, IA, preços ou combate.
-- CSS limitado ao mapa mundial; demais telas em etapas futuras.
