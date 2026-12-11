@@ -1,0 +1,23 @@
+POKÉDUEL — ALPHA 0.18.4
+VISUAL ASCENSION 05 · COLLECTION EVOLUTION
+
+INSTALAÇÃO
+1. Faça backup do progresso e do repositório antes de atualizar.
+2. Extraia os arquivos sobre a raiz da versão 0.18.3, mantendo as pastas.
+3. Publique pelo GitHub Desktop. Não há alterações no servidor Render.
+4. Abra o jogo e confirme a versão 0.18.4 no cabeçalho.
+
+NOVIDADES
+- Coleção: progresso de espécies, métricas, regiões da Pokédex e sete raridades.
+- Catálogo: contagem real, atalhos de posse, filtros e ordenação preservados.
+- Galeria rara: Shiny, lendárias/míticas, ultra raras e relíquias já obtidas.
+- Paginação de 18 cartas, miniaturas com carregamento sob demanda, controles acima e abaixo da galeria.
+- Cartas ampliadas sem fechar a coleção ou perder os filtros.
+- Layout adaptado ao celular e ícones SVG embutidos.
+- Missões permanentes preservadas, com nova apresentação visual; nenhuma alteração nas metas ou recompensas.
+- Nenhum arquivo de sprite, arte de carta, inventário ou regras de combate substituído.
+
+VALIDAÇÃO LOCAL
+Chromium, armazenamento simulado, resoluções 320, 390, 768, 1024 e 1440 px.
+Testados: visão geral, 10 agrupamentos da Pokédex, 7 raridades, 8 missões, filtros de posse e variante, busca, paginação, ampliação e retorno, estado vazio, preservação do inventário e do deck.
+A cópia reconstruída não possui sprites Pokémon, seis CSS históricos e três scripts históricos. O ambiente inline apresentou dois erros de URL já observados anteriormente. Validação em GitHub Pages e dispositivos reais ainda necessária. As capturas usam dados fictícios de teste e artes de suporte existentes; esses dados não são incluídos no patch.
