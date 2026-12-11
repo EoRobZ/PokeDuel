@@ -1,0 +1,10 @@
+POKÉDUEL · ALPHA 0.18.3 — VISUAL ASCENSION 04 / DECK BUILDER EVOLUTION
+Instale sobre 0.18.2: extraia na raiz do projeto, substitua os arquivos e publique pelo GitHub Desktop. Não é necessário atualizar o Render. Exporte um backup antes de instalar.
+
+- Editor com identidade azul-marinho/dourada, painel de composição (40 cartas, Pokémon, magias, armadilhas, ATK/DEF médios) e barra proporcional.
+- Desktop: deck ativo e reserva lado a lado, filtros e paginação, rolagem independente das cartas.
+- Mobile: abas Deck ativo e Reserva, troca automática de aba ao selecionar e concluir uma substituição; filtros avançados recolhíveis, busca sempre visível na reserva, ações no rodapé.
+- Modo compacto, regras de inventário, limite de 3 cópias, persistência e renderizador de cartas preservados. A troca continua sendo salva imediatamente; Cancelar seleção não desfaz trocas já concluídas.
+- Nenhuma mudança em atributos, recompensas, combate, cartas, coleção, sprites ou servidor. Atualização de metadados de versão e cache.
+
+Validação: Chromium com armazenamento simulado e 5 resoluções (320, 390, 768, 1024, 1440 px); seleção, busca, paginação, troca real no estado local, reabertura, modo compacto, limite de 40 cartas e ausência de overflow horizontal. A reconstrução local não contém os sprites originais, 6 CSS e 3 JS/data históricos; 2 erros de URL ocorreram no ambiente de teste inline. Valide no jogo publicado, inclusive em aparelho real. Não substitua ou apague a pasta de sprites.
