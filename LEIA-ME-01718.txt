@@ -1,0 +1,4 @@
+POKÉDUEL — Alpha 0.17.1.8 — Neutral Arena
+Instalação: extraia este ZIP na raiz da versão 0.17.1.7, substituindo os arquivos. Publique pelo GitHub Desktop. Não é necessário atualizar o Render.
+Nova arte e piso WebP para duelos sem campo ativo, tanto campanha quanto PvP. Quando um campo elemental está ativo, o CSS original permanece responsável pela aparência. O novo estilo não cria carta, não muda atributos, não altera regras, slots ou saves. A versão do backup é atualizada apenas como identificação.
+Teste: confira o primeiro encontro com Blue, ative um campo elemental, volte a uma partida neutra e confira no celular. Não apague os dados do navegador.
