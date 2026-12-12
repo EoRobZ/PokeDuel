@@ -1,0 +1,53 @@
+/* Living Battlefield 0.10.8 — revealed Pokémon only. No geometry or gameplay changes. */
+#duelScreen .arena .slot.mon.projection-active>.card {display:none!important;visibility:hidden!important;}
+/* Before the sprite loads (or if no sprite exists), keep the original card and its own stats. */
+#duelScreen .arena .slot.mon:not(.projection-active)>.ib-stats {display:none!important;}
+#duelScreen .arena .slot.mon.projection-active>.slot-position,
+#duelScreen .arena .slot.mon.projection-active>.ready-badge {display:none!important;}
+#duelScreen .arena .slot.mon .summon-projection,
+#duelScreen .arena .slot.mon .summon-projection.defense {
+  bottom:clamp(18px,2.5vh,25px);height:calc(100% - 8px);width:94%;max-width:164px;
+  pointer-events:none; --lb-lift:0px; --lb-bob:0px;
+}
+#duelScreen .arena .slot.mon .summon-projection.lb-hovering {--lb-lift:clamp(9px,1.8vh,18px);--lb-bob:4px;}
+#duelScreen .arena .slot.mon .summon-projection.lb-flying {--lb-lift:clamp(14px,2.7vh,27px);--lb-bob:6px;}
+#duelScreen .arena .slot.mon .projection-sprite {
+  position:absolute;inset:0;max-width:100%;max-height:100%;width:100%;height:100%;
+  transform:translateY(calc(-1 * var(--lb-lift)));z-index:2;filter:drop-shadow(0 3px 2px #0008);
+}
+#duelScreen .arena .slot.mon .projection-shadow {bottom:-2px;width:72%;height:16%;z-index:0;opacity:.88;background:radial-gradient(ellipse,#120e0ed9 0%,#17100e70 38%,transparent 73%);}
+#duelScreen .arena .slot.mon .lb-flying .projection-shadow,
+#duelScreen .arena .slot.mon .lb-hovering .projection-shadow {width:54%;opacity:.65;}
+#duelScreen .arena .slot.mon .lb-motion:is(.lb-flying,.lb-hovering) .projection-sprite {animation:lb-float 2.2s ease-in-out infinite;}
+#duelScreen .arena .slot.mon .lb-motion:is(.lb-flying,.lb-hovering) .projection-shadow {animation:lb-shadow 2.2s ease-in-out infinite;}
+@keyframes lb-float {0%,100%{transform:translateY(calc(-1 * var(--lb-lift)))}50%{transform:translateY(calc(-1 * (var(--lb-lift) + var(--lb-bob))))}}
+@keyframes lb-shadow {0%,100%{opacity:.65;scale:1}50%{opacity:.48;scale:.9}}
+/* A quiet floor ring for defense: no obstruction over the sprite. */
+#duelScreen .arena .slot.mon .lb-guard {display:none;position:absolute;bottom:-3px;left:50%;translate:-50% 0;width:77%;height:26%;border:1px solid #9ee8ff;border-radius:50%;background:radial-gradient(ellipse,#6fd5ff12,transparent 72%);box-shadow:0 0 9px #71cfff70,inset 0 0 8px #71cfff48;z-index:1;pointer-events:none;}
+#duelScreen .arena .slot.mon .summon-projection.defense .lb-guard {display:block;}
+#duelScreen .arena .slot.mon.lb-selected .projection-shadow {background:radial-gradient(ellipse,#ffe1a278 0%,#ffcf6160 42%,transparent 74%);opacity:1;}
+#duelScreen .arena .slot.mon.lb-selected .projection-sprite {filter:drop-shadow(0 0 5px #ffe3a5ba) drop-shadow(0 3px 2px #0008);}
+/* One compact, upright readout per revealed creature. */
+#duelScreen .arena .slot.mon.projection-active>.ib-stats {bottom:2px;max-width:100%;gap:5px;padding:2px 5px;font-size:11px;background:#141820ed;border:1px solid #c1b39590;border-radius:5px;font-variant-numeric:tabular-nums;}
+#duelScreen .arena .slot.mon.projection-active>.ib-stats>span {padding:1px 2px;border-radius:3px;}
+#duelScreen .arena .slot.mon.lb-attacking>.ib-stats>.ib-atk {background:#bd803c45;color:#ffe1a8;}
+#duelScreen .arena .slot.mon.lb-defending>.ib-stats>.ib-def {background:#278abd66;color:#d5f5ff;}
+#duelScreen .arena .slot.mon.lb-defending>.ib-stats {border-color:#84d6ff;}
+#duelScreen .arena .slot.mon.projection-active.ready>.ib-stats>.ib-atk {box-shadow:inset 0 -1px #8ee4ab;color:#d5ffd7;}
+#duelScreen .arena .slot.mon.lb-selected>.ib-stats {outline:1px solid #ffe2a0;box-shadow:0 0 8px #ffe2a066;}
+#duelScreen .arena .slot.mon.lb-used>.ib-stats {opacity:.87;}
+#duelScreen .arena .slot.mon.projection-active>.asc-status {top:0;bottom:auto;max-width:95%;background:#101820ed;border-radius:4px;font-size:9px;}
+#duelScreen .arena .slot.mon .lb-summon-pop:not([hidden]),#duelScreen .arena .slot.mon .lb-evolve-pop:not([hidden]) {animation:lb-arrive .36s ease-out;}
+@keyframes lb-arrive {0%{opacity:0;scale:.72;filter:brightness(1.8)}65%{opacity:1;scale:1.06}100%{scale:1;filter:none}}
+@media(max-width:760px){
+ #duelScreen .arena .slot.mon .summon-projection,#duelScreen .arena .slot.mon .summon-projection.defense {bottom:15px;height:calc(100% - 4px);width:97%;}
+ #duelScreen .arena .slot.mon .summon-projection.lb-flying {--lb-lift:9px;--lb-bob:3px;}
+ #duelScreen .arena .slot.mon .summon-projection.lb-hovering {--lb-lift:6px;--lb-bob:2px;}
+ #duelScreen .arena .slot.mon.projection-active>.ib-stats {font-size:7px;padding:1px;gap:1px;bottom:0;}
+ #duelScreen .arena .slot.mon.projection-active>.ib-stats>span {padding:1px;}
+ #duelScreen .arena .slot.mon.projection-active>.asc-status {font-size:7px;}
+}
+@media(prefers-reduced-motion:reduce){
+ #duelScreen .arena .slot.mon .summon-projection:not([hidden]) {display:block!important;animation:none!important;}
+ #duelScreen .arena .slot.mon .projection-sprite,#duelScreen .arena .slot.mon .projection-shadow {animation:none!important;}
+}
