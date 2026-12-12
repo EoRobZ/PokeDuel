@@ -1,0 +1,38 @@
+/* Visual Ascension 12 — final shell polish. No changes to cards, arena or game state. */
+:root{--pd-polish-focus:#ffe3a2;--pd-polish-ink:#f4ebd7;--pd-polish-muted:#b9cce0;--pd-polish-edge:#536c84}
+/* Align the shell across campaign and online, without altering battle header heights. */
+body:not(:has(#duelScreen.active)) .app-header .brand small{color:var(--pd-polish-muted);line-height:1.35}
+body:not(:has(#duelScreen.active)) .app-header .brand h1{color:var(--pd-polish-ink)}
+body:not(:has(#duelScreen.active)) .app-header .brand h1 span{color:#e5b95e}
+.alpha-notice{background:#101e30;color:#d3e0eb;border-bottom-color:#526478;line-height:1.4;font-size:clamp(10px,1vw,12px);overflow-wrap:anywhere}
+/* Only general navigation and system dialogs: never replace elemental colors or combat states. */
+:is(.app-header,#mainNav,#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#pdUpdateDialog,#ccChat) :is(button,a[href],summary,input,select,textarea):focus-visible{outline:2px solid var(--pd-polish-focus)!important;outline-offset:2px;}
+.pd-menu-header #mainNav .pd-menu-items button{line-height:1.25;overflow-wrap:anywhere;transition:border-color .15s ease,background-color .15s ease}
+.pd-menu-header #mainNav .pd-menu-group-head small{line-height:1.35;overflow-wrap:anywhere}
+.pd-menu-header #mainNav .pd-menu-items button:active:not(:disabled){border-color:#ffe3a2;box-shadow:inset 0 0 0 1px #f4d18a55}
+.pd-menu-header #mainNav{scroll-padding-block:12px;overscroll-behavior:contain}
+/* System dialog dimensions; specialized story, result, summon, fusion and booster views retain their own rules. */
+:is(#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#ccChat,#pdUpdateDialog){box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a78a58 #0d1c2e;scroll-padding-block:12px}
+:is(#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#ccChat)>.modal-head{gap:8px;flex-wrap:wrap}
+:is(#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#ccChat)>.modal-head h2{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}
+:is(#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#ccChat)>.modal-head button{max-width:100%;min-height:40px}
+#ccChat #ccMessages,#duelLogDialog #log,#pdUpdateDialog #pdUpdateStatus{overflow-wrap:anywhere;min-width:0}
+#ccChat #ccChatForm{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+#ccChat #ccText{flex:1 1 120px;min-width:0;max-width:100%;box-sizing:border-box}
+#ccChat #ccChatForm button{flex:0 0 auto;min-height:40px}
+#pvpLobby :is(#status,#inviteNotice,#connectionText){overflow-wrap:anywhere;min-width:0}
+/* Keep focus reachable on small displays; use existing layout, not a new overlay. */
+@media(max-width:600px){
+ :is(#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#ccChat)>.modal-head button{min-height:44px}
+ #ccChat #ccChatForm button{min-height:44px}
+ #ccChat #ccText{font-size:16px}
+ .pd-menu-header #mainNav{max-height:min(67dvh,calc(100dvh - 105px))}
+}
+@media(max-width:360px){
+ .pd-menu-header #mainNav .pd-menu-items button::before{flex-basis:24px;width:24px;height:24px;background-size:17px 17px,auto}
+ .pd-menu-header #mainNav .pd-menu-items button{gap:4px;padding:5px!important}
+ :is(#settingsDialog,#creditsDialog,#saveBackupDialog,#duelLogDialog,#cardZoomDialog,#trainerProfileDialog,#ccChat)>.modal-head h2::before{width:30px;height:30px;flex-basis:30px;background-size:19px 19px,auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .pd-menu-header #mainNav,.pd-menu-header #mainNav .pd-menu-items button,.pd-menu-header #mobileMenuBtn .pd-menu-chevron{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
