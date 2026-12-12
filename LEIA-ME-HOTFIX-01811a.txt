@@ -1,0 +1,7 @@
+Pokémon Duel — Hotfix 0.18.11a (Arena Recovery)
+
+Para a versão 0.18.11 instalada: faça backup dos arquivos atuais e extraia este ZIP na raiz do jogo (onde ficam index.html e pvp.html). Autorize substituir os arquivos. Envie os arquivos ao GitHub Pages e aguarde a publicação. Recarregue com Ctrl+F5.
+
+Restaura o CSS alpha-091-expansion.css original, as imagens originais de arena neutra e campos elementais e a aplicação de textura no tabuleiro 2D. Adiciona favicon relativo para GitHub Pages. Não altera arquivos JavaScript, dados ou salvamentos.
+
+O HTML tem como base o pacote consolidado 0.18.11. Se você editou manualmente index.html ou pvp.html depois da atualização, preserve essas modificações antes de substituir. Testes de integração na instalação publicada ainda necessários.

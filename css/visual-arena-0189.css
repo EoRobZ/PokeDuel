@@ -90,3 +90,13 @@
  #duelScreen .hand>.card {width:100%!important;max-width:132px!important;height:clamp(119px,17vh,172px)!important;min-width:0!important;box-sizing:border-box;}
  #duelScreen .hand>.empty-hand {grid-column:1/-1;}
 }
+
+/* Hotfix 0.18.11a: restore the original flat arena textures. */
+#duelScreen:not(.asc-field) .arena {--bs-floor:url('../images/arenas/surfaces/neutral-stadium.webp');}
+#duelScreen .arena,#duelScreen.asc-field .arena,#duelScreen:not(.asc-field) .arena {
+ position:relative!important; isolation:isolate; perspective:none!important;
+ background:linear-gradient(180deg,rgba(4,14,24,.15),rgba(4,14,24,.07) 48%,rgba(4,14,24,.19)),var(--bs-floor,url('../images/arenas/surfaces/neutral-stadium.webp')) center/100% 100% no-repeat,var(--bs-base,#1b5875)!important;
+}
+#duelScreen .arena::after,#duelScreen.asc-field .arena::after,#duelScreen:not(.asc-field) .arena::after {content:none!important;display:none!important;}
+/* Subtle marks for empty live slots only; do not override target/assist highlights. */
+#duelScreen .arena .slot:not(.target):not(.ready):not(.fusion-picked):not(.lb-selected):not(.assist-good):not(.assist-bad):not(.assist-neutral):not(.assist-unknown):not(:has(>.card)):not(.projection-active) {box-shadow:inset 0 0 0 1px rgba(230,238,244,.17)!important;}
