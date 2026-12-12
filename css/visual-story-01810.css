@@ -1,0 +1,106 @@
+/* Visual Ascension 0.18.10 — Story Experience. Scoped, presentation only. */
+#introScreen,#storyDialog,#modalBody:has(.story161-group,.story161-scene,.story-diary-list){--story-ink:#0d2035;--story-panel:#142d46;--story-line:#40576c;--story-gold:#f2ce83;--story-muted:#b7cbde;--story-text:#e9f1f9}
+#introScreen.active{background:radial-gradient(ellipse at 20% 0%,#24465e 0%,#11273c 42%,#091726 100%)!important}
+#introScreen .intro-wrap{max-width:1240px;gap:16px}
+#introScreen .intro-banner{background:linear-gradient(105deg,#142d46,#183b58 64%,#102339)!important;border-color:#776c50!important;box-shadow:0 6px 20px #050f2040,inset 0 1px 0 #ffffff12;min-height:76px}
+#introScreen .intro-banner h2{font-size:clamp(22px,3vw,34px)}
+#introScreen .intro-emblem{background:#192d40!important;border-color:#dfba70;color:#f5d78c!important;box-shadow:none}
+#introScreen .intro-chapter{border-color:#637182;background:#0b1d30!important}
+#introScreen .intro-stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;padding:0!important;border-color:#6d6651!important;overflow:hidden;border-radius:16px;box-shadow:0 12px 32px #02091555}
+#introScreen .intro-scene{min-height:clamp(340px,33vw,475px);border:0!important;border-radius:0!important;background:#12283b;box-shadow:none}
+#introScreen .intro-backdrop{filter:none;transform:none}
+#introScreen .intro-backdrop-shade{background:linear-gradient(180deg,#08172a70,transparent 27%,transparent 67%,#071523b0)}
+#introScreen .intro-scene.prologue-decks .intro-backdrop{object-fit:contain!important;background:#10243a}
+#introScreen .lab-tag{left:16px;top:16px;max-width:calc(100% - 32px);box-sizing:border-box;background:#0b1b2ee8;border:1px solid #b28d50;border-radius:6px;padding:9px 12px;letter-spacing:.095em;font-size:10px;line-height:1.4;backdrop-filter:none;box-shadow:none;color:#ffe3a4;white-space:normal}
+#introScreen .lab-tag span{background:#f1c97d;box-shadow:none;width:7px;height:7px}
+#introScreen .professor-label{background:#10233aee!important;border-color:#8d7950!important;border-radius:7px!important;color:#fff0cb!important;box-shadow:none!important}
+#introScreen .professor-portrait{filter:drop-shadow(0 7px 8px #0005)}
+#introScreen .intro-dialogue{padding:clamp(18px,3vw,36px)!important;border:0!important;border-left:1px solid #b99a5d66!important;border-radius:0!important;gap:22px;background:linear-gradient(150deg,#1b3650,#102238 80%)!important;justify-content:space-between}
+#introScreen .dialogue-top{border-color:#63758a66!important;align-items:flex-start}
+#introScreen .dialogue-speaker{font-size:11px;line-height:1.5;color:#f0ce89!important}
+#introScreen .dialogue-speaker i{background:#e8bd71;box-shadow:none;flex:none}
+#introScreen .intro-step{color:#c9d9e8!important;border-radius:5px;padding:5px 8px}
+#introScreen .dialogue-copy h2{font-size:clamp(24px,3vw,37px);letter-spacing:-.025em;line-height:1.13;color:#fff1cf!important;margin:9px 0 14px}
+#introScreen .dialogue-copy p{font-size:clamp(15px,1.45vw,18px);line-height:1.65;color:var(--story-text)!important}
+#introScreen .intro-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;padding-top:14px}
+#introScreen .intro-dots{grid-row:1;grid-column:1/-1;margin:0;width:100%;display:flex;gap:4px;flex-wrap:nowrap}
+#introScreen .intro-dots i{flex:1;min-width:0;width:auto;height:4px;border-radius:2px;background:#496178!important}
+#introScreen .intro-dots i.filled{background:#e9c77d!important}
+#introScreen .intro-secondary,#introScreen #saveIntroBtn,#storyDialog .story-controls button:not(#storyNext),#storyClose{background:#122940!important;color:#dce8f5!important;border:1px solid #536d85!important;border-radius:7px;min-height:44px;box-shadow:none!important;text-shadow:none!important;font-weight:700}
+#introScreen #introNext,#introScreen #starterConfirm,#storyDialog #storyNext{background:linear-gradient(#f6dc9c,#d4ab5f)!important;color:#182336!important;border:1px solid #f2d28d!important;border-radius:7px;min-height:44px;font-weight:850;box-shadow:0 2px 0 #98743c!important;text-shadow:none!important}
+#introScreen #introSkip{justify-self:start;text-align:left;padding-inline:10px}
+#introScreen #introNext{padding-inline:16px;white-space:nowrap}
+#introScreen button:disabled,#storyDialog button:disabled{opacity:.42!important;cursor:not-allowed;box-shadow:none!important}
+#introScreen .intro-actions [hidden],#introScreen #starterArea[hidden],#storyPortrait[hidden]{display:none!important}
+#introScreen .intro-journey>div{background:#12283d!important;border:1px solid #3c556d!important;border-radius:8px;padding:13px}
+#introScreen .save-intro{justify-content:flex-start}
+#introScreen .starter-area{border-color:#73684f!important;box-shadow:0 8px 22px #020d1b55!important}
+/* Story scene: works with the existing Story.show() and trainer-art loader. */
+#storyDialog{width:min(900px,94vw);max-height:calc(100dvh - 24px);padding:0!important;overflow:auto;border:1px solid #9c8253!important;border-radius:14px;background:#11263c!important;color:var(--story-text)!important;box-shadow:0 18px 60px #0009;overscroll-behavior:contain}
+#storyDialog::backdrop{background:#040d19d9}
+#storyDialog .story-head{padding:16px 22px;border-bottom:1px solid #40576c;background:linear-gradient(110deg,#19334e,#10243a);align-items:center;gap:14px}
+#storyDialog .story-head small{color:#d9bd82;letter-spacing:.10em;line-height:1.5;font-weight:800}
+#storyDialog .story-head h2{color:#fff0cf!important;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;line-height:1.14;margin:4px 0 0}
+#storyDialog #storyClose{width:42px;min-height:42px;padding:0;flex:none;display:grid;place-items:center}
+#storyDialog .story-art{height:clamp(175px,37vh,350px);border-bottom:1px solid #766749;isolation:isolate;background-color:#172d44}
+#storyDialog .story-art::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,#07142538,transparent 22%,transparent 70%,#07142588)}
+#storyDialog .story-art.prologue-decks{background-size:contain!important;background-repeat:no-repeat!important}
+#storyDialog #storyPortrait{position:relative;z-index:1;height:94%;max-width:70%;filter:drop-shadow(0 6px 6px #0005)}
+#storyDialog .story-copy{padding:20px 24px 22px;background:linear-gradient(145deg,#19344c,#11263a 78%)}
+#storyDialog .story-line-head{padding-bottom:11px;border-bottom:1px solid #52687a88}
+#storyDialog .story-line-head strong{color:#f5d694;font-size:clamp(16px,2.1vw,19px);letter-spacing:.015em}
+#storyDialog #storyCount{background:#0e2236;border:1px solid #50677d;color:#cadced;padding:5px 9px;border-radius:5px;white-space:nowrap}
+#storyDialog #storyText{min-height:0;color:#edf3fa;font-size:clamp(16px,1.7vw,19px);line-height:1.65;margin:15px 0 18px;overflow-wrap:anywhere}
+#storyDialog .story-controls{padding-top:14px;border-top:1px solid #52687a88;gap:9px;align-items:center}
+#storyDialog .story-controls button{padding:9px 14px;min-height:44px}
+#storyDialog .story-controls #storySkip{margin-right:auto}
+#storyDialog .story-progress{display:flex;gap:4px;margin:0 0 14px;min-width:0}
+#storyDialog .story-progress i{flex:1;height:4px;border-radius:2px;background:#496178}
+#storyDialog .story-progress i.filled{background:#e9c77d}
+#storyDialog button:focus-visible,#introScreen button:focus-visible,#modalBody .story-diary-item:focus-visible{outline:2px solid #ffe2a0!important;outline-offset:3px}
+/* Diary and regional story chapters retain their original actions and locks. */
+#modalBody:has(.story-diary-list) .story-diary-intro{color:#f1d191!important;letter-spacing:.015em;font-size:17px;line-height:1.4}
+#modalBody .story-diary-list{gap:10px}
+#modalBody .story-diary-item{background:linear-gradient(120deg,#1c3851,#14293e)!important;border:1px solid #50677c!important;border-radius:8px;box-shadow:none!important;text-shadow:none!important;color:#eaf2fa!important;min-height:79px}
+#modalBody .story-diary-item strong{color:#ffe0a0!important;font-size:15px}
+#modalBody .story-diary-item small{color:#c3d3e3!important;opacity:1;font-size:12px}
+#modalBody .story-diary-item:disabled{background:#142337!important;opacity:.65}
+#modalBody .story-diary-item:disabled strong{color:#b0bfd0!important}
+#modalBody .story-read{color:#f2d38f;border-left:1px solid #63798d;padding-left:10px}
+#modalBody :is(.story161-group,.story161-route,.story161-epilogue,.story161-destination){border-radius:10px;border-color:#756849;background-color:#142b42;color:#e7eff9}
+#modalBody .story161-chapter{border-radius:9px;background:linear-gradient(120deg,#1b344b,#12263b)}
+#modalBody .story161-chapter.is-next{border-color:#e4bc70;background:linear-gradient(120deg,#41382a,#152b41)}
+#modalBody .story161-chapter.is-locked{background:#142236}
+#modalBody .story161-chapter.is-done{border-color:#498f7d}
+#modalBody .story161-scene{border-radius:10px;border-color:#987b4b}
+@media(max-width:760px){
+ #introScreen .intro-wrap{gap:12px}
+ #introScreen .intro-stage{grid-template-columns:minmax(0,1fr)}
+ #introScreen .intro-scene{min-height:clamp(200px,49vw,340px);height:auto}
+ #introScreen .intro-dialogue{border-left:0!important;border-top:1px solid #b99a5d66!important;padding:18px!important;gap:16px}
+ #introScreen .dialogue-copy h2{font-size:26px}
+ #introScreen .intro-journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #storyDialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ #storyDialog .story-head,#storyDialog .story-copy{padding:14px}
+ #storyDialog .story-art{height:clamp(140px,29vh,240px)}
+ #storyDialog .story-controls{gap:6px}
+ #storyDialog .story-controls button{padding:8px 10px;font-size:13px}
+ #storyDialog .story-controls #storySkip{margin-right:auto}
+ #modalBody .story-diary-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:380px){
+ #introScreen .intro-banner{padding:10px;gap:8px}
+ #introScreen .intro-emblem{width:34px;height:34px}
+ #introScreen .intro-chapter{padding:6px;font-size:9px}
+ #introScreen .intro-chapter span{font-size:12px}
+ #introScreen .intro-dialogue{padding:13px!important}
+ #introScreen .intro-actions{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ #introScreen #introNext{grid-column:1/-1;width:100%}
+ #storyDialog .story-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #storyDialog .story-controls #storySkip{margin:0}
+ #storyDialog #storyNext{grid-column:1/-1}
+}
+/* Neutralize inherited pink highlights from legacy onboarding styles. */
+#introScreen .intro-journey{background:#0c2033!important;border:1px solid #40566b!important;border-radius:10px!important;box-shadow:none!important;padding:8px!important}
+#introScreen .intro-journey>div>span{background:#203a52!important;border:1px solid #61758a!important;color:#f0d18d!important;box-shadow:none!important}
+#storyDialog #storyPortrait{width:auto!important;min-width:0!important;min-height:0!important;max-height:94%!important;object-fit:contain!important;object-position:center bottom!important}
