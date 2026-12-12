@@ -1,0 +1,18 @@
+POKÉMON DUEL — ALPHA 0.18.7
+VISUAL ASCENSION 08 · ONLINE ARENA
+
+INSTALAÇÃO
+1. Faça backup do repositório e do progresso.
+2. Extraia este ZIP sobre a versão 0.18.6, mantendo as pastas e substituindo os arquivos quando solicitado.
+3. Publique pelo GitHub Desktop. Não é necessário alterar o servidor Render.
+4. Confirme a versão 0.18.7 e acesse Duelo online.
+
+NOVIDADES
+- Central multiplayer com identidade azul-marinho e dourado, ilustração vetorial leve e estática.
+- Criação e entrada em salas separadas, identidade do treinador, indicador de conexão e verificação de atualizações.
+- Salas públicas e histórico local reorganizados; preferências de áudio, efeitos, servidor e regras em painéis expansíveis.
+- Sala de espera com destaque para o código de convite e ações de compartilhamento existentes.
+- Mantém todos os controles originais, IDs, modos de deck, condições de visibilidade e scripts de conexão/combate. Nenhuma alteração no servidor, economia, saves (exceto versão informativa), regras ou tabuleiro.
+
+VALIDAÇÃO
+Comparação estrutural dos controles, IDs, opções e atributos hidden/disabled/selected: aprovados. Sintaxe de save-v152.js: aprovada. Teste de interface em Chromium, com estilos recuperados e dados simulados, em 320, 390, 768, 1024 e 1440 px: sem rolagem horizontal, seleção de deck, campo de convite, expansão de configurações e alternância visual lobby/sala de espera. Não foi executada uma partida real nem a instalação completa com todos os arquivos do usuário. Teste criar sala, entrar, copiar convite, reconectar, histórico e revanche na versão publicada antes de considerar validado em produção.

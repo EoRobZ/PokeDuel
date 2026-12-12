@@ -1,0 +1,60 @@
+/* Visual Ascension 09 — scoped to existing result dialogs. */
+:is(#modal[data-ceremony="result"],#pvpEndDialog){
+ --dr-accent:#e9c779;--dr-edge:#a48751;--dr-art:url('../images/ui/results/win.svg');
+ --dr-ink:#f4ebd7;--dr-muted:#b4c7d8;--dr-surface:#142b45;
+ box-sizing:border-box;width:min(680px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:clamp(14px,3vw,26px);
+ overflow:auto;overscroll-behavior:contain;color-scheme:dark;color:var(--dr-ink);border:1px solid var(--dr-edge);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#263f56 0%,#142a43 33%,#0b1729 77%);box-shadow:0 18px 55px #020710a8,inset 0 0 0 3px #0b1729,inset 0 0 0 4px #b7975d33;scrollbar-color:#8c9eb0 #102136;
+}
+:is(#modal[data-ceremony="result"],#pvpEndDialog)[data-outcome="loss"]{--dr-accent:#c7d6e3;--dr-edge:#607b93;--dr-art:url('../images/ui/results/loss.svg');background:radial-gradient(ellipse at 50% 0%,#2a3a50,#14283d 38%,#0b1729 85%)}
+#pvpEndDialog[data-outcome="tie"]{--dr-accent:#c3d8e6;--dr-edge:#67869f;--dr-art:url('../images/ui/results/tie.svg')}
+:is(#modal[data-ceremony="result"],#pvpEndDialog)::backdrop{background:#030b15d4;backdrop-filter:none}
+#modal[data-ceremony="result"]>.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;margin:0 0 15px;border-bottom:1px solid #8698aa40;background:none}
+#modal[data-ceremony="result"] #modalTitle{font-size:17px;color:var(--dr-muted);margin:0;font-weight:700;letter-spacing:.02em}
+#modal[data-ceremony="result"] #closeModal{min-width:40px;min-height:40px;padding:6px 10px}
+#modal[data-ceremony="result"] #modalBody{display:flex;flex-direction:column;gap:12px;min-width:0;text-align:left;color:var(--dr-ink);line-height:1.45}
+#modal[data-ceremony="result"] #modalBody>*{min-width:0;margin-block:0}
+#modal[data-ceremony="result"] .dr-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:100px minmax(0,1fr) auto;align-items:center;gap:14px;padding:18px 15px;border:1px solid var(--dr-edge);border-radius:12px;background:linear-gradient(115deg,#263f56,#102238 68%);overflow:hidden}
+#modal[data-ceremony="result"] .dr-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 26px,#a7bdd10a 27px 28px,transparent 29px 55px)}
+#modal[data-ceremony="result"] .dr-emblem{width:100%;aspect-ratio:1;background:var(--dr-art) center/contain no-repeat}
+#modal[data-ceremony="result"] .dr-hero-copy{min-width:0}
+#modal[data-ceremony="result"] .dr-kicker,#pvpEndDialog .pvp-end-kicker{display:block;font-size:10px;line-height:1.4;font-weight:800;letter-spacing:.14em;color:var(--dr-accent);margin:0 0 7px}
+#modal[data-ceremony="result"] .end-result,#pvpEndDialog #pvpEndTitle{color:var(--dr-accent);font-size:clamp(21px,4.8vw,34px);font-weight:900;line-height:1.13;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0 0 6px;text-align:left}
+#modal[data-ceremony="result"] .dr-hero-copy p{color:var(--dr-muted);margin:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#modal[data-ceremony="result"] .dr-portrait{width:clamp(55px,13vw,90px);max-width:90px;max-height:104px;min-width:0;overflow:hidden;display:grid;place-items:center;margin:0;border:0;background:none;box-shadow:none}
+#modal[data-ceremony="result"] .dr-portrait img{max-width:100%;max-height:104px;object-fit:contain}
+#modal[data-ceremony="result"] .dr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#modal[data-ceremony="result"] .dr-stat{background:#0d2036;border:1px solid #47617b;border-radius:9px;display:grid;gap:4px;padding:10px;text-align:center;min-width:0}
+#modal[data-ceremony="result"] .dr-stat span{font-size:11px;color:var(--dr-muted);overflow-wrap:anywhere}
+#modal[data-ceremony="result"] .dr-stat strong{font-size:clamp(17px,4vw,24px);font-variant-numeric:tabular-nums;line-height:1.1;color:var(--dr-ink);overflow-wrap:anywhere}
+#modal[data-ceremony="result"] :is(.pp-result,.journey-result,.exp-reward){box-sizing:border-box;background:#10243a;border:1px solid #536d85;border-radius:10px;padding:13px;color:var(--dr-ink);overflow-wrap:anywhere}
+#modal[data-ceremony="result"] .pp-result strong,#modal[data-ceremony="result"] .journey-result strong{color:var(--dr-accent);font-size:16px;display:block}
+#modal[data-ceremony="result"] .pp-result p{font-size:12px;color:var(--dr-muted);margin:5px 0}
+#modal[data-ceremony="result"] .pp-result span{font-size:12px;color:var(--dr-ink)}
+#modal[data-ceremony="result"] .dr-section-heading{font-size:15px;color:var(--dr-accent);letter-spacing:.035em;display:flex;align-items:center;gap:9px;margin:5px 0 0!important}
+#modal[data-ceremony="result"] .dr-section-heading:after{content:"";height:1px;background:#a4875155;flex:1}
+#modal[data-ceremony="result"] .dev-reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px}
+#modal[data-ceremony="result"] .dev-reward-item{box-sizing:border-box;min-width:0;background:radial-gradient(ellipse at top,#263c54,#102238 66%);border:1px solid #a4875170;border-radius:12px;padding:12px 8px;overflow-wrap:anywhere}
+#modal[data-ceremony="result"] .dev-reward-single .dev-reward-item{max-width:100%;margin:0}
+#modal[data-ceremony="result"] .reward-reveal{margin:8px auto!important;max-width:100%;padding:4px;overflow:visible!important;background:none;border:0;box-shadow:none}
+#modal[data-ceremony="result"] .reward-prob,#modal[data-ceremony="result"] .shiny-result{font-size:11px;color:var(--dr-muted);margin:5px 0 0}
+#modal[data-ceremony="result"] .shiny-result{color:#f7da92}
+#modal[data-ceremony="result"] .reward-tier{font-size:12px;font-weight:800;margin:0}
+#modal[data-ceremony="result"] .buttons-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:stretch;padding-top:12px;border-top:1px solid #7893aa40}
+#modal[data-ceremony="result"] .buttons-row button{flex:1 1 180px;min-width:0}
+:is(#modal[data-ceremony="result"],#pvpEndDialog) button:not(.card){box-sizing:border-box;border-radius:9px;min-height:44px;font-weight:750;white-space:normal;overflow-wrap:anywhere;background:linear-gradient(#284760,#142b45);border:1px solid #6c8499;color:var(--dr-ink);box-shadow:none}
+:is(#modal[data-ceremony="result"],#pvpEndDialog) button.primary:not(.card){background:linear-gradient(#f3d68d,#d3a454);border:1px solid #ffe6ad;color:#241b0e}
+:is(#modal[data-ceremony="result"],#pvpEndDialog) button:focus-visible{outline:2px solid #fff0bd;outline-offset:2px}
+:is(#modal[data-ceremony="result"],#pvpEndDialog) button:disabled{opacity:.55;cursor:not-allowed}
+#pvpEndDialog{text-align:center;width:min(530px,calc(100vw - 24px))}
+#pvpEndDialog #pvpEndEmblem{width:110px;height:110px;margin:0 auto 10px;background:var(--dr-art) center/contain no-repeat;font-size:0;line-height:0;box-shadow:none;border:0;border-radius:0;animation:none}
+#pvpEndDialog #pvpEndTitle{text-align:center;font-size:clamp(26px,5vw,36px);margin:6px 0 8px}
+#pvpEndDialog #pvpEndText{font-size:14px;color:var(--dr-muted);margin:0 auto 15px;overflow-wrap:anywhere}
+#pvpEndDialog #pvpEndScore{box-sizing:border-box;padding:15px 12px;border-radius:10px;border:1px solid #577189;background:#0e2136;font-size:14px;color:var(--dr-ink);font-weight:750;line-height:1.55;overflow-wrap:anywhere}
+#pvpEndDialog #ccRoundScore{color:var(--dr-accent);font-weight:700;font-size:13px;margin:10px 0;overflow-wrap:anywhere}
+#pvpEndDialog #pvpRematchStatus{font-size:13px;color:var(--dr-muted);margin:12px 0;overflow-wrap:anywhere}
+#pvpEndDialog :is(#pvpRematch,#pvpEndExit){display:block;width:100%;margin:8px 0}
+#pvpEndDialog small{display:block;color:var(--dr-muted);font-size:11px;margin:12px 0 0}
+@media(max-width:480px){#modal[data-ceremony="result"] .dr-hero{grid-template-columns:65px minmax(0,1fr);gap:9px;padding:12px}#modal[data-ceremony="result"] .dr-portrait{display:none}#modal[data-ceremony="result"] .dr-stat{padding:9px 4px}#modal[data-ceremony="result"] .buttons-row button{flex-basis:100%}#pvpEndDialog #pvpEndEmblem{width:85px;height:85px}}
+@media(prefers-reduced-motion:reduce){#modal[data-ceremony="result"] .reward-reveal .card,#pvpEndDialog #pvpEndEmblem{animation:none!important;transition:none!important}}
+/* Override the previous pink result title without changing unrelated dialogs. */
+#modal[data-ceremony="result"][data-outcome="loss"] .end-result,#pvpEndDialog[data-outcome="loss"] #pvpEndTitle{color:var(--dr-accent)}
