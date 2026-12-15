@@ -1,0 +1,24 @@
+POKÉMON DUEL — ALPHA 0.20.4 | SEMANTIC CARD VISUALS
+Patch incremental para a versão 0.20.3.
+
+INSTALAÇÃO
+1. Encerre o duelo atual e faça backup da pasta do jogo.
+2. Extraia o ZIP na raiz do jogo, substituindo os arquivos correspondentes.
+3. Publique no GitHub Pages; após a publicação, recarregue com Ctrl+F5.
+4. Não é necessário atualizar o servidor Render.
+
+ALTERAÇÕES
+- 18 elementos com cor e ícone próprios; tipos duplos são separados em etiquetas.
+- Raridades R1–R7 com cores e símbolos; E1/E2/E3/EM, quando informados, usam contorno tracejado.
+- Mesma identidade elemental no cabeçalho e nas fraquezas, resistências e imunidades da ficha local. Nenhuma = cinza neutro.
+- Ajuda de fusão local acessível por mouse (título) e toque/clique/teclado (botão abre/fecha explicação). Não lista receitas nem garante uma fusão específica.
+- Mantém Mais informações fechado inicialmente e efeito completo em um só painel.
+- PvP recebe as cores nas informações já fornecidas pela ficha anterior. Não acrescenta tabela elemental ou etapa evolutiva onde não estavam disponíveis.
+- Sem mudanças em cartas, regras, energia, raridades, habilidades, IA, servidor ou salvamentos.
+
+VALIDAÇÃO
+- Sintaxe JavaScript conferida com Node.
+- 104 verificações isoladas de interface no Chromium, usando funções de detalhe reais, carta simulada, quatro resoluções (320, 390, 768 e 1440 px) e parte dos estilos recuperados (47/61 locais e 35/50 PvP).
+- 30 combinações de texto e fundo da paleta avaliadas matematicamente; menor razão 8,74:1, acima de 4,5:1. Não equivale a auditoria completa de acessibilidade do jogo.
+- Prévia com símbolo de flor no lugar do sprite original. Sprites do jogo não foram substituídos.
+- Não foi realizada partida completa na instalação publicada.

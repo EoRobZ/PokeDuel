@@ -61,8 +61,8 @@
 #cardZoomBody.cc203-details .cc203-matchup strong{display:block;color:#dbe7f3!important;font-size:12px;margin-bottom:5px}
 #cardZoomBody.cc203-details .cc203-tags{display:flex;flex-wrap:wrap;gap:5px}
 #cardZoomBody.cc203-details .cc203-tags span{border:1px solid #536980;border-radius:5px;background:#263a4d;color:#edf2f9!important;padding:3px 7px;font-size:12px;line-height:1.4}
-#cardZoomBody.cc203-details .cc203-matchup.weak .cc203-tags span{background:#442c31;border-color:#8d555b;color:#ffd9d7!important}
-#cardZoomBody.cc203-details .cc203-matchup.resist .cc203-tags span{background:#203c35;border-color:#4c8270;color:#d2f4e5!important}
+#cardZoomBody.cc203-details .cc203-matchup.weak .cc203-tags span:not(.cc204-chip){background:#442c31;border-color:#8d555b;color:#ffd9d7!important}
+#cardZoomBody.cc203-details .cc203-matchup.resist .cc203-tags span:not(.cc204-chip){background:#203c35;border-color:#4c8270;color:#d2f4e5!important}
 #cardZoomBody.cc203-details .cc203-note{font-size:12px!important;line-height:1.45!important;color:#becddd!important;text-align:left!important;margin:6px 0!important;overflow-wrap:anywhere}
 #cardZoomBody.cc203-details .cc203-footer{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;border-top:1px solid #3a4b5d;padding-top:12px}
 #cardZoomBody.cc203-details .cc203-footer .cc202-play{position:static!important;width:auto!important;min-width:138px;max-width:100%;min-height:40px!important;padding:8px 18px!important;background:#c5a35d!important;color:#101b29!important;border:1px solid #e1c07e!important;border-radius:7px!important;font-size:14px!important;font-weight:750!important;box-shadow:none!important}
@@ -71,3 +71,26 @@
 #cardZoomBody.cc203-details>.cc203-preview.card .stat .element-stat{min-width:0!important;gap:3px!important;padding:2px 3px!important}
 #cardZoomBody.cc203-details>.cc203-preview.card .stat .element-stat small{font-size:9px!important;line-height:1.2!important}
 #cardZoomBody.cc203-details>.cc203-preview.card .stat .element-stat b{font-size:12px!important;line-height:1.2!important}
+
+/* 0.20.4 — semantic chips, scoped to the card details only. */
+#cardZoomBody.cc203-details .cc203-meta .cc204-chip,
+#cardZoomBody.cc203-details .cc203-matchup .cc203-tags .cc204-chip{
+ display:inline-flex!important;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;
+ background:var(--cc204-bg,#293745)!important;color:var(--cc204-fg,#e1e9f1)!important;
+ border:1px solid var(--cc204-border,#637487)!important;border-radius:6px;
+ font-size:12px!important;font-weight:600;line-height:1.45!important;padding:3px 7px!important;
+ text-shadow:none!important;white-space:normal;overflow-wrap:anywhere;
+}
+#cardZoomBody.cc203-details .cc204-chip .cc204-icon{display:inline-block;flex:0 0 auto;font:normal 12px/1.2 system-ui,sans-serif;color:inherit!important;text-shadow:none!important}
+#cardZoomBody.cc203-details .cc203-meta .cc204-stage{background:transparent!important;border-style:dashed!important;font-weight:750}
+#cardZoomBody.cc203-details .cc203-meta .cc204-rarity{font-weight:750}
+#cardZoomBody.cc203-details .cc204-cost-label{display:flex;align-items:center;gap:5px}
+#cardZoomBody.cc203-details .cc204-fusion-help{display:inline-grid;place-items:center;min-width:26px;min-height:26px;padding:0!important;border:1px solid #677b91!important;border-radius:5px;background:#23354a!important;color:#e0ebf7!important;font-size:15px!important;line-height:1;cursor:pointer;box-shadow:none!important}
+#cardZoomBody.cc203-details .cc204-fusion-help:focus-visible{outline:2px solid #f1d08a!important;outline-offset:2px}
+#cardZoomBody.cc203-details .cc204-fusion-note{max-width:270px;color:#dce7f1!important;font-size:12px!important;line-height:1.45!important;text-align:left!important;margin:3px 0 0!important}
+#cardZoomBody.cc203-details .cc204-fusion-note[hidden]{display:none!important}
+@media(max-width:520px){#cardZoomBody.cc203-details .cc204-fusion-help{min-width:36px;min-height:36px}#cardZoomBody.cc203-details .cc203-meta .cc204-chip,#cardZoomBody.cc203-details .cc203-matchup .cc203-tags .cc204-chip{font-size:12px!important}}
+
+#cardZoomBody.cc203-details .cc203-costs>div{align-content:start}
+#cardZoomBody.cc203-details .cc203-costs>div>small,#cardZoomBody.cc203-details .cc204-cost-label{min-height:26px;display:flex;align-items:center}
+@media(max-width:520px){#cardZoomBody.cc203-details .cc203-costs>div>small,#cardZoomBody.cc203-details .cc204-cost-label{min-height:36px}}
