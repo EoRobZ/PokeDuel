@@ -1,0 +1,25 @@
+POKÉMON DUEL — Alpha 0.20.1 | Energy Flow
+Patch incremental único para a versão 0.20.0 Card Identity.
+
+REGRAS
+- 2 EN na primeira vez de cada jogador; +2 EN no início de cada novo turno próprio.
+- Limite de 5 EN, acumulação entre turnos. Custos, fusões, habilidades, Master, limite de invocações e ataques permanecem iguais.
+- Proteção da abertura e probabilidade exibida no editor agora consideram Pokémon de 0–2 EN; a métrica de cartas econômicas continua 0–1 EN.
+- IA planeja com a geração real de +2 EN. Efeitos de cartas mantêm seus próprios valores.
+- Novos duelos locais e PvP. O modo de campanha autenticado via SQLite continua com regras antigas (não alterado).
+
+INSTALAÇÃO
+1. Termine duelos ativos, exporte o save e faça backup da pasta do jogo.
+2. Extraia este ZIP sobre 0.20.0, mantendo as pastas. Publique os arquivos do cliente no GitHub Pages. Não apague arquivos que não constam no ZIP.
+3. Atualize multiplayer/server.cjs e multiplayer/energy-0197.cjs no repositório do Render. Mantenha os demais módulos, catalog.json e configuração do servidor. Reinicie o serviço (salas antigas em memória serão encerradas). Os arquivos de teste não são necessários no deploy.
+4. Verifique /api/statusserver: version 0.20.1, energyRules 1, identityRules 1, energyPerTurn 2. O cliente atualizado bloqueia servidores sem a nova taxa.
+5. Ctrl+F5 no navegador; em celular, recarregue ou limpe somente o cache, não os dados do site. Inicie um duelo novo. Não é necessário reiniciar a campanha.
+
+VALIDAÇÃO
+- node --check nos seis arquivos JS/CJS de produção alterados.
+- node tests/energy-flow-0201.cjs: 22 verificações.
+- node tests/tactical-ai-0192.cjs: 24 verificações.
+- node multiplayer/test-card-identity-0200.cjs: 132 verificações anteriores.
+- node multiplayer/test-master-support-0197.cjs: aprovado.
+- node multiplayer/test-energy-0197.cjs: teste HTTP de dois jogadores aprovado, incluindo taxa por turno, limite, bloqueio de compra sem EN e sincronização. Os testes de servidor requerem catalog.json existente.
+Testes isolados com os arquivos recuperados e catálogo anterior de Johto. Não houve deploy ou teste de partida integral na instalação publicada. Ajustes de balanceamento futuros dependem da experiência real de jogo.
