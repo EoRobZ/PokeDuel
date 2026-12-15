@@ -1,0 +1,24 @@
+POKÉMON DUEL — ALPHA 0.20.3 | CARD DETAILS REFINEMENT
+Patch incremental para a versão 0.20.2 (Card Clarity).
+
+INSTALAÇÃO
+1. Finalize o duelo e faça backup da pasta do jogo.
+2. Extraia este ZIP sobre a versão 0.20.2, mantendo as pastas e substituindo os arquivos correspondentes.
+3. Publique os arquivos no GitHub Pages; recarregue com Ctrl+F5 depois da publicação.
+4. Não altere o servidor Render. Este patch é exclusivamente frontend.
+
+ALTERAÇÕES
+- Modal reorganizado em duas colunas no desktop; no celular, efeito e custo primeiro.
+- Efeito completo em um único painel de alto contraste, com nome na miniatura.
+- Atributos mantidos na carta; estado de campo separado, quando existente.
+- Custo energético em área compacta. Fraquezas, resistências, imunidades e dados técnicos da campanha em Mais informações, fechado inicialmente.
+- Botão Jogar carta no rodapé, somente quando o fluxo original fornece ação; estado desabilitado preservado.
+- Consulta, identificação de cartas com efeito, histórico de avisos e sigilo de cartas adversárias ocultas mantidos.
+- Nenhuma alteração de atributos, habilidades, custo, IA, salvamento ou regras do servidor.
+- PvP usa a ficha compacta, com as informações já disponíveis no cliente; o painel elemental expansível usa a tabela original da campanha local e não foi acrescentado ao PvP.
+
+VALIDAÇÃO
+- Sintaxe de game.js, pvp-0121.js, card-clarity-0202.js verificada por Node.
+- 76 verificações de interface isoladas no Chromium: campanha/PvP em 320, 390, 768 e 1440 px, incluindo abrir, jogar, desabilitar, consultar, contraste, ausência de habilidade, histórico e expansão de detalhes locais.
+- Testes com HTML e CSS recuperados (47 de 61 folhas da campanha; 35 de 50 do PvP), carta simulada e funções de detalhe reais. Prévia usa símbolo no lugar do sprite original.
+- Não foi feito teste de duelo completo ou teste na instalação publicada.
