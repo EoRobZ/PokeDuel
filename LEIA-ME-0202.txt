@@ -1,0 +1,23 @@
+POKÉMON DUEL — ALPHA 0.20.2 | CARD CLARITY
+Patch incremental para a versão 0.20.1 (Energy Flow).
+
+INSTALAÇÃO
+1. Termine o duelo e faça backup da pasta do jogo.
+2. Extraia este ZIP sobre a versão 0.20.1, mantendo as pastas.
+3. Publique os arquivos no GitHub Pages. Depois de publicado, Ctrl+F5.
+4. Não é necessário atualizar o Render: este patch usa o servidor 0.20.1.
+
+COMO CONSULTAR
+- E dourado + ⓘ: Pokémon/carta com efeito. ⓘ neutro: sem habilidade especial.
+- Clique/toque em uma carta da mão para abrir a ficha com descrição completa, custo, atributos e botão Jogar esta carta. A invocação continua seguindo o fluxo original.
+- Em campo, toque em ⓘ para consultar sem atacar ou selecionar. O clique normal continua selecionando seus Pokémon ou atacando alvos válidos. Para teclado, foque a carta e pressione I (atalho existente).
+- No modo fusão/descarte, o clique normal continua selecionando materiais/cartas; use ⓘ para consulta.
+- Cartas ocultas do adversário não exibem nomes, detalhes ou indicadores de habilidade.
+- Avisos distinguem carta revelada com efeito e habilidade ativada. O botão Último efeito permite consultar os avisos recentes (até 30 por duelo). Não pausa a luta. O log normal continua disponível.
+- O detalhe usa as descrições já cadastradas. Não altera custos, atributos, habilidades, regras ou salvamentos. As habilidades passivas contínuas são apresentadas quando a carta é revelada; nem todos os modificadores passivos produzem um evento de ativação independente. No PvP, os avisos de ativação usam os eventos públicos que o servidor 0.20.1 já fornece.
+
+VALIDAÇÃO
+- Sintaxe dos quatro scripts JS modificados: aprovada.
+- Interface isolada em Chromium, 320, 390, 768 e 1440 pixels: 32 verificações aprovadas (abrir/fechar, jogar separadamente, consultar campo sem atacar, ausência de efeito, sigilo das cartas ocultas, histórico e reset).
+- 22 testes de Energy Flow e 132 testes Card Identity anteriores: aprovados.
+- Não foi realizado um duelo completo na instalação publicada, nem teste ponta a ponta de PvP nesta versão. Testar principalmente seleção de mão e campo no celular e notificações de efeitos passivos.

@@ -1,0 +1,32 @@
+/* Information stays separate from combat targets. No new sprites or animation dependencies. */
+#duelScreen .hand>.card,#duelScreen .arena .slot {position:relative}
+#duelScreen .hand>.card .asc-skill{display:none!important}
+#duelScreen .hand>.card .cc202-info,#duelScreen .arena .slot>.cc202-info{position:absolute!important;top:2px;right:2px;z-index:25;display:inline-flex!important;align-items:center;justify-content:center;padding:2px 4px;min-height:20px;min-width:21px;border:1px solid #91abc5;border-radius:6px;background:#15283b;color:#f6f8fc;font:800 11px/1.15 system-ui,sans-serif;box-shadow:0 1px 4px #0008;cursor:pointer;pointer-events:auto;touch-action:manipulation;white-space:nowrap;text-shadow:none;}
+#duelScreen .hand>.card .cc202-info{top:24px;right:3px}
+#duelScreen .cc202-info.cc202-has-effect{background:#5c451e;color:#ffe8a9;border-color:#e1bb6a}
+#duelScreen .arena .slot>.cc202-info{top:2px;right:2px}
+#duelScreen .hand>.card.mon .card-mon-detail.has-skill{display:block!important;flex:0 0 auto!important;min-height:0;padding:2px 3px!important;margin:0!important;border-color:#bba163!important;overflow:hidden}
+#duelScreen .hand>.card .card-skill-name{display:block!important;font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#duelScreen .hand>.card .card-skill-text{display:none!important}
+#cardZoomDialog{width:min(680px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;box-sizing:border-box}
+#cardZoomBody{display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0}
+#cardZoomBody>.card:not(.back){width:min(235px,100%)!important;aspect-ratio:auto!important;height:auto!important;min-height:230px!important;max-height:none!important;overflow:visible!important}
+#cardZoomBody>.card.mon .art{height:118px!important;flex:0 0 118px!important;min-height:100px!important}
+#cardZoomBody>.card .card-mon-detail.has-skill{display:block!important;overflow:visible!important}
+#cardZoomBody>.card .card-skill-name,#cardZoomBody>.card .card-skill-text{font-size:13px!important;white-space:normal!important;overflow:visible!important;line-height:1.35!important;max-height:none!important;-webkit-line-clamp:unset!important}
+#cardZoomBody .cc202-panel{background:#102238;color:#eaf1f8;border:1px solid #52677c;border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere}
+#cardZoomBody .cc202-panel.cc202-has-effect{border-color:#c9a65c;background:#1d2a38}
+.cc202-eyebrow{display:block;color:#e7c77d;font:800 10px/1.3 system-ui,sans-serif;letter-spacing:.055em}
+#cardZoomBody .cc202-panel h3{color:#ffe5a3;margin:5px 0 6px;font-size:18px;line-height:1.3}
+#cardZoomBody .cc202-panel p{color:#f1f4fa;font-size:15px;line-height:1.45;margin:0;white-space:normal;overflow:visible}
+#cardZoomBody .cc202-play{position:sticky;top:0;z-index:3;background:#b89449;color:#101c2b;font-weight:800;min-height:44px;border:1px solid #f1d38e;border-radius:8px;width:100%}
+#cardZoomBody .cc202-play:disabled{opacity:.5}
+.cc202-toast{position:fixed;z-index:999;right:12px;top:12px;width:min(365px,calc(100vw - 24px));box-sizing:border-box;background:#112237f5;color:#f0f5fa;border:1px solid #c4a15f;border-left:4px solid #edc875;border-radius:9px;padding:10px 13px;box-shadow:0 4px 16px #0007;pointer-events:none;text-align:left}
+.cc202-toast[data-kind="reveal"]{border-color:#6c99be;border-left-color:#90c9ed}
+.cc202-toast strong,.cc202-toast b{display:block;font-size:14px;line-height:1.3;margin-top:3px;color:#ffe6a8}
+.cc202-toast strong{color:#f5f7fa}.cc202-toast p{font-size:13px;line-height:1.35;margin:4px 0 0;overflow-wrap:anywhere}
+.cc202-toast[hidden],.cc202-last[hidden]{display:none!important}
+#duelScreen .fusion-toolbar .cc202-last{color:#f4dc9e;border-color:#9f844e;font-size:11px;min-height:30px}
+@media(max-width:600px){#duelScreen .hand>.card .cc202-info{top:19px;font-size:9px;min-height:18px;padding:1px 2px}#duelScreen .arena .slot>.cc202-info{font-size:10px;min-height:22px;padding:2px 3px}#duelScreen .hand>.card .card-mon-detail.has-skill{display:none!important}.cc202-toast{top:6px;right:6px;width:min(325px,calc(100vw - 12px));padding:8px 10px}#cardZoomBody>.card:not(.back){width:min(185px,100%)!important;min-height:185px!important}#cardZoomBody>.card.mon .art{height:90px!important;flex-basis:90px!important;min-height:80px!important}}
+#duelScreen .fusion-toolbar{flex-wrap:wrap!important;min-width:0}
+#duelScreen .fusion-toolbar>.cc202-last{flex:0 1 auto;white-space:normal}
