@@ -1,0 +1,31 @@
+const assert=require('node:assert/strict');const ai=require('../js/tactical-ai-0192.js');const energy=require('../js/energy-0190.js');const fs=require('node:fs');const vm=require('node:vm');
+let n=0;function test(name,fn){fn();console.log('OK '+name);n++;}
+const m=(i,cost,score,pos='atk')=>({kind:'mon',i,cost,score,pos});const f=(materials,cost,score)=>({kind:'fusion',materials,cost,score,pos:'atk'});const sp={kind:'set',i:4,score:600};const st={energy:2,ownCount:2,opponentCount:1,lp:8000,capacity:5,rank:7,profile:{},danger:false};const c=(plans,state={})=>ai.choose(plans,{...st,...state});
+test('invocação inacessível nunca retorna',()=>assert.deepEqual(c([m(0,5,5000),sp]).plans,[sp]));
+test('reserva para finalizador no próximo turno',()=>assert.equal(c([m(0,2,1200),m(1,3,2900)]).wait,true));
+test('suporte continua jogável durante espera',()=>assert.deepEqual(c([m(0,2,1200),m(1,3,2900),sp]).plans,[sp]));
+test('campo vazio não espera',()=>assert.equal(c([m(0,2,1200),m(1,3,2900)],{ownCount:0}).wait,false));
+test('ameaça visível não espera',()=>assert.equal(c([m(0,2,1200),m(1,3,2900)],{danger:true}).wait,false));
+test('LP crítico não espera',()=>assert.equal(c([m(0,2,1200),m(1,3,2900)],{lp:1500}).wait,false));
+test('iniciante não espera',()=>assert.equal(c([m(0,2,1200),m(1,3,2900)],{rank:1}).wait,false));
+test('sem ganho claro não espera',()=>assert.equal(c([m(0,2,1200),m(1,3,1300)]).wait,false));
+test('invocação gratuita não impede guardar energia',()=>assert.equal(c([m(0,0,1200),m(1,3,2900)]).wait,false));
+test('última vaga pode ser reservada',()=>assert.equal(c([m(0,0,1200),m(1,3,2900)],{ownCount:4}).wait,true));
+test('fusão futura preserva materiais',()=>assert.equal(c([m(0,0,1200),f([0,1],3,3100)]).wait,true));
+test('fusão disponível respeita custo descontado',()=>assert.equal(c([f([0,1],2,3000)]).plans[0].cost,2));
+test('energia zero permite apenas gratuitos',()=>assert.equal(c([m(0,0,100),m(1,1,1000)],{energy:0,ownCount:0}).plans[0].i,0));
+test('oportunidade decisiva não é adiada',()=>assert.equal(c([m(0,2,11000),m(1,3,15000)]).wait,false));
+test('perfil defensivo desempata posição',()=>assert.equal(c([m(0,0,1000),m(1,0,970,'def')],{profile:{def:1.24,atk:.96}}).plans[0].i,1));
+test('perfil agressivo é menos propenso a esperar',()=>assert.ok(ai.policy({rank:7,profile:{atk:1.25,def:1}}).margin>ai.policy({rank:7,profile:{atk:1,def:1.25}}).margin));
+test('preserva abertura, fusão e finalizador no descarte',()=>{const hand=[{kind:'mon',atk:300,def:400,cost:0},{kind:'mon',atk:400,def:500,cost:0},{kind:'mon',atk:2500,def:2000,cost:5},{kind:'mon',atk:900,def:800,cost:2},{kind:'spell'}];const kept=ai.protectHand(hand,[m(1,0,800),f([0,1],2,1800)],1,x=>x.cost);assert.deepEqual([...kept].sort(),[0,1,2]);});
+test('não altera planos nem estado de energia',()=>{const plans=[m(0,2,1200),m(1,3,2900),sp],snap=JSON.stringify(plans),state={...st};c(plans,state);assert.equal(JSON.stringify(plans),snap);assert.equal(state.energy,2);});
+test('limite e pagamento continuam no motor anterior',()=>{const p={energy:4};energy.gain(p);energy.gain(p);assert.equal(p.energy,5);assert.equal(energy.spend(p,6),false);assert.equal(energy.spend(p,energy.discount(4)),true);assert.equal(p.energy,3);});
+const source=fs.readFileSync(require('node:path').join(__dirname,'../js/game.js'),'utf8');const body=source.slice(source.indexOf('function tacticalCpuPlans(){'),source.indexOf('async function cpuTurn(){'));
+function integrated(active,plans,own,opponent,playedMon=false){const game={e:{mon:own,lp:8000},p:{mon:opponent},meta:{trainerId:'brock'}};const ctx={game,N:5,window:{DuelTacticalAI:ai,DuelStrategy:{profile:()=>({})}},DuelTacticalAI:ai,DuelStrategy:{profile:()=>({})},energyActive:()=>active,energyBalance:()=>2,cpuRank:()=>7,cpuPlans:future=>{ctx.future=!!future;return plans},canPlayKind:(side,kind)=>kind!=='mon'||!playedMon,typeMatch:()=>({immune:false,bonus:0}),Ascension:{effective:u=>u.c}};vm.createContext(ctx);vm.runInContext(body,ctx);return {result:vm.runInContext('tacticalCpuPlans()',ctx),future:ctx.future};}
+const unit={c:{atk:1000,def:1400},pos:'def'};
+test('modo legado usa exatamente planejador anterior',()=>{const plans=[m(0,5,2000),sp];const out=integrated(false,plans,[unit],[]);assert.equal(out.future,false);assert.equal(JSON.stringify(out.result),JSON.stringify(plans));});
+test('integração consulta opções futuras em duelo energético',()=>{const out=integrated(true,[m(0,2,1200),m(1,3,2900),sp],[unit],[]);assert.equal(out.future,true);assert.equal(JSON.stringify(out.result),JSON.stringify([sp]));});
+test('integração ignora conteúdo de adversário oculto',()=>{const hidden={faceDown:true,pos:'def',get c(){throw Error('leitura proibida')}};integrated(true,[m(0,2,1200),m(1,3,2900)],[unit],[hidden]);});
+test('integração bloqueia invocação após ação consumida',()=>{const out=integrated(true,[m(0,0,5000),sp],[unit],[],true);assert.equal(JSON.stringify(out.result),JSON.stringify([sp]));});
+test('ameaça pública impede espera no planejador integrado',()=>{const out=integrated(true,[m(0,2,1200),m(1,3,2900)],[unit],[{c:{atk:2000,def:1000},pos:'atk',faceDown:false}]);assert.equal(out.result[0].i,0);});
+console.log(`TOTAL: ${n} verificações aprovadas`);

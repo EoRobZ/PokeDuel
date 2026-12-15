@@ -1,0 +1,19 @@
+POKÉMON DUEL — Alpha 0.19.1 / ENERGY BALANCE
+Requer 0.19.0 Energy Awakening, com hotfix 0.18.11a de recuperação da arena já instalado.
+
+INSTALAÇÃO
+1. Exporte o backup do perfil e copie a pasta atual. Termine a partida atual antes de atualizar: os custos de uma partida local 0.19.0 retomada passam a usar a tabela nova.
+2. Extraia este ZIP na raiz do projeto, onde está index.html. Substitua os arquivos correspondentes, mantendo as outras pastas.
+3. Publique index.html, version.json, js/game.js, js/energy-0190.js, css/energy-0190.css. Ctrl+F5 quando o GitHub Pages atualizar.
+4. Abra o editor de deck para ver a curva e o novo filtro da reserva. Inicie um duelo local novo.
+
+MUDANÇAS
+- Mantém a energia universal: +1 por turno próprio, reserva máxima 5, invocação uma vez por turno, desconto de fusão e proteção da mão inicial.
+- Custo direto = maior valor entre piso evolutivo, força base (BST ou maior entre ATK/DEF) e grupo de elite já cadastrado. Raridade não entra diretamente no cálculo. E1 pode custar 0–5; E2 frágeis custam 1, demais pelo menos 2; E3 menos fortes custam 2, demais pelo menos 3. Grupo de elite: E1 custa 5, E2/E3 pelo menos 4.
+- Exemplos: Metapod/Kakuna/Pikachu 2→1; Butterfree 3→2; Onix 0→1; Gyarados/Snorlax/Scizor/Espeon/Umbreon/Lapras 2→3; Dragonite 4; Mewtwo/Lugia/Rayquaza 5. E2 de Pikachu e Snorlax deriva das pré-evoluções Pichu e Munchlax na base atual.
+- Shiny e relíquias mantêm custo da espécie original. Não altera ATK, DEF, raridade, inventário, deck salvo ou chance de drops.
+- Editor de deck: histograma de 0–5 EN, custo médio por Pokémon, contagem de opções baratas e finalizadores, probabilidade de receber pelo menos uma opção de 0–1 EN numa mão aleatória de cinco cartas ANTES da proteção da mão inicial. O filtro de custo aplica-se às cartas da reserva. Nenhuma troca de deck automática.
+- Custos ajustados são usados pela lógica local de invocação e fusão e pela IA já existente. Nenhuma regra nova de PvP, servidor, habilidades ou tributos. Nenhuma alteração de textura de arena.
+
+VALIDAÇÃO E LIMITES
+Testes automatizados de regras e dados, sintaxe JavaScript e referências estáticas. Catálogo recuperado de 1025 espécies e quatro decks iniciais foram avaliados; alguns atributos e cadeias evolutivas na base são estimados ou incompletos. Não é uma auditoria canônica individual das evoluções. Não foi possível rodar o jogo completo publicado: validar na prática o editor, a campanha avançada, as fusões e a IA. O custo é um balanceamento piloto, sujeito a novos ajustes conforme o feedback.

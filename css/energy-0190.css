@@ -1,0 +1,24 @@
+/* Energy Awakening — scoped, lightweight; never touches arena backgrounds or field positions. */
+#duelScreen .energy-hud[hidden]{display:none!important}
+#duelScreen .energy-hud{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:3px 0;min-width:0}
+#duelScreen .energy-meter{--energy-fill:0%;display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;position:relative;isolation:isolate;overflow:hidden;padding:5px 9px;background:#112237;border:1px solid #647b91;border-radius:7px;color:#f5e5bf;font-size:10px;font-weight:800;line-height:1.15;letter-spacing:.03em}
+#duelScreen .energy-meter::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--energy-fill);background:linear-gradient(90deg,#795a24aa,#b48a3f88);z-index:-1;border-right:1px solid #e5c573;pointer-events:none}
+#duelScreen .energy-enemy::before{background:linear-gradient(90deg,#314967,#526b86);border-color:#91a8c2}
+#duelScreen .energy-meter strong{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#ffdf91}
+#duelScreen .energy-enemy strong{color:#d0e2f5}
+#duelScreen #hand .card.energy-locked{outline:1px dashed #d2a45a!important;outline-offset:-2px}
+#duelScreen #hand .card.energy-locked .kind{color:#ffe1a0!important}
+.energy-deck-advice{border:1px solid #536d86;background:#172d45;color:#f0dfb9;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.4;margin:5px 0;grid-column:1/-1}
+@media(max-width:760px){#duelScreen .energy-hud{gap:4px;margin:2px 0}#duelScreen .energy-meter{padding:3px 6px;font-size:9px}#duelScreen .energy-meter strong{font-size:11px}}
+
+/* Energy Balance 0.19.1 — editor only; no arena changes. */
+#deckBody .energy-curve0191{min-width:0;display:grid;gap:6px;padding:10px}
+#deckBody .energy-curve0191 p{margin:0;white-space:normal}
+#deckBody .energy-curve-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:3px 0}
+#deckBody .energy-curve-col{display:grid;justify-items:center;gap:3px;min-width:0;font-variant-numeric:tabular-nums}
+#deckBody .energy-curve-track{display:flex;align-items:end;justify-content:center;width:100%;height:42px;border-bottom:1px solid #62788c}
+#deckBody .energy-curve-bar{display:block;width:65%;background:#c7a35c;border-radius:3px 3px 0 0}
+#deckBody .energy-curve-col:nth-child(n+4) .energy-curve-bar{background:#819eb9}
+#deckBody .energy-curve-tip{color:#f9dfa0}
+#deckBody .energy-filter0191{display:grid;gap:3px;min-width:0}
+#deckBody .energy-filter0191 select{width:100%;min-width:0}

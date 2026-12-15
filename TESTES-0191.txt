@@ -1,0 +1,27 @@
+PASS 1025 espécies; custo inteiro entre 0 e 5
+PASS custos evolutivos de Charmander, Charmeleon, Charizard
+PASS evoluções frágeis Metapod, Kakuna e Pikachu
+PASS final de baixo poder Butterfree custa 2
+PASS Gyarados, Snorlax, Lapras, Scizor, Espeon, Umbreon custam 3
+PASS Dragões finais de elite custam 4
+PASS lendários de estágio 1 permanecem 5
+PASS Pokémon de suporte sem custo de invocação
+PASS aumentar força/BST não reduz custo mantendo estágio
+PASS desconto de fusão mantém limites e descontos anteriores
+PASS gasto insuficiente não debita energia; gasto válido debita uma vez
+PASS reserva acumula e para em 5
+PASS curva totaliza catálogo
+PASS chance de abertura exata: 1 barata em deck de 40
+PASS abertura sem opções e deck vazio
+PASS abertura 100% quando todas as cartas são baratas
+PASS proteção da abertura troca, não cria, cartas
+PASS deck inicial fogo (40 cartas e 30 opções de 0–1 EN)
+PASS deck inicial agua (40 cartas e 30 opções de 0–1 EN)
+PASS deck inicial eletrico (40 cartas e 30 opções de 0–1 EN)
+PASS deck inicial planta (40 cartas e 30 opções de 0–1 EN)
+PASS variantes continuam resolvendo o custo da espécie base
+PASS regra de modos locais preservada
+PASS referências da arena recuperada mantidas
+PASS HTML aponta para versões novas dos três arquivos alterados
+TOTAL 25 verificações (regras, dados, referências estáticas)
+DISTRIBUIÇÃO [429,8,327,124,20,117]

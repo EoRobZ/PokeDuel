@@ -1,0 +1,23 @@
+POKÉMON DUEL — Alpha 0.19.0 / ENERGY AWAKENING (piloto local)
+Base: Alpha 0.18.11 + Hotfix 0.18.11a Arena Recovery.
+
+INSTALAÇÃO
+1. Exporte o backup do perfil do jogo e faça cópia da pasta publicada.
+2. Encerre o duelo em andamento, se possível. Extraia este ZIP na raiz do projeto existente (onde está index.html).
+3. Substitua os arquivos correspondentes e mantenha todas as demais pastas, sprites, texturas e dados.
+4. Publique index.html, version.json, js/game.js, js/energy-0190.js e css/energy-0190.css no GitHub; Ctrl+F5 após a publicação.
+5. Inicie um novo duelo de campanha local ou treino. O painel de EN deve aparecer acima da mão. Duelos anteriores salvos continuam no modo legado até terminar.
+
+REGRAS
+- Cada lado tem uma reserva própria de energia universal. O jogador começa com 1 EN; a CPU recebe a primeira EN ao iniciar seu primeiro turno. Cada turno próprio concede +1 EN, até 5. A energia restante acumula.
+- Invocar custa 0–5 EN. E1/E2/E3 são etapas da cadeia evolutiva existente, independentes da raridade. E1 tem custo baseado em força; E2 normalmente 2; E3 normalmente 3. Formas muito fortes podem custar mais. Lendários/míticos E1 do grupo final custam 5. Shiny e relíquias mantêm o custo da espécie base.
+- Fusão válida: desconto de 2 EN, mínimo 1 se o custo normal for positivo. Fusão que não evolui e mantém unidade de campo não cobra energia; se baixar a carta restante da mão, aplica custo direto. A invocação ou fusão continua consumindo a jogada de Pokémon do turno. Sem energia, nenhum material é consumido.
+- Ataques e cartas de suporte não consomem energia. Doce Raro, reviver e demais efeitos existentes continuam obedecendo às condições originais.
+- A mão de abertura dos dois lados recebe uma carta de 0–1 EN se a mão não tiver nenhuma e houver uma disponível no deck. Isso apenas troca posições de cartas embaralhadas, sem adicionar cartas. Nenhum deck ou coleção é reescrito. O editor de deck mostra a curva de custos e recomenda opções de abertura.
+- Os duelos oficiais validados no servidor e PvP mantêm as regras antigas; este patch não muda pvp.html nem o backend. Não usar como implementação competitiva final.
+
+VALIDAÇÃO
+Sintaxe JS verificada (Node). 21 verificações automatizadas passaram em ambiente isolado, usando funções recuperadas do jogo, dependências simuladas de combate e catálogo original de 1025 espécies. Conferidas todas as referências HTML do Hotfix Arena Recovery. O repositório completo instalado não estava disponível; não foram executadas partidas completas ou validação visual em todas as telas. Ainda necessário testar início da campanha, Johto avançado, fusões reais, salvamento e layout no celular.
+
+FORA DESTE PATCH
+Silver já possui cadastro em Johto; seu arco com Giovanni/Rocket, novas cartas de energia, formas EM e sincronização do PvP serão etapas independentes. Os custos são provisórios, sujeitos ao balanceamento da campanha.

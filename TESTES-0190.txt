@@ -1,0 +1,23 @@
+PASS catalog has 1025 species, all costs 0–5 integers
+PASS starter costs
+PASS Shiny shares base cost
+PASS direct insufficient is atomic
+PASS direct paid exactly once
+PASS free summon stays free
+PASS invalid or occupied slots do not charge
+PASS one summon per turn
+PASS legacy remains unchanged
+PASS old checkpoint stays legacy
+PASS energy increments for correct participant, cap 5
+PASS AI plans cannot include unaffordable card
+PASS AI can pay direct cost
+PASS AI fusion cannot consume material without energy
+PASS AI fusion discount charged once
+PASS player fusion refuses without consuming cards
+PASS player hand fusion charges discounted cost once
+PASS player field fusion charges discounted cost
+PASS opening protects both sides without changing card count
+PASS opening when deck contains no affordable card leaves it unchanged
+PASS energy state serializable with rules flag
+TOTAL 21
+COST SAMPLES [["Bulbasaur","E1",0],["Charmander","E1",0],["Charmeleon","E2",2],["Charizard","E3",3],["Pidgey","E1",0],["Rattata","E1",0],["Pikachu","E2",2],["Raichu","E3",3],["Gengar","E3",3],["Snorlax","E2",2],["Dragonite","E3",4],["Mewtwo","E1",5],["Lugia","E1",5],["Rayquaza","E1",5]]

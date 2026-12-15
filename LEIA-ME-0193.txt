@@ -1,0 +1,23 @@
+POKÉMON DUEL — Alpha 0.19.3 / ENERGY EXPANSION
+Base: Alpha 0.19.2 (requer toda a sequência anterior e o hotfix de arenas 0.18.11a).
+
+INSTALAÇÃO
+1. Finalize o duelo atual e exporte um backup de seu perfil. Faça uma cópia dos arquivos publicados.
+2. Extraia este ZIP na raiz existente do projeto, mantendo os arquivos anteriores. Substitua index.html, pvp.html, version.json e js/game.js. O ZIP inclui o novo motor e quatro artes SVG, além das dependências energéticas recuperadas sem mudanças e testes.
+3. Publique os arquivos no GitHub Pages, incluindo as novas pastas/arquivos. Pressione Ctrl+F5 após a publicação.
+4. Inicie um novo duelo local. Compre as cartas na PokéLoja (Magias e armadilhas) e adicione ao deck; não é necessário reiniciar a campanha. Nenhuma compra é automática.
+
+CONTEÚDO
+- Recarga Energética (18 PP, R2): +1 EN, teto 5.
+- Sobrecarga (28 PP, R3): até +2 EN, perde 500 LP. Não ativa com 500 LP ou menos ou com a reserva cheia.
+- Drenagem Energética (26 PP, R3): -1 EN do adversário se ele tiver EN.
+- Interferência (20 PP, R2): armadilha consumida após invocação direta do adversário caso haja energia restante, retira 1 EN. Não atua em fusões; não impede ou desfaz invocação.
+- Magnemite (Carga Magnética) e Chinchou (Luz Condutora): +1 EN após invocação direta em ataque, inclusive versões Shiny. Não ativa por reviver, evolução, fusão, revelação ou troca de posição. Não há redução antecipada de custo; o Pokémon precisa ser invocável antes de recuperar energia.
+- Magias usam a ação de suporte e obedecem às condições de preparação/ativação anteriores. Não podem ser usadas no primeiro turno; podem ser preparadas. Não há gasto de carta se efeito inválido. Armadilha é automática, seguindo regras anteriores.
+- IA recebe os mesmos efeitos e limites; avalia se recarga desbloqueia invocação, evita sobrecarga inútil e não consulta a mão oculta. Em duelos locais de adversários selecionados a partir da dificuldade 4, troca um suporte existente por um energético, sem aumentar deck. Dificuldade 7+ pode receber Interferência também.
+- Nenhuma alteração na tabela de custos, limites de invocação, arenas, sprites existentes, raridades anteriores ou estrutura de saves. Cartas novas ficam restritas a duelos locais/treino; compras no perfil servidor são bloqueadas. No PvP, se o deck ativo local contiver nova carta, a opção de deck da campanha é desabilitada; escolha aleatório ou inicial, ou substitua as cartas energéticas no deck. Não há atualização do servidor neste patch.
+
+VALIDAÇÃO
+25 verificações automatizadas de expansão e 24 de regressão Tactical AI passaram. Node verificou sintaxe dos scripts. Testes executam funções recuperadas com dependências simuladas e conferem referências do HTML. Não foi possível executar o jogo completo nem uma conexão PvP real. Teste compras e save local, duelo contra a IA e PvP com deck inicial na instalação real. Não instalar no meio de duelo.
+
+PRÓXIMO: 0.19.4 — Silver's Legacy. Desconto antecipado de invocação e efeitos que bloqueiam geração de energia ficam para avaliação posterior; não estão implementados aqui.
