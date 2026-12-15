@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),CI=require('./card-identity-0200.js');
+const src=fs.readFileSync(__dirname+'/server.cjs','utf8'),ctx=vm.createContext({require,process,console});
+vm.runInContext(src.slice(0,src.indexOf('const server=http.createServer'))+'\nglobalThis.t={action,eff,view,cards,identityContext,energyCost,status};',ctx);
+const T=ctx.t, makeU=(id,pos='atk')=>({id,pos,hidden:false,used:false,entryDone:true,placed:1,boost:0}), makeP=()=>({name:'Treinador',energy:2,lp:5000,deck:[4,7,25,1,6,4,7,1,4,6],hand:[4,7,25],mon:Array(5).fill(null),support:Array(5).fill(null),grave:[],playedMon:false,playedSupport:false}), make=()=>({p:[makeP(),makeP()],mode:'standard',status:'active',side:0,turn:3,events:[],eventSeq:0,log:[],round:1,field:null});
+let tests=0;function test(n,f){try{f();tests++;}catch(e){throw Error(n+': '+e.message,{cause:e})}}
+function setup(id,enemy=143){const r=make(),[p,q]=r.p;const u=p.mon[0]=makeU(id),v=q.mon[0]=makeU(enemy);p.mon[1]=makeU(7);const x=T.identityContext(r);x.random=()=>0;return {r,p,q,u,v,x}}
+const def=(id)=>{const r=T.cards.get(id);return r.def};
+// Verify all 100 catalog IDs and all engine hooks safely execute against real catalog objects.
+test('100 distinct species registered',()=>{assert.equal(CI.rows.length,100);assert.equal(new Set(CI.rows.map(r=>r[0])).size,100);for(const [id] of CI.rows){assert(T.cards.has(id));assert(CI.skill({id:'shiny:'+id,baseId:id}));}});
+for(const [id] of CI.rows)test('smoke '+id,()=>{const {r,p,q,u,v,x}=setup(id);v.status={burn:{left:2,penalty:0},poison:{left:2},paralyze:{left:2}};p.grave.push('potion');CI.entry(x,p,u,true);CI.adjust(x,u,{atk:1000,def:1000});CI.combat(x,p,q,u,v,1000,{atk:1000,def:1000},false);CI.combat(x,p,q,u,v,1000,{atk:1000,def:1000});CI.spell(x,p);CI.after(x,p,q,u,v,true,300,300);CI.reduce(x,p,u,800);for(let i=0;i<4;i++)CI.end(x,p);if(CI.options(x,p,u).length)CI.manual(x,p,u,0);CI.death(x,p,u,v,q);CI.protect(x,p,u,{bonus:0});assert(p.energy>=0&&p.energy<=5);assert(q.energy>=0&&q.energy<=5);assert(p.lp>=0&&p.lp<=8000);assert(q.lp>=0&&q.lp<=8000);});
+test('Voltorb energy once',()=>{const {p,q,u,v,x}=setup(100);CI.death(x,p,u,v,q);assert.equal(p.energy,3);CI.death(x,p,u,v,q);assert.equal(p.energy,3)});
+test('Electrode activation and sacrifice',()=>{const {p,u,x}=setup(101);assert(CI.manual(x,p,u,0));assert.equal(p.energy,4);assert.equal(p.mon[0],null);assert(p.grave.includes(101))});
+test('Jolteon discount consumed',()=>{const {p,u,x}=setup(135);CI.entry(x,p,u,true);const c=T.cards.get(25);assert.equal(CI.discount(x,p,c,false,2),1);CI.spendDiscount(x,p,c,false);assert.equal(CI.discount(x,p,c,false,2),2)});
+test('Ampharos full turns',()=>{const {p,u,x}=setup(181);CI.end(x,p);CI.end(x,p);assert.equal(p.energy,2);CI.end(x,p);assert.equal(p.energy,4)});
+test('Pidgey private',()=>{const {r,p,q,u,x}=setup(16);CI.entry(x,p,u,true);assert(p.ciPrivate[0].includes(T.cards.get(q.hand[0]).name));assert(!r.log.some(l=>l.includes('Reconhecimento:')));assert(!q.ciPrivate)});
+test('Pidgeotto reveal',()=>{const {p,q,u,v,x}=setup(17);v.hidden=true;CI.entry(x,p,u,true);assert(!v.hidden)});
+test('Rattata battle bonus',()=>{const {p,q,u,v,x}=setup(19,150);const z={atk:T.eff({p:[p,q],field:null,mode:'standard',side:0},v).atk,def:2000};assert(z.atk-x.effective(u).atk>=1000);assert.equal(CI.combat(x,p,q,u,v,1000,z,false).a,1400)});
+test('Weedle poison',()=>{const {p,q,u,v,x}=setup(13);CI.death(x,p,u,v,q);assert(v.status.poison)});
+test('Vulpix burn',()=>{const {p,q,u,v,x}=setup(37);CI.after(x,p,q,u,v,false,0,0);assert(v.status.burn)});
+test('Slowpoke immunity through actual server',()=>{const {r,p,u}=setup(79);T.status(r,p,u,'confuse');assert(!u.status?.confuse)});
+test('Kadabra expiry',()=>{const {p,q,u,v,x}=setup(64);CI.entry(x,p,u,true);assert.equal(v.ciTemp.atk,-500);CI.end(x,q);assert(!v.ciTemp)});
+test('Espeon order',()=>{const {p,u,x}=setup(196);const old=p.deck.slice(-3).reverse();assert(CI.manual(x,p,u,5));assert.deepEqual(p.deck.slice(-3).reverse(),old.reverse())});
+test('Umbreon ward',()=>{const {p,q,u,v,x}=setup(64,197);CI.entry(x,p,u,true);assert(!v.ciTemp);assert(q.ciUsed['197:ward'])});
+test('Venusaur aura',()=>{const {p,x}=setup(3);p.mon[1]=makeU(1);assert.equal(CI.bonus(x,p.mon[1]).def,300)});
+test('Squirtle defense',()=>{const {u,x}=setup(7);u.pos='def';assert.equal(CI.bonus(x,u).def,300)});
+test('Shuckle only once',()=>{const {p,u,x}=setup(213);u.pos='def';assert(CI.protect(x,p,u,{bonus:0}));assert(!CI.protect(x,p,u,{bonus:0}))});
+test('Meganium healing cap',()=>{const {p,u,x}=setup(154);for(let i=0;i<9;i++)CI.end(x,p);assert.equal(p.lp,6500)});
+test('Togetic condition protection',()=>{const {r,p,u,x}=setup(176);CI.entry(x,p,u,true);const a=p.mon[1];T.status(r,p,a,'burn');assert(!a.status?.burn);T.status(r,p,a,'burn');assert(a.status.burn)});
+test('Arcanine extra attack',()=>{const {p,q,u,v,x}=setup(59);q.mon[1]=makeU(1);q.mon[0]=null;u.used=true;CI.after(x,p,q,u,v,true,0,0);assert.equal(u.used,false);assert(u.ciSecond);u.used=true;CI.after(x,p,q,u,v,true,0,0);assert(u.used)});
+test('Machamp pierce',()=>{const {p,q,u,v,x}=setup(68);v.pos='def';q.mon[0]=null;CI.after(x,p,q,u,v,true,0,0);assert.equal(q.lp,4600)});
+test('Wobbuffet cap',()=>{const {p,q,u,v,x}=setup(202);CI.after(x,p,q,u,v,false,2000,0);assert.equal(q.lp,4200)});
+test('Shedinja advantage',()=>{const {p,u,x}=setup(292);assert(!CI.protect(x,p,u,{bonus:300}));assert(CI.protect(x,p,u,{bonus:0}));assert(!CI.protect(x,p,u,{bonus:0}))});
+test('Smeargle copy whitelist',()=>{const {p,u,x}=setup(235,6);assert(CI.manual(x,p,u,0));assert([7,6].includes(u.ciCopy))});
+test('Gardevoir sacrifice',()=>{const {p,u,x}=setup(282);assert(CI.protect(x,p,p.mon[1],{bonus:300}));assert.equal(p.mon[0],null);assert(p.mon[1])});
+test('Mewtwo control + end return',()=>{const {r,p,q,u,v,x}=setup(150,4);assert(CI.manual(x,p,u,0));assert.equal(p.energy,0);assert(p.mon.includes(v));assert(!q.mon.includes(v));T.action(r,0,{type:'end'});assert(q.mon.includes(v))});
+test('Lugia next battle reduction',()=>{const {p,u,x}=setup(249);assert.equal(CI.reduce(x,p,u,800),300);assert.equal(CI.reduce(x,p,u,800),800)});
+test('Ho-oh returns to hand',()=>{const {p,u,x}=setup(250);assert(CI.protect(x,p,u,{bonus:0}));assert(p.hand.includes(250));assert.equal(p.mon[0],null)});
+test('Rayquaza field off',()=>{const {p,u,x}=setup(384);assert(CI.fieldOff(x));u.hidden=true;assert(!CI.fieldOff(x))});
+test('Kyogre aura',()=>{const {p,u,x}=setup(382);assert.equal(CI.bonus(x,p.mon[1]).atk,300);assert.equal(CI.bonus(x,p.mon[1]).def,300)});
+test('Manual server action validated',()=>{const {r,p,u}=setup(125);assert.throws(()=>T.action(r,0,{type:'identity',i:0,choice:99}));assert.equal(p.energy,2);T.action(r,0,{type:'identity',i:0,choice:0});assert.equal(p.energy,1);assert(u.ciCharge);assert.throws(()=>T.action(r,0,{type:'identity',i:0,choice:0}));assert.equal(p.energy,1)});
+test('Unown actual summoning fills vacated hand slot',()=>{const r=make(),p=r.p[0];p.hand=[201,4,7,25,1];p.energy=5;T.action(r,0,{type:'summon',i:0,j:0,pos:'atk'});assert.equal(p.hand.length,5);assert.equal(p.mon[0].id,201)});
+console.log('PASS: '+tests+' cases (100 species smoke + catalog and targeted behavioral assertions).');

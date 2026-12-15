@@ -53,7 +53,8 @@ const curves=Object.freeze({
 });
 function balanceProfile(t){
  const c=curves[t?.region];if(!c)return null;
- const last=t.region==='johto'?Johto.all.length-1:list(t.region).length-1;
+ const arc=t.region==='johto'&&Johto.arcEntry?.(t.id);if(arc)return {counts:arc.counts.slice(),difficulty:arc.difficulty,field:0,cap:251};
+ const last=t.region==='johto'?Johto.league.at(-1).index:list(t.region).length-1;
  const p=Math.max(0,Math.min(1,t.index/Math.max(1,last))),mix=(a,b)=>Math.round(a+(b-a)*p);
  let low=mix(c[0],c[3]),mid=mix(c[1],c[4]),high=mix(c[2],c[5]);
  if(t.region==='orange'||t.region==='johto')high=t.index===last?1:0;

@@ -1,0 +1,27 @@
+POKÉMON DUEL — Alpha 0.20.0 | Card Identity (beta)
+Patch incremental único para 0.19.7 Energy Awakening Complete.
+
+INSTALAÇÃO
+1. Encerre todos os duelos, faça backup do projeto e exporte seu save. Não instale durante uma batalha.
+2. Extraia na raiz do jogo, mantendo as pastas. Substitua somente os arquivos presentes no ZIP. Publique no GitHub Pages, incluindo multiplayer/card-identity-0200.js (módulo compartilhado utilizado pelo index.html).
+3. Atualize também multiplayer/server.cjs e multiplayer/card-identity-0200.js no repositório do Render. Mantenha o catalog.json, os demais módulos e as configurações já instaladas. Reinicie o serviço; as salas antigas em memória serão encerradas. GET /api/statusserver deve informar version 0.20.0, energyRules 1 e identityRules 1. Não use o cliente novo com o servidor antigo.
+4. Ctrl+F5 no navegador. No celular, recarregue ou limpe apenas o cache, não os dados do site. A coleção e os IDs das cartas não mudam.
+
+COMO TESTAR
+As cartas já existentes passam a exibir as habilidades novas; não é necessário adquiri-las novamente. Variantes Shiny compartilham a habilidade e o limite por espécie. Habilidades passivas e reativas são resolvidas pelo motor; entradas acionam efeitos na invocação direta revelada ou primeira revelação (não ao reviver ou fundir). No combate local, use o botão Habilidades para efeitos manuais. No PvP, selecione um Pokémon seu revelado e use os comandos correspondentes. A IA também utiliza as habilidades manuais, com heurística simples, além das automáticas.
+
+DECISÕES DE IMPLEMENTAÇÃO / LIMITES
+- 100 espécies cadastradas no motor compartilhado, com handlers de entrada, combate, proteção, destruição, atributos, energia, fim de turno, invocação e ações manuais. Algumas habilidades antigas se acumulam com a nova (por exemplo, Voltorb); não foram removidas intencionalmente.
+- Os efeitos automáticos com escolha de alvo usam seleção automática (alvo revelado mais forte, primeiro elegível ou sorteio, conforme o efeito); os comandos manuais incluem escolhas para Espeon, Kirlia, Porygon, Smeargle, Mew, Porygon-Z e Mewtwo. Dunsparce troca a última carta da mão pela próxima do deck. Sableye remove o primeiro equipamento elegível. O desconto de Eevee exige um Eevee revelado no campo. As cópias de habilidade de Mew/Smeargle ficam restritas a uma lista segura de passivas. Zoroark muda sprite/projeção; nome e atributos reais continuam consultáveis. Não é um sistema completo de blefe ou ocultação de identidade no protocolo.
+- Reconhecimento e Vigilância só apresentam os nomes ao proprietário no PvP. Não são expostos na mensagem pública da habilidade. No combate local, os resultados privados da IA não aparecem no log do jogador.
+- Passivas de mesmo ID não se acumulam entre si; diferentes espécies podem combinar efeitos. Energia limitada a 5, cura a 8.000 LP; limites por espécie para efeitos únicos. As condições especiais utilizam as regras já existentes. Valores, IA e duração de alguns efeitos são iniciais e sujeitos a revisão.
+- Novos duelos de campanha local, treino e PvP atualizado. A campanha com perfil SQLite e reconstituição de partidas permanece com as regras anteriores, porque esse backend não integra o patch. As habilidades novas continuam visíveis nas cartas, mas não são aplicadas nesse perfil de progressão.
+- A revisão usou os arquivos da versão 0.19.7 recuperada, sem acesso ao projeto publicado. Não houve deploy, teste de interface em navegador ou partida integral na campanha real. Os 100 casos de fumaça verificam execução e limites, não equivalem a 100 testes completos de comportamento individual. Recomenda-se testar a campanha e PvP em dois dispositivos antes de considerar a versão estável.
+
+TESTES
+node --check js/game.js, js/ascension-010.js, js/pvp-0121.js, multiplayer/card-identity-0200.js, multiplayer/server.cjs (executar separadamente)
+cd multiplayer
+node test-card-identity-0200.cjs
+node test-energy-0197.cjs
+node test-master-support-0197.cjs
+O catalog.json existente é necessário para os testes. O teste de identidade executa 132 casos: catálogo, 100 cenários de fumaça e 31 verificações dirigidas. Os testes de energia e Master anteriores também passaram com o catálogo recuperado de Johto.

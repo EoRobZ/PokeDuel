@@ -2,10 +2,10 @@
 (function(root){'use strict';
  const cap=n=>Number.isFinite(n)?Math.min(5,Math.max(0,Math.trunc(n))):0;
  const cards=Object.freeze([
-  {id:'en-recharge',name:'Recarga Energética',kind:'spell',key:'en-recharge',icon:'⚡',effect:'Recupere 1 EN (máximo 5). Apenas em duelos locais com energia.',price:18,code:'30201',rarity:2,art:'images/cards/support/en-recharge.svg'},
-  {id:'en-overload',name:'Sobrecarga',kind:'spell',key:'en-overload',icon:'ϟ',effect:'Ganhe até 2 EN. Perca 500 LP; exige mais de 500 LP e espaço para pelo menos 1 EN. Apenas em duelos locais com energia.',price:28,code:'30202',rarity:3,art:'images/cards/support/en-overload.svg'},
-  {id:'en-drain',name:'Drenagem Energética',kind:'spell',key:'en-drain',icon:'↘',effect:'Retire 1 EN do adversário, se houver. Apenas em duelos locais com energia.',price:26,code:'30203',rarity:3,art:'images/cards/support/en-drain.svg'},
-  {id:'en-interference',name:'Interferência',kind:'trap',key:'en-interference',icon:'⊗',effect:'Após uma invocação direta adversária, retire 1 EN restante dele. Só ativa se houver EN; não ativa em fusões. Apenas em duelos locais com energia.',price:20,code:'30204',rarity:2,art:'images/cards/support/en-interference.svg'}
+  {id:'en-recharge',name:'Recarga Energética',kind:'spell',key:'en-recharge',icon:'⚡',effect:'Recupere 1 EN (máximo 5). Em campanha local e PvP atualizado.',price:18,code:'30201',rarity:2,art:'images/cards/support/en-recharge.svg'},
+  {id:'en-overload',name:'Sobrecarga',kind:'spell',key:'en-overload',icon:'ϟ',effect:'Ganhe até 2 EN. Perca 500 LP; exige mais de 500 LP e espaço para pelo menos 1 EN. Em campanha local e PvP atualizado.',price:28,code:'30202',rarity:3,art:'images/cards/support/en-overload.svg'},
+  {id:'en-drain',name:'Drenagem Energética',kind:'spell',key:'en-drain',icon:'↘',effect:'Retire 1 EN do adversário, se houver. Em campanha local e PvP atualizado.',price:26,code:'30203',rarity:3,art:'images/cards/support/en-drain.svg'},
+  {id:'en-interference',name:'Interferência',kind:'trap',key:'en-interference',icon:'⊗',effect:'Após uma invocação direta adversária, retire 1 EN restante dele. Só ativa se houver EN; não ativa em fusões. Em campanha local e PvP atualizado.',price:20,code:'30204',rarity:2,art:'images/cards/support/en-interference.svg'}
  ].map(Object.freeze));
  const isCard=c=>cards.some(x=>x.id===c?.id);
  const skills=Object.freeze({81:Object.freeze(['Carga Magnética','Ao ser invocado diretamente em ataque, recupera 1 EN. Não ativa por fusão, evolução, reviver ou mudança de posição. Apenas em duelos com energia.']),170:Object.freeze(['Luz Condutora','Ao ser invocado diretamente em ataque, recupera 1 EN. Não ativa por fusão, evolução, reviver ou mudança de posição. Apenas em duelos com energia.'])});
