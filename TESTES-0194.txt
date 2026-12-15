@@ -1,9 +1,0 @@
-RESULTADO DOS TESTES LOCAIS
-- node --check: johto-0160.js, world-0170.js, game.js, save-v152.js — OK.
-- tests/silver-0194.cjs — OK. 125 adversários em Johto e demais regiões registradas pelo módulo mundial: 34 Pokémon + 6 suportes, máximo de 3 cópias por espécie, tabelas de recompensa somam 100%, campos iniciais válidos.
-- Quatro confrontos de Silver: curvas de tiers 18/12/4/0; 15/13/6/0; 12/14/8/0; 9/13/11/1. Respectivamente 18, 15, 12 e 9 Pokémon de 0–1 EN no catálogo recuperado.
-- Save legado e save com Johto concluído: sequência desbloqueada sem alterar progresso; Hoenn continua disponível; vitórias idempotentes; revanche disponível — OK.
-- tests/energy-expansion-0193.cjs: 25/25.
-- tests/tactical-ai-0192.cjs: 24/24.
-- Chromium (DOM isolado): 5 larguras, 4 capítulos, estado dos botões, progresso e resultado — OK.
-Limitação: estes não são testes completos da campanha, dos retratos originais ou da versão publicada no GitHub Pages.
